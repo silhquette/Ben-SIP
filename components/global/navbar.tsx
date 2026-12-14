@@ -29,8 +29,8 @@ export default function Navbar() {
       aria-label="Navigasi utama"
       className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-[0_8px_24px_rgba(29,36,51,0.04)] backdrop-blur"
     >
-      <div className="mx-auto flex max-w-260 items-center justify-center px-4 py-3 sm:justify-start sm:px-6">
-        <div className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50/80 p-1.5 sm:w-auto">
+      <div className="mx-auto flex max-w-260 items-center justify-start overflow-x-auto px-4 py-3 sm:px-6">
+        <div className="flex w-max min-w-full items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50/80 p-1.5 sm:w-auto sm:min-w-0">
           {navItems.map(({ href, label, icon: Icon }) => {
             const isActive = isNavItemActive(pathname, href);
 
@@ -39,7 +39,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`group flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5 ${
+                className={`group flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5 ${
                   isActive
                     ? "bg-teal-800 text-white shadow-sm"
                     : "text-slate-500 hover:bg-white hover:text-teal-800"
