@@ -1,0 +1,48 @@
+import { PhoneCall } from "lucide-react";
+import Link from "next/link";
+import { Logo } from "./logo";
+
+export function Footer() {
+  return (
+    <footer className="mt-auto border-t border-neutral-200 bg-white px-4 py-7 text-sm text-neutral-700 md:py-8">
+      <div className="mx-auto flex max-w-260 flex-col gap-7 md:flex-row md:items-start md:justify-between md:gap-12">
+        <div className="max-w-90">
+          <div className="flex items-center gap-2">
+            <Logo className="size-2" />
+            <div>
+              <p className="text-lg font-bold text-neutral-950">Ben-SIP</p>
+              <p>UPT Puskesmas Benjeng, Kabupaten Gresik</p>
+            </div>
+          </div>
+          <p className="mt-2 text-neutral-500">Layanan pemantauan mandiri diabetes melitus dan hipertensi.</p>
+        </div>
+        <div className="grid w-full max-w-110 gap-4 sm:grid-cols-2">
+          <Link
+            className="group flex min-h-11 items-start gap-3 rounded-xl border border-neutral-200 px-3.5 py-3 transition hover:border-teal-600 hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-200"
+            href="https://wa.me/6282143213520"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Hubungi Puskesmas Benjeng melalui WhatsApp di 0821 4321 3520"
+          >
+            <span className="mt-0.5 text-teal-600"><PhoneCall /></span>
+            <span>
+              <span className="block text-xs font-semibold text-neutral-500">WhatsApp</span>
+              <span className="mt-0.5 block font-semibold text-neutral-950 group-hover:text-teal-700">0821 4321 3520</span>
+            </span>
+          </Link>
+          <a
+            className="group flex min-h-11 items-start gap-3 rounded-xl border border-neutral-200 px-3.5 py-3 transition hover:border-amber-600 hover:bg-amber-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-200"
+            href="tel:082333499800"
+            aria-label="Telepon IGD Puskesmas Benjeng di 0823 3349 9800"
+          >
+            <span className="mt-0.5 text-amber-600"><PhoneCall /></span>
+            <span>
+              <span className="block text-xs font-semibold text-neutral-500">IGD</span>
+              <span className="mt-0.5 block font-semibold text-neutral-950 group-hover:text-amber-700">0823 3349 9800</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
