@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState, useState } from "react";
 import { Save, UserRound } from "lucide-react";
+import { updateProfileAction, type ProfileActionState } from "@/app/actions/profile";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -34,6 +35,8 @@ export type Patient = {
   szAddress1: string;
   szAddress2: string;
   szAddress3: string;
+  phone?: string;
+  updatedAt?: string;
 };
 
 const EMPTY_PATIENT: Patient = {
@@ -57,11 +60,13 @@ export default function ProfileForm({
   initial,
 }: ProfileFormProps) {
   const [patient, setPatient] = useState<Patient>(initial ?? EMPTY_PATIENT);
+  const [state, formAction, pending] = useActionState<ProfileActionState, FormData>(
+    updateProfileAction,
+    {},
+  );
 
   const change = (key: keyof Patient, value: string) =>
     setPatient((current) => ({ ...current, [key]: value }));
-
-  const onSubmit = (patient: Patient) => {};
 
   return (
     <Card>
@@ -73,7 +78,7 @@ export default function ProfileForm({
           <span>Identitas Pasien</span>
         </CardTitle>
         <CardDescription className="text-base leading-relaxed">
-          Nomor HP terverifikasi: 091238. Lengkapi data diri Anda untuk
+          Nomor HP terverifikasi: {patient.phone || "Belum tersedia"}. Lengkapi data diri Anda untuk
           kebutuhan pemantauan kesehatan.
         </CardDescription>
       </CardHeader>
@@ -81,10 +86,7 @@ export default function ProfileForm({
       <Separator />
 
       <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          onSubmit(patient);
-        }}
+        action={formAction}
       >
         <CardContent className="pb-5">
           <FieldGroup>
@@ -92,6 +94,7 @@ export default function ProfileForm({
               <FieldLabel htmlFor="szName">Nama Lengkap</FieldLabel>
               <Input
                 id="szName"
+                name="szName"
                 value={patient.szName}
                 onChange={(event) => change("szName", event.target.value)}
                 required
@@ -103,6 +106,7 @@ export default function ProfileForm({
                 <FieldLabel htmlFor="iAge">Usia (Tahun)</FieldLabel>
                 <Input
                   id="iAge"
+                  name="iAge"
                   type="number"
                   min="1"
                   value={patient.iAge}
@@ -118,6 +122,7 @@ export default function ProfileForm({
                   onValueChange={(value) => change("szSex", value ?? "")}
                   required
                 >
+                  <input type="hidden" name="szSex" value={patient.szSex} />
                   <SelectTrigger id="szSex" className="w-full">
                     <SelectValue placeholder="Pilih jenis kelamin" />
                   </SelectTrigger>
@@ -133,6 +138,7 @@ export default function ProfileForm({
               <FieldLabel htmlFor="szJob">Pekerjaan</FieldLabel>
               <Input
                 id="szJob"
+                name="szJob"
                 value={patient.szJob}
                 onChange={(event) => change("szJob", event.target.value)}
                 required
@@ -143,6 +149,7 @@ export default function ProfileForm({
               <FieldLabel htmlFor="szAddress1">Alamat Jalan / Gang / RT-RW</FieldLabel>
               <Input
                 id="szAddress1"
+                name="szAddress1"
                 value={patient.szAddress1}
                 onChange={(event) => change("szAddress1", event.target.value)}
                 required
@@ -157,6 +164,7 @@ export default function ProfileForm({
                   onValueChange={(value) => change("szAddress2", value ?? "")}
                   required
                 >
+                  <input type="hidden" name="szAddress2" value={patient.szAddress2} />
                   <SelectTrigger id="szAddress2" className="w-full">
                     <SelectValue placeholder="Pilih Desa" />
                   </SelectTrigger>
@@ -177,6 +185,7 @@ export default function ProfileForm({
                   onValueChange={(value) => change("szAddress3", value ?? "")}
                   required
                 >
+                  <input type="hidden" name="szAddress3" value={patient.szAddress3} />
                   <SelectTrigger id="szAddress3" className="w-full">
                     <SelectValue placeholder="Pilih Dusun" />
                   </SelectTrigger>
@@ -195,11 +204,13 @@ export default function ProfileForm({
 
         <CardFooter className="flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-sm text-muted-foreground">
-            Last edited 2 days ago
+            {state.message ?? (patient.updatedAt
+              ? `Terakhir diperbarui ${patient.updatedAt}`
+              : "Belum pernah diperbarui")}
           </span>
-          <Button type="submit" size="lg">
+          <Button type="submit" size="lg" disabled={pending}>
             <Save aria-hidden="true" data-icon="inline-start" />
-            Save
+            {pending ? "Menyimpan…" : "Simpan"}
           </Button>
         </CardFooter>
       </form>
