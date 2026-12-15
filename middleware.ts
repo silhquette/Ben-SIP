@@ -16,10 +16,15 @@ const COOKIE_NAME = "ben_sip_session";
 
 /** Halaman yang boleh dibuka tanpa login. */
 const PUBLIC_ROUTES = ["/", "/login", "/register"];
+const AUTHENTICATED_ONLY_ROUTES = ["/login", "/register"];
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
   const hasSession = request.cookies.has(COOKIE_NAME);
+
+  if (hasSession && AUTHENTICATED_ONLY_ROUTES.includes(pathname)) {
+    return NextResponse.redirect(new URL("/home", request.url));
+  }
 
   if (!hasSession && !PUBLIC_ROUTES.includes(pathname)) {
     return NextResponse.redirect(new URL("/login", request.url));
