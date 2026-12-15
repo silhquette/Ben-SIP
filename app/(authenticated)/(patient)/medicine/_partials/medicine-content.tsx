@@ -3,7 +3,14 @@
 import { FormEvent, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Medicine, MedicineLogs } from "../_constants/medicine";
+import { LOCALE } from "@/lib/constants";
+import {
+  MEDICINE_CATEGORY,
+  MEDICINE_DOSE,
+  MEDICINE_RULE,
+  type Medicine,
+  type MedicineLogs,
+} from "../_data/medicine-data";
 
 function today() {
   return new Date().toISOString().slice(0, 10);
@@ -70,27 +77,36 @@ function Select({ label, children, ...props }: React.SelectHTMLAttributes<HTMLSe
   );
 }
 
+type MedicineForm = {
+  name: string;
+  category: string;
+  dose: string;
+  custom: string;
+  rule: string;
+  time: string;
+};
+
 export default function MedicineContent({ meds, logs, onMeds, onLogs }: {
   meds: Medicine[];
   logs: MedicineLogs;
   onMeds: (value: Medicine[]) => void;
   onLogs: (value: MedicineLogs) => void;
 }) {
-  const [form, setForm] = useState({ name: "", category: "Hipertensi (Tensi)", dose: "1x1", custom: "", rule: "Sesudah makan", time: "" });
+  const [form, setForm] = useState<MedicineForm>({ name: "", category: MEDICINE_CATEGORY.HYPERTENSION, dose: MEDICINE_DOSE.ONCE, custom: "", rule: MEDICINE_RULE.AFTER_MEAL, time: "" });
   const log = logs[today()] || {};
 
   const addMedicine = (event: FormEvent) => {
     event.preventDefault();
-    const dose = form.dose === "Lainnya" ? form.custom : form.dose;
+    const dose = form.dose === MEDICINE_DOSE.CUSTOM ? form.custom : form.dose;
     if (!form.name.trim() || !dose || !form.time) return;
-    onMeds([...meds, { id: Date.now(), name: form.name.trim(), dose, rule: form.rule, time: form.time, category: form.category }].sort((a, b) => a.time.localeCompare(b.time)));
+    onMeds([...meds, { iId: Date.now(), szName: form.name.trim(), szDose: dose, szRule: form.rule, szTime: form.time, szCategory: form.category }].sort((a, b) => a.szTime.localeCompare(b.szTime)));
     setForm({ ...form, name: "", custom: "", time: "" });
   };
 
   const toggleTaken = (medicine: Medicine) => {
     const next = { ...logs, [today()]: { ...log } };
-    if (log[medicine.id]) delete next[today()][medicine.id];
-    else next[today()][medicine.id] = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    if (log[medicine.iId]) delete next[today()][medicine.iId];
+    else next[today()][medicine.iId] = new Date().toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
     onLogs(next);
   };
 
@@ -121,14 +137,14 @@ export default function MedicineContent({ meds, logs, onMeds, onLogs }: {
             <div className="grid gap-4 md:grid-cols-2">
               <Field label="Nama Obat *" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required />
               <Select label="Kategori Penyakit" value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })}>
-                <option>Hipertensi (Tensi)</option><option>Diabetes (Gula)</option><option>Vitamin / Lainnya</option>
+                <option>{MEDICINE_CATEGORY.HYPERTENSION}</option><option>{MEDICINE_CATEGORY.DIABETES}</option><option>{MEDICINE_CATEGORY.OTHER}</option>
               </Select>
               <Select label="Dosis / Aturan Pakai *" value={form.dose} onChange={(event) => setForm({ ...form, dose: event.target.value })}>
-                <option>1x1</option><option>2x1</option><option>3x1</option><option>Lainnya</option>
+                <option>{MEDICINE_DOSE.ONCE}</option><option>{MEDICINE_DOSE.TWICE}</option><option>{MEDICINE_DOSE.THRICE}</option><option>{MEDICINE_DOSE.CUSTOM}</option>
               </Select>
-              {form.dose === "Lainnya" && <Field label="Dosis khusus" value={form.custom} onChange={(event) => setForm({ ...form, custom: event.target.value })} required />}
+              {form.dose === MEDICINE_DOSE.CUSTOM && <Field label="Dosis khusus" value={form.custom} onChange={(event) => setForm({ ...form, custom: event.target.value })} required />}
               <Select label="Aturan Minum *" value={form.rule} onChange={(event) => setForm({ ...form, rule: event.target.value })}>
-                <option>Sebelum makan</option><option>Sesudah makan</option><option>Sebelum tidur</option><option>Setelah tidur</option><option>Pagi hari</option><option>Malam hari</option>
+                <option>{MEDICINE_RULE.BEFORE_MEAL}</option><option>{MEDICINE_RULE.AFTER_MEAL}</option><option>{MEDICINE_RULE.BEFORE_SLEEP}</option><option>{MEDICINE_RULE.AFTER_WAKE}</option><option>{MEDICINE_RULE.MORNING}</option><option>{MEDICINE_RULE.NIGHT}</option>
               </Select>
               <Field label="Jam Pengingat Minum *" type="time" value={form.time} onChange={(event) => setForm({ ...form, time: event.target.value })} required />
             </div>
@@ -139,26 +155,26 @@ export default function MedicineContent({ meds, logs, onMeds, onLogs }: {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg font-bold text-teal-800">Catatan Harian Konsumsi Obat ({new Date().toLocaleDateString("id-ID", { dateStyle: "long" })})</CardTitle>
+          <CardTitle className="text-lg font-bold text-teal-800">Catatan Harian Konsumsi Obat ({new Date().toLocaleDateString(LOCALE, { dateStyle: "long" })})</CardTitle>
           <p className="text-sm text-muted-foreground">Klik tombol Tandai Sudah Diminum setelah meminum obat.</p>
         </CardHeader>
         <CardContent>
           {meds.length ? meds.map((medicine) => {
-            const taken = log[medicine.id];
-            const title = `Minum Obat: ${medicine.name} (${medicine.dose})`;
+            const taken = log[medicine.iId];
+            const title = `Minum Obat: ${medicine.szName} (${medicine.szDose})`;
             return (
-              <article key={medicine.id} className={`mb-3 rounded-xl border p-4 ${taken ? "border-green-200 bg-green-50" : "border-slate-200 bg-white"}`}>
+              <article key={medicine.iId} className={`mb-3 rounded-xl border p-4 ${taken ? "border-green-200 bg-green-50" : "border-slate-200 bg-white"}`}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="font-bold">Pukul {medicine.time} — {medicine.name} <span className="ml-1 inline-flex rounded-full border border-sky-200 bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-700">{medicine.category}</span></div>
-                    <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold"><span className="rounded-md bg-slate-100 px-2.5 py-1">Dosis: {medicine.dose}</span><span className="rounded-md bg-slate-100 px-2.5 py-1">Aturan: {medicine.rule}</span></div>
+                    <div className="font-bold">Pukul {medicine.szTime} — {medicine.szName} <span className="ml-1 inline-flex rounded-full border border-sky-200 bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-700">{medicine.szCategory}</span></div>
+                    <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold"><span className="rounded-md bg-slate-100 px-2.5 py-1">Dosis: {medicine.szDose}</span><span className="rounded-md bg-slate-100 px-2.5 py-1">Aturan: {medicine.szRule}</span></div>
                     {taken && <div className="mt-1.5 text-xs font-semibold text-green-700">Status: Sudah diminum pukul {taken}</div>}
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <Button type="button" variant="secondary" onClick={() => saveToCalendar(`pengingat-obat-${medicine.id}.ics`, today(), medicine.time, title, `Kategori: ${medicine.category}`)}>Kalender HP (.ics)</Button>
-                    <a className="inline-flex items-center rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700" target="_blank" rel="noreferrer" href={googleCalendarUrl(title, today(), medicine.time, `Dosis: ${medicine.dose}\nAturan: ${medicine.rule}`)}>Google Calendar</a>
+                    <Button type="button" variant="secondary" onClick={() => saveToCalendar(`pengingat-obat-${medicine.iId}.ics`, today(), medicine.szTime, title, `Kategori: ${medicine.szCategory}`)}>Kalender HP (.ics)</Button>
+                    <a className="inline-flex items-center rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700" target="_blank" rel="noreferrer" href={googleCalendarUrl(title, today(), medicine.szTime, `Dosis: ${medicine.szDose}\nAturan: ${medicine.szRule}`)}>Google Calendar</a>
                     <Button type="button" variant={taken ? "secondary" : "outline"} onClick={() => toggleTaken(medicine)}>{taken ? "Batalkan" : "Tandai Sudah Diminum"}</Button>
-                    <Button type="button" variant="destructive" onClick={() => onMeds(meds.filter((item) => item.id !== medicine.id))}>Hapus</Button>
+                    <Button type="button" variant="destructive" onClick={() => onMeds(meds.filter((item) => item.iId !== medicine.iId))}>Hapus</Button>
                   </div>
                 </div>
               </article>

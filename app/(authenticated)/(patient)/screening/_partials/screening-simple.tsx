@@ -22,20 +22,13 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import {
+  loadScreening,
+  saveScreening,
+  type Screening,
+} from "../_data/screening-data";
 
-type Screening = Record<string, string> & { updatedAt?: string };
-
-const STORAGE_KEY = "benSip_screening_v2";
 const AUTOSAVE_DELAY = 1000;
-
-function loadScreening(): Screening | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Screening) : null;
-  } catch {
-    return null;
-  }
-}
 
 function dateFromValue(value?: string) {
   if (!value) return null;
@@ -59,7 +52,7 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
     const current = loadScreening();
     setAnswers(current ?? {});
     setSaved(current);
-    setLastSyncedAt(dateFromValue(current?.updatedAt));
+    setLastSyncedAt(dateFromValue(current?.updated_at));
     setSyncStatus(current ? "synced" : "idle");
     setReady(true);
   }, []);
@@ -71,11 +64,11 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
     const timeout = window.setTimeout(() => {
       const next: Screening = {
         ...answers,
-        updatedAt: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      saveScreening(next);
       setSaved(next);
-      setLastSyncedAt(dateFromValue(next.updatedAt));
+      setLastSyncedAt(dateFromValue(next.updated_at));
       setHasPendingChanges(false);
       setSyncStatus("synced");
     }, AUTOSAVE_DELAY);
