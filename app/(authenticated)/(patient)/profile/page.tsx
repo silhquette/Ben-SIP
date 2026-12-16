@@ -1,9 +1,27 @@
-"use client";
-
 import { Logo } from "@/components/global/logo";
+import { authedFetch } from "@/lib/data/auth";
+import { requireCompletedScreening } from "../layout";
 import ProfileForm from "./_partials/profile-form";
 
-export default function Screening() {
+type ProfileResponse = {
+  szName: string;
+  szPhone: string;
+  patientProfile: {
+    iAge: number;
+    szSex: string;
+    szJob: string;
+    szAddress1: string;
+    szAddress2: string;
+    szAddress3: string;
+    updated_at: string;
+  } | null;
+};
+
+export default async function ProfilePage() {
+  await requireCompletedScreening();
+  const profile = await authedFetch<ProfileResponse>("/api/v1/profile");
+  const patient = profile.patientProfile;
+
   return (
     <main className="bg-muted/40 px-4 py-8 text-foreground sm:py-12">
       <div className="mx-auto w-full max-w-3xl">
@@ -19,7 +37,28 @@ export default function Screening() {
           </div>
         </header>
 
-        <ProfileForm initial={null}/>
+         <ProfileForm
+           initial={patient ? {
+             szName: profile.szName,
+             iAge: String(patient.iAge),
+             szSex: patient.szSex,
+             szJob: patient.szJob,
+             szAddress1: patient.szAddress1,
+             szAddress2: patient.szAddress2,
+             szAddress3: patient.szAddress3,
+             phone: profile.szPhone,
+             updatedAt: patient.updated_at,
+           } : {
+             szName: profile.szName,
+             iAge: "",
+             szSex: "",
+             szJob: "",
+             szAddress1: "",
+             szAddress2: "",
+             szAddress3: "",
+             phone: profile.szPhone,
+           }}
+         />
 
         <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
           Pastikan data identitas yang Anda masukkan sudah benar. Data ini akan

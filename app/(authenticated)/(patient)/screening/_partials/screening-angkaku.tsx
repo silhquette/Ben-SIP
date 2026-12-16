@@ -28,26 +28,22 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertTitle } from "@/components/ui/alert";
+import { createAngkakuScreeningAction } from "@/app/actions/screening";
+import { KEYS } from "@/lib/storage/keys";
+import { removeKey } from "@/lib/storage/store";
 import ScreeningLastSync, {
   type SyncStatus,
 } from "../_components/screening-last-sync";
-
-export type AngkakuForm = {
-  date: string;
-  sys: string;
-  dia: string;
-  bg: string;
-  bgType: "GDP" | "GDS" | "GD2PP";
-  lp: string;
-  bb: string;
-  tb: string;
-  note: string;
-};
-
-export type AngkakuRecord = AngkakuForm & {
-  imt: number | null;
-  savedAt: string;
-};
+import {
+  BLOOD_SUGAR_TYPE,
+  EMPTY_ANGKAKU_FORM,
+  formFromRecord,
+  loadAngkaku,
+  saveAngkaku,
+  type AngkakuForm,
+  type AngkakuRecord,
+} from "../_data/screening-data";
 
 type StatusTone = "default" | "secondary" | "destructive" | "outline";
 type StatusValue = [label: string, tone: StatusTone] | null;
@@ -56,50 +52,12 @@ type AngkakuProps = {
   onBack: () => void;
 };
 
-export const EMPTY_ANGKAKU_FORM: AngkakuForm = {
-  date: "",
-  sys: "",
-  dia: "",
-  bg: "",
-  bgType: "GDP",
-  lp: "",
-  bb: "",
-  tb: "",
-  note: "",
-};
-
-const STORAGE_KEY = "benSip_angkaku_v2";
 const AUTOSAVE_DELAY = 1000;
-
-function loadAngkaku(): AngkakuRecord | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as AngkakuRecord) : null;
-  } catch {
-    return null;
-  }
-}
 
 function dateFromValue(value?: string) {
   if (!value) return null;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date;
-}
-
-export function formFromRecord(record: AngkakuRecord | null): AngkakuForm {
-  if (!record) return EMPTY_ANGKAKU_FORM;
-
-  return {
-    date: record.date,
-    sys: record.sys,
-    dia: record.dia,
-    bg: record.bg,
-    bgType: record.bgType,
-    lp: record.lp,
-    bb: record.bb,
-    tb: record.tb,
-    note: record.note,
-  };
 }
 
 function numberValue(value: string) {
@@ -116,15 +74,15 @@ function bloodPressureStatus(sys: number, dia: number): StatusValue {
   return null;
 }
 
-function sugarStatus(value: number, type: AngkakuForm["bgType"]): StatusValue {
-  if (type === "GDP") {
+function sugarStatus(value: number, type: AngkakuForm["szBgType"]): StatusValue {
+  if (type === BLOOD_SUGAR_TYPE.FASTING) {
     if (value >= 126) return ["Tinggi", "destructive"];
     if (value >= 100) return ["Prediabetes", "secondary"];
     if (value >= 70) return ["Normal", "default"];
     return ["Rendah", "outline"];
   }
 
-  if (type === "GD2PP") {
+  if (type === BLOOD_SUGAR_TYPE.POST_MEAL) {
     if (value >= 200) return ["Tinggi", "destructive"];
     if (value >= 140) return ["Prediabetes", "secondary"];
     return value >= 70 ? ["Normal", "default"] : ["Rendah", "outline"];
@@ -137,7 +95,6 @@ function sugarStatus(value: number, type: AngkakuForm["bgType"]): StatusValue {
 }
 
 function imtStatus(value: number): StatusValue {
-  // Ambang sementara memakai klasifikasi dewasa Asia-Pasifik.
   if (value < 18.5) return ["Berat badan kurang", "outline"];
   if (value < 23) return ["Normal", "default"];
   if (value < 25) return ["Berat badan lebih", "secondary"];
@@ -161,20 +118,22 @@ export default function Angkaku({ onBack }: AngkakuProps) {
   const [hasPendingChanges, setHasPendingChanges] = React.useState(false);
   const [syncStatus, setSyncStatus] = React.useState<SyncStatus>("idle");
   const [lastSyncedAt, setLastSyncedAt] = React.useState<Date | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   React.useEffect(() => {
     const current = loadAngkaku();
     setForm(formFromRecord(current));
-    setLastSyncedAt(dateFromValue(current?.savedAt));
+    setLastSyncedAt(dateFromValue(current?.dtmSavedAt));
     setSyncStatus(current ? "synced" : "idle");
     setReady(true);
   }, []);
 
-  const sys = numberValue(form.sys);
-  const dia = numberValue(form.dia);
-  const bg = numberValue(form.bg);
-  const bb = numberValue(form.bb);
-  const tb = numberValue(form.tb);
+  const sys = numberValue(form.szSys);
+  const dia = numberValue(form.szDia);
+  const bg = numberValue(form.szBg);
+  const bb = numberValue(form.szBb);
+  const tb = numberValue(form.szTb);
   const imt =
     bb !== null && tb !== null && tb > 0 ? bb / (tb / 100) ** 2 : null;
 
@@ -185,11 +144,11 @@ export default function Angkaku({ onBack }: AngkakuProps) {
     const timeout = window.setTimeout(() => {
       const next: AngkakuRecord = {
         ...form,
-        imt,
-        savedAt: new Date().toISOString(),
+        decImt: imt,
+        dtmSavedAt: new Date().toISOString(),
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      setLastSyncedAt(dateFromValue(next.savedAt));
+      saveAngkaku(next);
+      setLastSyncedAt(dateFromValue(next.dtmSavedAt));
       setHasPendingChanges(false);
       setSyncStatus("synced");
     }, AUTOSAVE_DELAY);
@@ -200,19 +159,46 @@ export default function Angkaku({ onBack }: AngkakuProps) {
   function set<K extends keyof AngkakuForm>(key: K, value: AngkakuForm[K]) {
     setForm((current) => ({ ...current, [key]: value }));
     setHasPendingChanges(true);
+    setError(null);
   }
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const required: Array<keyof AngkakuForm> = [
+      "dtmDate",
+      "szSys",
+      "szDia",
+      "szBg",
+      "szLp",
+      "szBb",
+      "szTb",
+    ];
+    if (required.some((key) => !form[key].trim())) {
+      setError("Lengkapi seluruh data Pantau Angkaku sebelum menyimpan.");
+      return;
+    }
 
     const next: AngkakuRecord = {
       ...form,
-      imt,
-      savedAt: new Date().toISOString(),
+      decImt: imt,
+      dtmSavedAt: new Date().toISOString(),
     };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    setLastSyncedAt(dateFromValue(next.savedAt));
+    saveAngkaku(next);
+    setIsSubmitting(true);
+    setError(null);
+    const result = await createAngkakuScreeningAction(next);
+    setIsSubmitting(false);
+
+    if (!result.success) {
+      setError(result.message ?? "Data Pantau Angkaku gagal disimpan. Coba lagi.");
+      return;
+    }
+
+    removeKey(KEYS.screening);
+    removeKey(KEYS.angkaku);
+    setLastSyncedAt(dateFromValue(next.dtmSavedAt));
     setHasPendingChanges(false);
     setSyncStatus("synced");
     router.push("/home");
@@ -246,6 +232,11 @@ export default function Angkaku({ onBack }: AngkakuProps) {
       </CardHeader>
 
       <CardContent>
+        {error && (
+          <Alert variant="destructive" className="mb-5">
+            <AlertTitle>{error}</AlertTitle>
+          </Alert>
+        )}
         <div className="mb-5 grid gap-3.5 grid-cols-2">
           {[
             [
@@ -259,15 +250,15 @@ export default function Angkaku({ onBack }: AngkakuProps) {
             ],
             [
               "Gula Darah",
-              bg !== null ? `${bg} mg/dL (${form.bgType})` : "- mg/dL",
-              bg !== null ? sugarStatus(bg, form.bgType) : null,
+              bg !== null ? `${bg} mg/dL (${form.szBgType})` : "- mg/dL",
+              bg !== null ? sugarStatus(bg, form.szBgType) : null,
             ],
             [
               "Indeks Massa Tubuh",
               imt !== null ? `${formatImt(imt)} kg/m²` : "- kg/m²",
               imt !== null ? imtStatus(imt) : null,
             ],
-            ["Lingkar Perut", form.lp ? `${form.lp} cm` : "- cm", null],
+            ["Lingkar Perut", form.szLp ? `${form.szLp} cm` : "- cm", null],
           ].map(([label, text, status]) => (
             <div
               key={String(label)}
@@ -293,8 +284,8 @@ export default function Angkaku({ onBack }: AngkakuProps) {
                 <Input
                   id="angkaku-date"
                   type="datetime-local"
-                  value={form.date}
-                  onChange={(event) => set("date", event.target.value)}
+                  value={form.dtmDate}
+                  onChange={(event) => set("dtmDate", event.target.value)}
                 />
               </Field>
               <Field>
@@ -305,8 +296,8 @@ export default function Angkaku({ onBack }: AngkakuProps) {
                   id="angkaku-sys"
                   type="number"
                   min="0"
-                  value={form.sys}
-                  onChange={(event) => set("sys", event.target.value)}
+                  value={form.szSys}
+                  onChange={(event) => set("szSys", event.target.value)}
                 />
               </Field>
               <Field>
@@ -317,8 +308,8 @@ export default function Angkaku({ onBack }: AngkakuProps) {
                   id="angkaku-dia"
                   type="number"
                   min="0"
-                  value={form.dia}
-                  onChange={(event) => set("dia", event.target.value)}
+                  value={form.szDia}
+                  onChange={(event) => set("szDia", event.target.value)}
                 />
               </Field>
               <Field>
@@ -329,25 +320,25 @@ export default function Angkaku({ onBack }: AngkakuProps) {
                   id="angkaku-bg"
                   type="number"
                   min="0"
-                  value={form.bg}
-                  onChange={(event) => set("bg", event.target.value)}
+                  value={form.szBg}
+                  onChange={(event) => set("szBg", event.target.value)}
                 />
               </Field>
               <Field>
                 <FieldLabel>Jenis Pemeriksaan Gula Darah</FieldLabel>
                 <Select
-                  value={form.bgType}
+                  value={form.szBgType}
                   onValueChange={(value) =>
-                    value && set("bgType", value as AngkakuForm["bgType"])
+                    value && set("szBgType", value as AngkakuForm["szBgType"])
                   }
                 >
                   <SelectTrigger aria-label="Jenis Pemeriksaan Gula Darah">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="GDP">Gula Darah Puasa</SelectItem>
-                    <SelectItem value="GDS">Gula Darah Sewaktu</SelectItem>
-                    <SelectItem value="GD2PP">
+                    <SelectItem value={BLOOD_SUGAR_TYPE.FASTING}>Gula Darah Puasa</SelectItem>
+                    <SelectItem value={BLOOD_SUGAR_TYPE.RANDOM}>Gula Darah Sewaktu</SelectItem>
+                    <SelectItem value={BLOOD_SUGAR_TYPE.POST_MEAL}>
                       Gula Darah 2 Jam Setelah Makan
                     </SelectItem>
                   </SelectContent>
@@ -359,8 +350,8 @@ export default function Angkaku({ onBack }: AngkakuProps) {
                   id="angkaku-lp"
                   type="number"
                   min="0"
-                  value={form.lp}
-                  onChange={(event) => set("lp", event.target.value)}
+                  value={form.szLp}
+                  onChange={(event) => set("szLp", event.target.value)}
                 />
               </Field>
               <Field>
@@ -370,8 +361,8 @@ export default function Angkaku({ onBack }: AngkakuProps) {
                   type="number"
                   min="0"
                   step="0.1"
-                  value={form.bb}
-                  onChange={(event) => set("bb", event.target.value)}
+                  value={form.szBb}
+                  onChange={(event) => set("szBb", event.target.value)}
                 />
               </Field>
               <Field>
@@ -381,8 +372,8 @@ export default function Angkaku({ onBack }: AngkakuProps) {
                   type="number"
                   min="0"
                   step="0.1"
-                  value={form.tb}
-                  onChange={(event) => set("tb", event.target.value)}
+                  value={form.szTb}
+                  onChange={(event) => set("szTb", event.target.value)}
                 />
               </Field>
               <Field>
@@ -400,9 +391,10 @@ export default function Angkaku({ onBack }: AngkakuProps) {
               <FieldLabel htmlFor="angkaku-note">Catatan (Opsional)</FieldLabel>
               <Textarea
                 id="angkaku-note"
-                value={form.note}
-                onChange={(event) => set("note", event.target.value)}
+                value={form.szNote}
+                onChange={(event) => set("szNote", event.target.value)}
                 rows={3}
+                placeholder="Sebaiknya diisi tempat pemeriksaan (Posyandu, Prolanis, dsb.)"
               />
             </Field>
           </FieldGroup>
@@ -419,7 +411,7 @@ export default function Angkaku({ onBack }: AngkakuProps) {
               <ArrowLeft data-icon="inline-start" />
               Kembali ke Screening Singkat
             </Button>
-            <Button type="submit" form="angkaku-form">
+            <Button type="submit" form="angkaku-form" disabled={isSubmitting}>
               <Save data-icon="inline-start" />
               Simpan
             </Button>

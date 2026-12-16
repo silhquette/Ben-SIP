@@ -3,7 +3,12 @@
 import { FormEvent, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ControlSchedule } from "../_constants/control";
+import { LOCALE } from "@/lib/constants";
+import {
+  CONTROL_DEFAULT_PLACE,
+  CONTROL_DEFAULT_TIME,
+  type ControlSchedule,
+} from "../_data/control-data";
 
 function today() {
   return new Date().toISOString().slice(0, 10);
@@ -40,11 +45,11 @@ function Field({ label, ...props }: React.InputHTMLAttributes<HTMLInputElement> 
 }
 
 export default function ControlContent({ controls, onSave }: { controls: ControlSchedule[]; onSave: (value: ControlSchedule[]) => void }) {
-  const [form, setForm] = useState({ date: today(), time: "08:00", place: "UPT PKM Benjeng - Poli PTM / Prolanis", note: "" });
+  const [form, setForm] = useState({ date: today(), time: CONTROL_DEFAULT_TIME, place: CONTROL_DEFAULT_PLACE, note: "" });
 
   const addSchedule = (event: FormEvent) => {
     event.preventDefault();
-    onSave([...controls, { ...form, id: Date.now(), done: false }].sort((a, b) => a.date.localeCompare(b.date)));
+    onSave([...controls, { iId: Date.now(), dtmDate: form.date, szTime: form.time, szPlace: form.place, szNote: form.note, done: false }].sort((a, b) => a.dtmDate.localeCompare(b.dtmDate)));
     setForm({ ...form, note: "" });
   };
 
@@ -72,21 +77,21 @@ export default function ControlContent({ controls, onSave }: { controls: Control
         <CardHeader><CardTitle className="text-lg font-bold text-teal-800">Daftar Jadwal Kontrol Anda</CardTitle></CardHeader>
         <CardContent>
           {controls.length ? controls.map((control) => (
-            <article key={control.id} className={`mb-3 rounded-xl border p-4 ${control.done ? "border-green-200 bg-green-50" : "border-slate-200 bg-white"}`}>
+            <article key={control.iId} className={`mb-3 rounded-xl border p-4 ${control.done ? "border-green-200 bg-green-50" : "border-slate-200 bg-white"}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="font-bold">
-                    {new Date(`${control.date}T00:00:00`).toLocaleDateString("id-ID", { dateStyle: "full" })} • Pukul {control.time}{" "}
+                    {new Date(`${control.dtmDate}T00:00:00`).toLocaleDateString(LOCALE, { dateStyle: "full" })} • Pukul {control.szTime}{" "}
                     <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${control.done ? "border-green-200 bg-green-50 text-green-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}>{control.done ? "Selesai Kontrol" : "Terjadwal"}</span>
                   </div>
-                  <div className="mt-1 text-sm text-slate-600">Lokasi: {control.place}</div>
-                  {control.note && <div className="text-sm text-slate-500">Catatan: {control.note}</div>}
+                  <div className="mt-1 text-sm text-slate-600">Lokasi: {control.szPlace}</div>
+                  {control.szNote && <div className="text-sm text-slate-500">Catatan: {control.szNote}</div>}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Button type="button" variant="secondary" onClick={() => saveToCalendar(`jadwal-kontrol-${control.date}.ics`, control.date, control.time, `Jadwal Kontrol Kesehatan - ${control.place}`, control.note)}>Kalender HP (.ics)</Button>
-                  <a className="inline-flex items-center rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700" target="_blank" rel="noreferrer" href={googleCalendarUrl(`Jadwal Kontrol Kesehatan - ${control.place}`, control.date, control.time, control.note)}>Google Calendar</a>
-                  <Button type="button" variant={control.done ? "secondary" : "outline"} onClick={() => onSave(controls.map((item) => item.id === control.id ? { ...item, done: !item.done } : item))}>{control.done ? "Batalkan" : "Selesai Kontrol"}</Button>
-                  <Button type="button" variant="destructive" onClick={() => onSave(controls.filter((item) => item.id !== control.id))}>Hapus</Button>
+                  <Button type="button" variant="secondary" onClick={() => saveToCalendar(`jadwal-kontrol-${control.dtmDate}.ics`, control.dtmDate, control.szTime, `Jadwal Kontrol Kesehatan - ${control.szPlace}`, control.szNote)}>Kalender HP (.ics)</Button>
+                  <a className="inline-flex items-center rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700" target="_blank" rel="noreferrer" href={googleCalendarUrl(`Jadwal Kontrol Kesehatan - ${control.szPlace}`, control.dtmDate, control.szTime, control.szNote)}>Google Calendar</a>
+                  <Button type="button" variant={control.done ? "secondary" : "outline"} onClick={() => onSave(controls.map((item) => item.iId === control.iId ? { ...item, done: !item.done } : item))}>{control.done ? "Batalkan" : "Selesai Kontrol"}</Button>
+                  <Button type="button" variant="destructive" onClick={() => onSave(controls.filter((item) => item.iId !== control.iId))}>Hapus</Button>
                 </div>
               </div>
             </article>

@@ -1,6 +1,8 @@
 "use client";
 
+import { useTransition } from "react";
 import { LogOut, ShieldAlert } from "lucide-react";
+import { logoutAction } from "@/app/actions/auth";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,8 +18,15 @@ import {
 import { Button } from "@/components/ui/button";
 
 export default function AuthLogoutModal() {
+  const [pending, startTransition] = useTransition();
+
+  // Server Action mencabut token di Laravel, menghapus cookie, lalu
+  // mengalihkan ke /login. Jangan pakai window.location: token akan tetap
+  // hidup di server sampai masa berlakunya habis.
   const handleLogout = () => {
-    window.location.assign("/login");
+    startTransition(() => {
+      void logoutAction();
+    });
   };
 
   return (
@@ -51,9 +60,10 @@ export default function AuthLogoutModal() {
           <AlertDialogAction
             variant="destructive"
             onClick={handleLogout}
+            disabled={pending}
           >
             <LogOut aria-hidden="true" data-icon="inline-start" />
-            Keluar
+            {pending ? "Keluar…" : "Keluar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

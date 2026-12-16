@@ -22,20 +22,16 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import { createSimpleScreeningAction } from "@/app/actions/screening";
+import { KEYS } from "@/lib/storage/keys";
+import { removeKey } from "@/lib/storage/store";
+import {
+  loadScreening,
+  saveScreening,
+  type Screening,
+} from "../_data/screening-data";
 
-type Screening = Record<string, string> & { updatedAt?: string };
-
-const STORAGE_KEY = "benSip_screening_v2";
 const AUTOSAVE_DELAY = 1000;
-
-function loadScreening(): Screening | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Screening) : null;
-  } catch {
-    return null;
-  }
-}
 
 function dateFromValue(value?: string) {
   if (!value) return null;
@@ -54,12 +50,14 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
   const [hasPendingChanges, setHasPendingChanges] = useState(false);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("idle");
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const current = loadScreening();
     setAnswers(current ?? {});
     setSaved(current);
-    setLastSyncedAt(dateFromValue(current?.updatedAt));
+    setLastSyncedAt(dateFromValue(current?.updated_at));
     setSyncStatus(current ? "synced" : "idle");
     setReady(true);
   }, []);
@@ -71,11 +69,11 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
     const timeout = window.setTimeout(() => {
       const next: Screening = {
         ...answers,
-        updatedAt: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      saveScreening(next);
       setSaved(next);
-      setLastSyncedAt(dateFromValue(next.updatedAt));
+      setLastSyncedAt(dateFromValue(next.updated_at));
       setHasPendingChanges(false);
       setSyncStatus("synced");
     }, AUTOSAVE_DELAY);
@@ -86,6 +84,37 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
   function handleAnswerChange(id: string, value: string) {
     setAnswers((current) => ({ ...current, [id]: value }));
     setHasPendingChanges(true);
+    setError(null);
+  }
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const incomplete = QUESTIONS.some(([id]) => !answers[id]?.trim());
+
+    if (incomplete) {
+      setError("Semua 7 pertanyaan wajib diisi sebelum melanjutkan.");
+      return;
+    }
+
+    const draft = { ...answers, updated_at: new Date().toISOString() };
+    saveScreening(draft);
+    setIsSubmitting(true);
+    setError(null);
+
+    const result = await createSimpleScreeningAction(draft);
+    setIsSubmitting(false);
+
+    if (!result.success) {
+      setError(result.message ?? "Data screening gagal disimpan. Coba lagi.");
+      return;
+    }
+
+    removeKey(KEYS.screening);
+    setSaved(draft);
+    setLastSyncedAt(dateFromValue(draft.updated_at));
+    setSyncStatus("synced");
+    setHasPendingChanges(false);
+    onContinue();
   }
 
   if (!ready) return null;
@@ -117,12 +146,17 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
 
       <Separator />
 
-      <form onSubmit={(event) => event.preventDefault()}>
+      <form onSubmit={submit}>
         <CardContent className="flex flex-col gap-4 pb-5">
           {saved && (
             <Alert className="border-amber-400 bg-amber-50 text-amber-700">
               <CheckCircle2 aria-hidden="true" />
               <AlertTitle>Data screening tersimpan otomatis</AlertTitle>
+            </Alert>
+          )}
+          {error && (
+            <Alert variant="destructive">
+              <AlertTitle>{error}</AlertTitle>
             </Alert>
           )}
 
@@ -166,7 +200,7 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
             syncStatus={syncStatus}
             lastSyncedAt={lastSyncedAt}
           />
-          <Button type="button" variant="outline" size="lg" onClick={onContinue}>
+          <Button type="submit" variant="outline" size="lg" disabled={isSubmitting}>
             Lanjut ke Pantau Angkaku
             <ArrowRight aria-hidden="true" data-icon="inline-end" />
           </Button>

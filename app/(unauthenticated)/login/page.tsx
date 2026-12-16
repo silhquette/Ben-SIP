@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
 import {
   ArrowRight,
   Eye,
@@ -12,9 +11,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { checkNikAction, loginAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
   FieldDescription,
@@ -35,15 +34,29 @@ function Logo() {
   );
 }
 
-export default function LoginPage() {
-  const router = useRouter();
-  const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+/** Kotak pesan error, dipakai untuk error umum maupun error per field. */
+function FieldError({ children }: { children?: string }) {
+  if (!children) return null;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    router.push("/screening");
-  }
+  return (
+    <p role="alert" className="mt-1.5 text-sm font-medium text-red-700">
+      {children}
+    </p>
+  );
+}
+
+export default function LoginPage() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [identity, setIdentity] = useState("");
+  const [isKnownNik, setIsKnownNik] = useState(false);
+  const [checkState, checkAction, checking] = useActionState(checkNikAction, {});
+  const [loginState, loginFormAction, loggingIn] = useActionState(loginAction, {});
+
+  useEffect(() => {
+    if (checkState.message === "REGISTER_REQUIRED") {
+      setIsKnownNik(true);
+    }
+  }, [checkState.message]);
 
   return (
     <main className="grid min-h-svh lg:grid-cols-2">
@@ -100,18 +113,26 @@ export default function LoginPage() {
             </CardHeader>
 
             <CardContent className="px-0">
-              <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+              {!isKnownNik ? (
+              <form
+                action={checkAction}
+                onChange={(event) => {
+                  const form = event.currentTarget;
+                  setIdentity(new FormData(form).get("szNIK")?.toString() ?? "");
+                }}
+                className="flex flex-col gap-6"
+              >
                 <FieldGroup>
                   <Field>
-                      <FieldLabel htmlFor="nik">NIK</FieldLabel>
+                    <FieldLabel htmlFor="szNIK">NIK</FieldLabel>
                     <div className="relative">
-                        <IdCard
+                      <IdCard
                         aria-hidden="true"
                         className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
                       />
                       <Input
-                        id="nik"
-                        name="nik"
+                        id="szNIK"
+                        name="szNIK"
                         type="text"
                         inputMode="numeric"
                         autoComplete="username"
@@ -119,65 +140,49 @@ export default function LoginPage() {
                         pattern="[0-9]{16}"
                         placeholder="Masukkan NIK"
                         className="h-11 pl-10"
+                        aria-invalid={Boolean(checkState.fields?.szNIK)}
                       />
                     </div>
-                  </Field>
-
-                  <Field>
-                    <div className="flex items-center justify-between gap-3">
-                      <FieldLabel htmlFor="password">Kata sandi</FieldLabel>
-                      <a
-                        href="#"
-                        className="text-xs font-semibold text-primary underline-offset-4 hover:underline"
-                      >
-                        Lupa kata sandi?
-                      </a>
-                    </div>
-                    <div className="relative">
-                      <LockKeyhole
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
-                      />
-                      <Input
-                        id="password"
-                        name="password"
-                        type={showPassword ? "text" : "password"}
-                        autoComplete="current-password"
-                        placeholder="Masukkan kata sandi"
-                        className="h-11 px-10"
-                      />
-                      <button
-                        type="button"
-                        aria-label={
-                          showPassword
-                            ? "Sembunyikan kata sandi"
-                            : "Tampilkan kata sandi"
-                        }
-                        onClick={() => setShowPassword((visible) => !visible)}
-                        className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-                      </button>
-                    </div>
-                    <FieldDescription>
-                      Gunakan NIK dan kata sandi yang sudah terdaftar pada akun Anda.
-                    </FieldDescription>
+                    <FieldError>{checkState.fields?.szNIK?.[0]}</FieldError>
                   </Field>
                 </FieldGroup>
 
-                <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Checkbox
-                    checked={rememberMe}
-                    onCheckedChange={(checked) => setRememberMe(checked === true)}
-                  />
-                  Ingat saya di perangkat ini
-                </label>
+                {checkState.message && checkState.message !== "REGISTER_REQUIRED" && (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+                  >
+                    {checkState.message}
+                  </p>
+                )}
 
-                <Button type="submit" size="lg" className="w-full">
-                  Masuk ke Ben-SIP
+                <Button type="submit" size="lg" className="w-full" disabled={checking}>
+                  {checking ? "Memeriksa…" : "Lanjutkan"}
                   <ArrowRight data-icon="inline-end" />
                 </Button>
               </form>
+              ) : (
+              <form action={loginFormAction} className="flex flex-col gap-6">
+                <input type="hidden" name="szIdentity" value={identity} />
+                <input type="hidden" name="szIdentityType" value="NIK" />
+                <Field>
+                  <div className="flex items-center justify-between gap-3">
+                    <FieldLabel htmlFor="szPassword">Kata sandi</FieldLabel>
+                    <button type="button" className="text-xs font-semibold text-primary" onClick={() => setIsKnownNik(false)}>Ganti NIK</button>
+                  </div>
+                  <div className="relative">
+                    <LockKeyhole aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground" />
+                    <Input id="szPassword" name="szPassword" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Masukkan kata sandi" className="h-11 px-10" />
+                    <button type="button" aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} onClick={() => setShowPassword((visible) => !visible)} className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-muted-foreground">
+                      {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                    </button>
+                  </div>
+                  <FieldDescription>Masukkan kata sandi untuk NIK {identity}.</FieldDescription>
+                </Field>
+                {loginState.message && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{loginState.message}</p>}
+                <Button type="submit" size="lg" className="w-full" disabled={loggingIn}>{loggingIn ? "Memeriksa…" : "Masuk ke Ben-SIP"}<ArrowRight data-icon="inline-end" /></Button>
+              </form>
+              )}
 
               <div className="mt-8 flex items-start gap-3 rounded-xl border border-teal-200 bg-teal-50/70 p-4 text-sm text-teal-900">
                 <ShieldCheck aria-hidden="true" className="mt-0.5 shrink-0 text-teal-700" />
