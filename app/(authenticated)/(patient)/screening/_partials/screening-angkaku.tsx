@@ -49,7 +49,9 @@ type StatusTone = "default" | "secondary" | "destructive" | "outline";
 type StatusValue = [label: string, tone: StatusTone] | null;
 
 type AngkakuProps = {
-  onBack: () => void;
+  onBack?: () => void;
+  useStepper?: boolean;
+  redirectOnSubmit?: boolean;
 };
 
 const AUTOSAVE_DELAY = 1000;
@@ -111,7 +113,11 @@ function formatImt(value: number | null) {
   return value === null ? "" : value.toFixed(1);
 }
 
-export default function Angkaku({ onBack }: AngkakuProps) {
+export default function Angkaku({
+  onBack,
+  useStepper = true,
+  redirectOnSubmit = true,
+}: AngkakuProps) {
   const router = useRouter();
   const [form, setForm] = React.useState<AngkakuForm>(EMPTY_ANGKAKU_FORM);
   const [ready, setReady] = React.useState(false);
@@ -201,7 +207,15 @@ export default function Angkaku({ onBack }: AngkakuProps) {
     setLastSyncedAt(dateFromValue(next.dtmSavedAt));
     setHasPendingChanges(false);
     setSyncStatus("synced");
-    router.push("/home");
+
+    if (redirectOnSubmit) {
+      router.push("/home");
+      return;
+    }
+
+    setForm(EMPTY_ANGKAKU_FORM);
+    setLastSyncedAt(null);
+    setSyncStatus("idle");
   }
 
   if (!ready) return null;
@@ -209,13 +223,15 @@ export default function Angkaku({ onBack }: AngkakuProps) {
   return (
     <Card>
       <CardHeader className="gap-5">
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <div className="flex flex-1 gap-2" aria-label="Langkah 2 dari 2">
-            <span className="h-1.5 flex-1 rounded-full bg-teal-600" />
-            <span className="h-1.5 flex-1 rounded-full bg-teal-600" />
+        {useStepper !== false && (
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <div className="flex flex-1 gap-2" aria-label="Langkah 2 dari 2">
+              <span className="h-1.5 flex-1 rounded-full bg-teal-600" />
+              <span className="h-1.5 flex-1 rounded-full bg-teal-600" />
+            </div>
+            <span className="shrink-0">2 dari 2 langkah</span>
           </div>
-          <span className="shrink-0">2 dari 2 langkah</span>
-        </div>
+        )}
 
         <div className="space-y-2">
           <CardTitle className="flex items-center gap-3 text-xl text-teal-700 sm:text-2xl">
@@ -407,10 +423,12 @@ export default function Angkaku({ onBack }: AngkakuProps) {
           lastSyncedAt={lastSyncedAt}
         />
         <div className="flex flex-wrap gap-2.5 items-center">
+            {onBack && (
             <Button type="button" variant="outline" onClick={onBack}>
               <ArrowLeft data-icon="inline-start" />
               Kembali ke Screening Singkat
             </Button>
+            )}
             <Button type="submit" form="angkaku-form" disabled={isSubmitting}>
               <Save data-icon="inline-start" />
               Simpan

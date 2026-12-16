@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { Calendar, HeartPulse, House, Pill } from "lucide-react";
+import { Calendar, ClipboardList, HeartPulse, House, Pill } from "lucide-react";
 import { usePathname } from "next/navigation";
+import ScreeningAngkakuDialog from "@/app/(authenticated)/(patient)/screening/_components/screening-angkaku-dialog";
 
 const navItems = [
   { href: "/home", label: "Beranda", icon: House },
   { href: "/lifestyle", label: "Gaya Hidup", icon: HeartPulse },
   { href: "/medicine", label: "Obatku", icon: Pill },
   { href: "/control", label: "Kontrolku", icon: Calendar },
+];
+
+const navActionItems = [
+  { label: "Pantau Angkaku", icon: ClipboardList },
 ];
 
 function isNavItemActive(pathname: string | null, href: string) {
@@ -30,7 +35,7 @@ export default function Navbar() {
       className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-[0_8px_24px_rgba(29,36,51,0.04)] backdrop-blur"
     >
       <div className="mx-auto flex max-w-260 items-center justify-start overflow-x-auto px-4 py-3 sm:px-6">
-        <div className="flex w-max min-w-full items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50/80 p-1.5 sm:w-auto sm:min-w-0">
+        <div className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50/80 p-1.5 sm:w-auto sm:min-w-0">
           {navItems.map(({ href, label, icon: Icon }) => {
             const isActive = isNavItemActive(pathname, href);
 
@@ -55,6 +60,9 @@ export default function Navbar() {
               </Link>
             );
           })}
+          {navActionItems.map(({ label, icon: Icon }) => (
+            <ScreeningAngkakuDialog key={label} label={label} icon={Icon} />
+          ))}
         </div>
       </div>
     </nav>

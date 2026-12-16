@@ -29,7 +29,7 @@ export default async function ProfilePage() {
           <Logo />
           <div>
             <h1 className="text-lg font-bold leading-tight xl:text-xl">
-              Ben-SIP PKM Benjeng
+              Ben-SIP
             </h1>
             <p className="text-sm text-neutral-500 xl:text-base">
               Benjeng Sehat, Informatif, Produktif

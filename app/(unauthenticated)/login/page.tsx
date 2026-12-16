@@ -90,7 +90,7 @@ export default function LoginPage() {
           <div className="mb-8 flex items-center justify-center lg:justify-start gap-4 lg:hidden">
             <Logo />
             <div className="hidden lg:block">
-              <p className="font-bold text-foreground">Ben-SIP PKM Benjeng</p>
+              <p className="font-bold text-foreground">Ben-SIP</p>
               <p className="text-sm text-muted-foreground">
                 Benjeng Sehat, Informatif, Produktif
               </p>

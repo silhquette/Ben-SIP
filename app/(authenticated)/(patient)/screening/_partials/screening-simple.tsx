@@ -40,10 +40,11 @@ function dateFromValue(value?: string) {
 }
 
 type SimpleScreeningProps = {
-  onContinue: () => void;
+  onContinue?: () => void;
+  useStepper?: boolean;
 };
 
-export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
+export default function SimpleScreening({ onContinue, useStepper = true }: SimpleScreeningProps) {
   const [answers, setAnswers] = useState<Screening>({});
   const [saved, setSaved] = useState<Screening | null>(null);
   const [ready, setReady] = useState(false);
@@ -97,11 +98,14 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
     }
 
     const draft = { ...answers, updated_at: new Date().toISOString() };
+    const apiAnswers = Object.fromEntries(
+      QUESTIONS.map(([id]) => [id, answers[id]]),
+    );
     saveScreening(draft);
     setIsSubmitting(true);
     setError(null);
 
-    const result = await createSimpleScreeningAction(draft);
+    const result = await createSimpleScreeningAction(apiAnswers);
     setIsSubmitting(false);
 
     if (!result.success) {
@@ -114,7 +118,7 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
     setLastSyncedAt(dateFromValue(draft.updated_at));
     setSyncStatus("synced");
     setHasPendingChanges(false);
-    onContinue();
+    onContinue?.();
   }
 
   if (!ready) return null;
@@ -122,13 +126,15 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
   return (
     <Card>
       <CardHeader className="gap-5">
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <div className="flex flex-1 gap-2" aria-label="Langkah 1 dari 2">
-            <span className="h-1.5 flex-1 rounded-full bg-teal-600" />
-            <span className="h-1.5 flex-1 rounded-full bg-muted" />
+        {useStepper !== false && (
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <div className="flex flex-1 gap-2" aria-label="Langkah 1 dari 2">
+              <span className="h-1.5 flex-1 rounded-full bg-teal-600" />
+              <span className="h-1.5 flex-1 rounded-full bg-muted" />
+            </div>
+            <span className="shrink-0">1 dari 2 langkah</span>
           </div>
-          <span className="shrink-0">1 dari 2 langkah</span>
-        </div>
+        )}
 
         <div className="space-y-2">
           <CardTitle className="flex items-center gap-3 text-xl text-teal-700 sm:text-2xl">
@@ -200,10 +206,12 @@ export default function SimpleScreening({ onContinue }: SimpleScreeningProps) {
             syncStatus={syncStatus}
             lastSyncedAt={lastSyncedAt}
           />
-          <Button type="submit" variant="outline" size="lg" disabled={isSubmitting}>
-            Lanjut ke Pantau Angkaku
-            <ArrowRight aria-hidden="true" data-icon="inline-end" />
-          </Button>
+          {onContinue && (
+            <Button type="submit" variant="outline" size="lg" disabled={isSubmitting}>
+              Lanjut ke Pantau Angkaku
+              <ArrowRight aria-hidden="true" data-icon="inline-end" />
+            </Button>
+          )}
         </CardFooter>
       </form>
     </Card>

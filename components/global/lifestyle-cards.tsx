@@ -1,6 +1,122 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  SCREENING_TYPES,
+  type ScreeningRecord,
+} from "@/lib/data/screening-types";
 
-export function RiskEvaluationCard() {
+type RiskEvaluationCardProps = {
+  screenings: ScreeningRecord[];
+  profile: {
+    iAge: number;
+    szSex: string;
+  } | null;
+};
+
+type RiskResult = {
+  score: number | null;
+  label: string;
+  className: string;
+};
+
+function latestScreening(
+  screenings: ScreeningRecord[],
+  type: ScreeningRecord["szScreeningType"],
+) {
+  return screenings
+    .filter((screening) => screening.szScreeningType === type)
+    .sort((a, b) => {
+      const aDate = new Date(a.updated_at || a.created_at).getTime();
+      const bDate = new Date(b.updated_at || b.created_at).getTime();
+      return bDate - aDate;
+    })[0];
+}
+
+function numberValue(value: unknown) {
+  const number = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function findrisc(
+  profile: RiskEvaluationCardProps["profile"],
+  simple: ScreeningRecord | undefined,
+  angkaku: ScreeningRecord | undefined,
+): RiskResult {
+  const age = numberValue(profile?.iAge);
+  const bmi = numberValue(angkaku?.jsAnswer.decImt);
+  const waist = numberValue(angkaku?.jsAnswer.szLp);
+  const answers = simple?.jsAnswer;
+
+  const hasAllAnswers = answers
+    ? ["q_01", "q_02", "q_03", "q_04", "q_05", "q_06", "q_07"].every(
+        (key) => typeof answers[key] === "string" && answers[key] !== "",
+      )
+    : false;
+
+  if (
+    age === null ||
+    !profile?.szSex ||
+    bmi === null ||
+    waist === null ||
+    !answers ||
+    !hasAllAnswers
+  ) {
+    return {
+      score: null,
+      label: "Data Belum Lengkap",
+      className: "border-amber-200 bg-amber-50 text-amber-700",
+    };
+  }
+
+  let score = age >= 65 ? 4 : age >= 55 ? 3 : age >= 45 ? 2 : 0;
+  score += bmi >= 30 ? 3 : bmi >= 25 ? 1 : 0;
+
+  const isFemale = profile.szSex.toLowerCase() === "perempuan";
+  score += isFemale
+    ? waist >= 88
+      ? 4
+      : waist >= 80
+        ? 3
+        : 0
+    : waist >= 102
+      ? 4
+      : waist >= 94
+        ? 3
+        : 0;
+
+  score += answers.q_01 === "Tidak" ? 2 : 0;
+  score += answers.q_02 === "Tidak" ? 1 : 0;
+  score += answers.q_03 === "Ya" ? 2 : 0;
+  score += answers.q_06 === "Ya" ? 5 : 0;
+  score +=
+    answers.q_07 === "Keluarga inti"
+      ? 5
+      : answers.q_07 === "Keluarga lain"
+        ? 3
+        : 0;
+
+  return {
+    score,
+    label: `Risiko ${score >= 15 ? "Berat" : score >= 7 ? "Sedang" : "Ringan"}`,
+    className:
+      score >= 15
+        ? "border-red-200 bg-red-50 text-red-700"
+        : score >= 7
+          ? "border-amber-200 bg-amber-50 text-amber-700"
+          : "border-green-200 bg-green-50 text-green-700",
+  };
+}
+
+export function RiskEvaluationCard({
+  screenings,
+  profile,
+}: RiskEvaluationCardProps) {
+  const simple = latestScreening(screenings, SCREENING_TYPES.SIMPLE);
+  const angkaku = latestScreening(screenings, SCREENING_TYPES.ANGKAKU);
+  const dmRisk = findrisc(profile, simple, angkaku);
+  const sys = numberValue(angkaku?.jsAnswer.szSys);
+  const dia = numberValue(angkaku?.jsAnswer.szDia);
+  const hasBloodPressure = sys !== null && dia !== null;
+
   return (
     <Card>
       <CardHeader className="border-b border-slate-100">
@@ -13,10 +129,12 @@ export function RiskEvaluationCard() {
         </p>
       </CardHeader>
       <CardContent>
-        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm leading-relaxed text-amber-800">
-          Data belum lengkap untuk kalkulasi penuh. Lengkapi Screening Singkat
-          serta IMT, Lingkar Perut, dan Tekanan Darah di Pantau Angkaku.
-        </div>
+        {dmRisk.score === null && (
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm leading-relaxed text-amber-800">
+            Data belum lengkap untuk kalkulasi penuh. Lengkapi Identitas,
+            Screening Singkat, serta IMT dan Lingkar Perut di Pantau Angkaku.
+          </div>
+        )}
 
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
@@ -24,10 +142,10 @@ export function RiskEvaluationCard() {
               Faktor Risiko DM (FINDRISC)
             </div>
             <div className="my-2 text-2xl font-extrabold text-slate-800">
-              - / 26
+              {dmRisk.score === null ? "- / 26" : `${dmRisk.score} / 26 poin`}
             </div>
-            <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
-              Data Belum Lengkap
+            <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${dmRisk.className}`}>
+              {dmRisk.label}
             </span>
             <div className="mt-4 rounded-lg border-l-4 border-teal-700 bg-white p-3 text-sm leading-relaxed text-slate-600">
               Lengkapi data dan pertahankan pola makan sehat, aktivitas fisik
@@ -41,7 +159,11 @@ export function RiskEvaluationCard() {
               Faktor Risiko HT (Framingham)
             </div>
             <div className="my-2 text-2xl font-extrabold text-slate-800">
-              - %
+              {hasBloodPressure
+                ? sys >= 140 || dia >= 90
+                  ? "Risiko tinggi"
+                  : "Risiko terpantau"
+                : "- %"}
             </div>
             <div className="rounded-lg border-l-4 border-teal-700 bg-white p-3 text-sm leading-relaxed text-slate-600">
               Batasi garam maksimal 5 gram per hari, olahraga teratur, dan

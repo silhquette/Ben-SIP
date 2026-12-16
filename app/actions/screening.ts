@@ -14,9 +14,16 @@ async function createScreening(
   answers: Record<string, unknown>,
 ): Promise<ScreeningActionResult> {
   try {
+    const apiAnswers = Object.fromEntries(
+      Object.entries(answers).filter(([key, value]) => {
+        if (key === "updated_at") return false;
+        return typeof value === "string" || typeof value === "number" || value === null;
+      }),
+    );
+
     await authedFetch(path, {
       method: "POST",
-      body: { jsAnswer: answers },
+      body: { jsAnswer: apiAnswers },
     });
 
     return { success: true };

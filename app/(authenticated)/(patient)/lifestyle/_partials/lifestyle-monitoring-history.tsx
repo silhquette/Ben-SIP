@@ -1,5 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SCREENING_TYPES, type ScreeningRecord } from "@/lib/data/screening";
+import {
+  SCREENING_TYPES,
+  type ScreeningRecord,
+} from "@/lib/data/screening-types";
 
 type MonitoringHistoryItem = {
   id: string;

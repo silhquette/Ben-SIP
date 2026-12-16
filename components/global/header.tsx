@@ -3,6 +3,7 @@ import { Pencil, Phone, UserRound } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import AuthLogoutModal from "@/components/modals/auth-logout-modal";
+import { Badge } from "../ui/badge";
 
 export type HeaderUser = {
   szName: string;
@@ -52,7 +53,7 @@ export default function Header({
           <Logo />
           <div>
             <h1 className="text-[1.45rem] font-bold leading-tight">
-              Ben-SIP PKM Benjeng
+              Ben-SIP
             </h1>
             <p className="font-semibold text-teal-100">
               Benjeng Sehat, Informatif, Produktif
@@ -70,13 +71,10 @@ export default function Header({
             </div>
             <div className="min-w-0 text-sm">
               <p className="truncate font-semibold">{user.szName}</p>
-              {/* <p className="flex items-center gap-1.5 truncate text-xs text-teal-100">
-                <Phone aria-hidden="true" className="size-3" />
-                {user.szPhone}
-              </p> */}
               <p className="truncate text-xs text-teal-100">
                 {user.iAge} tahun · {user.szSex} · {user.szJob}
               </p>
+              <Badge variant="secondary" className="mt-1">Resiko Diabetes</Badge>
             </div>
           </div>
 

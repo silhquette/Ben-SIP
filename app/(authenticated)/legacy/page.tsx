@@ -492,7 +492,7 @@ export default function Home() {
             <Logo />
             <div>
               <h1 className="text-[1.45rem] font-bold leading-tight">
-                Ben-SIP PKM Benjeng
+                Ben-SIP
               </h1>
               <p className="font-semibold text-teal-100">
                 Benjeng Sehat, Informatif, Produktif
