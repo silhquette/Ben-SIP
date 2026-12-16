@@ -28,6 +28,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertTitle } from "@/components/ui/alert";
+import { createAngkakuScreeningAction } from "@/app/actions/screening";
+import { KEYS } from "@/lib/storage/keys";
+import { removeKey } from "@/lib/storage/store";
 import ScreeningLastSync, {
   type SyncStatus,
 } from "../_components/screening-last-sync";
@@ -114,6 +118,8 @@ export default function Angkaku({ onBack }: AngkakuProps) {
   const [hasPendingChanges, setHasPendingChanges] = React.useState(false);
   const [syncStatus, setSyncStatus] = React.useState<SyncStatus>("idle");
   const [lastSyncedAt, setLastSyncedAt] = React.useState<Date | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   React.useEffect(() => {
     const current = loadAngkaku();
@@ -153,10 +159,25 @@ export default function Angkaku({ onBack }: AngkakuProps) {
   function set<K extends keyof AngkakuForm>(key: K, value: AngkakuForm[K]) {
     setForm((current) => ({ ...current, [key]: value }));
     setHasPendingChanges(true);
+    setError(null);
   }
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const required: Array<keyof AngkakuForm> = [
+      "dtmDate",
+      "szSys",
+      "szDia",
+      "szBg",
+      "szLp",
+      "szBb",
+      "szTb",
+    ];
+    if (required.some((key) => !form[key].trim())) {
+      setError("Lengkapi seluruh data Pantau Angkaku sebelum menyimpan.");
+      return;
+    }
 
     const next: AngkakuRecord = {
       ...form,
@@ -165,6 +186,18 @@ export default function Angkaku({ onBack }: AngkakuProps) {
     };
 
     saveAngkaku(next);
+    setIsSubmitting(true);
+    setError(null);
+    const result = await createAngkakuScreeningAction(next);
+    setIsSubmitting(false);
+
+    if (!result.success) {
+      setError(result.message ?? "Data Pantau Angkaku gagal disimpan. Coba lagi.");
+      return;
+    }
+
+    removeKey(KEYS.screening);
+    removeKey(KEYS.angkaku);
     setLastSyncedAt(dateFromValue(next.dtmSavedAt));
     setHasPendingChanges(false);
     setSyncStatus("synced");
@@ -199,6 +232,11 @@ export default function Angkaku({ onBack }: AngkakuProps) {
       </CardHeader>
 
       <CardContent>
+        {error && (
+          <Alert variant="destructive" className="mb-5">
+            <AlertTitle>{error}</AlertTitle>
+          </Alert>
+        )}
         <div className="mb-5 grid gap-3.5 grid-cols-2">
           {[
             [
@@ -356,6 +394,7 @@ export default function Angkaku({ onBack }: AngkakuProps) {
                 value={form.szNote}
                 onChange={(event) => set("szNote", event.target.value)}
                 rows={3}
+                placeholder="Sebaiknya diisi tempat pemeriksaan (Posyandu, Prolanis, dsb.)"
               />
             </Field>
           </FieldGroup>
@@ -372,7 +411,7 @@ export default function Angkaku({ onBack }: AngkakuProps) {
               <ArrowLeft data-icon="inline-start" />
               Kembali ke Screening Singkat
             </Button>
-            <Button type="submit" form="angkaku-form">
+            <Button type="submit" form="angkaku-form" disabled={isSubmitting}>
               <Save data-icon="inline-start" />
               Simpan
             </Button>

@@ -1,23 +1,52 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SCREENING_TYPES, type ScreeningRecord } from "@/lib/data/screening";
 
-const monitoringHistory = [
-  {
-    date: "12 Juni 2025",
-    bloodPressure: "128/82 mmHg",
-    bloodSugar: "118 mg/dL",
-    anthropometry: "BB 68 kg · IMT 24,9",
-    note: "Kondisi cukup baik",
-  },
-  {
-    date: "5 Juni 2025",
-    bloodPressure: "135/88 mmHg",
-    bloodSugar: "124 mg/dL",
-    anthropometry: "BB 68,5 kg · IMT 25,1",
-    note: "Kurangi makanan asin",
-  },
-] as const;
+type MonitoringHistoryItem = {
+  id: string;
+  date: string;
+  bloodPressure: string;
+  bloodSugar: string;
+  anthropometry: string;
+  note: string;
+};
 
-export function MonitoringHistoryCard() {
+function text(value: unknown, fallback = "-") {
+  return value === undefined || value === null || value === "" ? fallback : String(value);
+}
+
+function formatDate(value: unknown) {
+  if (!value) return "-";
+  const date = new Date(String(value));
+  if (Number.isNaN(date.getTime())) return String(value);
+  return new Intl.DateTimeFormat("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
+function toHistory(screenings: ScreeningRecord[]): MonitoringHistoryItem[] {
+  return screenings
+    .filter((screening) => screening.szScreeningType === SCREENING_TYPES.ANGKAKU)
+    .map((screening) => {
+      const answer = screening.jsAnswer;
+      const date = answer.dtmDate ?? screening.created_at;
+      const weight = text(answer.szBb);
+      const imt = text(answer.decImt);
+
+      return {
+        id: screening.szScreeningId,
+        date: formatDate(date),
+        bloodPressure: `${text(answer.szSys)} / ${text(answer.szDia)} mmHg`,
+        bloodSugar: `${text(answer.szBg)} mg/dL (${text(answer.szBgType)})`,
+        anthropometry: `BB ${weight} kg · IMT ${imt}`,
+        note: text(answer.szNote),
+      };
+    });
+}
+
+export function MonitoringHistoryCard({ screenings }: { screenings: ScreeningRecord[] }) {
+  const monitoringHistory = toHistory(screenings);
+
   return (
     <Card>
       <CardHeader className="border-b border-slate-100">
@@ -39,7 +68,13 @@ export function MonitoringHistoryCard() {
               </tr>
             </thead>
             <tbody>
-              {monitoringHistory.map((item) => (
+              {monitoringHistory.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="p-6 text-center text-muted-foreground">
+                    Belum ada riwayat pemantauan.
+                  </td>
+                </tr>
+              ) : monitoringHistory.map((item) => (
                 <tr
                   key={`${item.date}-${item.bloodPressure}`}
                   className="border-t border-slate-200 text-slate-600"
@@ -57,7 +92,11 @@ export function MonitoringHistoryCard() {
 
         {/* Tampilan card untuk mobile */}
         <div className="space-y-3 md:hidden">
-          {monitoringHistory.map((item) => (
+          {monitoringHistory.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-muted-foreground">
+              Belum ada riwayat pemantauan.
+            </p>
+          ) : monitoringHistory.map((item) => (
             <article
               key={`${item.date}-${item.bloodPressure}-mobile`}
               className="rounded-xl border border-slate-200 bg-slate-50 p-4"

@@ -1,5 +1,6 @@
 import { Logo } from "@/components/global/logo";
 import { authedFetch } from "@/lib/data/auth";
+import { requireCompletedScreening } from "../layout";
 import ProfileForm from "./_partials/profile-form";
 
 type ProfileResponse = {
@@ -17,6 +18,7 @@ type ProfileResponse = {
 };
 
 export default async function ProfilePage() {
+  await requireCompletedScreening();
   const profile = await authedFetch<ProfileResponse>("/api/v1/profile");
   const patient = profile.patientProfile;
 
