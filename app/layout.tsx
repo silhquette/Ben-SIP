@@ -10,7 +10,7 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "DEV - Ben-SIP - UPT Puskesmas Benjeng",
+  title: "Ben-SIP - UPT Puskesmas Benjeng",
   description: "Sistem Pemantauan Mandiri Diabetes Melitus & Hipertensi",
   icons: { icon: "/Lambang_Kabupaten_Gresik.ico" },
 };

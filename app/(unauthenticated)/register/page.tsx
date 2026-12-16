@@ -70,7 +70,7 @@ export default function RegisterPage() {
       <div className="mx-auto w-full max-w-3xl">
         <header className="mb-6 flex items-center gap-3">
           <Image src="/Lambang_Kabupaten_Gresik.webp" alt="Lambang Kabupaten Gresik" width={64} height={64} className="size-16 rounded-xl bg-white object-contain p-1" />
-          <div><h1 className="text-lg font-bold">Ben-SIP PKM Benjeng</h1><p className="text-sm text-muted-foreground">Buat akun pasien</p></div>
+          <div><h1 className="text-lg font-bold">Ben-SIP</h1><p className="text-sm text-muted-foreground">Buat akun pasien</p></div>
         </header>
 
         <Card>

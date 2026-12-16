@@ -2,12 +2,25 @@ import Header from "@/components/global/header";
 import Navbar from "@/components/global/navbar";
 import { RiskEvaluationCard } from "@/components/global/lifestyle-cards";
 import { MonitoringHistoryCard } from "./_partials/lifestyle-monitoring-history";
+import { authedFetch } from "@/lib/data/auth";
 import { getMyScreenings } from "@/lib/data/screening";
 import { requireCompletedScreening } from "../layout";
 
+type ProfileResponse = {
+  szName: string;
+  szPhone: string;
+  patientProfile: {
+    iAge: number;
+    szSex: string;
+  } | null;
+};
+
 export default async function LifestylePage() {
   await requireCompletedScreening();
-  const screenings = await getMyScreenings();
+  const [screenings, profile] = await Promise.all([
+    getMyScreenings(),
+    authedFetch<ProfileResponse>("/api/v1/profile"),
+  ]);
 
   return (
     <>
@@ -28,7 +41,10 @@ export default async function LifestylePage() {
             </p>
           </div>
 
-          <RiskEvaluationCard />
+          <RiskEvaluationCard
+            screenings={screenings}
+            profile={profile.patientProfile}
+          />
           <MonitoringHistoryCard screenings={screenings} />
         </section>
       </main>
