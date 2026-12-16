@@ -1,6 +1,6 @@
 import { Logo } from "@/components/global/logo";
 import { authedFetch } from "@/lib/data/auth";
-import { requireCompletedScreening } from "../layout";
+import { requireCompletedScreening } from "@/lib/auth/patient-screening";
 import ProfileForm from "./_partials/profile-form";
 
 type ProfileResponse = {

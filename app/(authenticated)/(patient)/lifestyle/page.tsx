@@ -4,7 +4,7 @@ import { RiskEvaluationCard } from "@/components/global/lifestyle-cards";
 import { MonitoringHistoryCard } from "./_partials/lifestyle-monitoring-history";
 import { authedFetch } from "@/lib/data/auth";
 import { getMyScreenings } from "@/lib/data/screening";
-import { requireCompletedScreening } from "../layout";
+import { requireCompletedScreening } from "@/lib/auth/patient-screening";
 
 type ProfileResponse = {
   szName: string;
