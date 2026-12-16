@@ -30,7 +30,7 @@ export default function ScreeningAngkakuDialog({
           />
           <span>{label}</span>
       </DialogTrigger>
-      <DialogContent className="md:max-w-3xl! max-h-svh overflow-auto">
+      <DialogContent className="md:max-w-3xl! max-h-[calc(100svh-100px)] overflow-auto">
         <DialogHeader>
             <h2 className="text-lg font-semibold leading-tight">Form Pantau Angkaku</h2>
         </DialogHeader>
