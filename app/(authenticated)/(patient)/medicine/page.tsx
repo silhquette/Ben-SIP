@@ -1,5 +1,5 @@
 import MedicineClient from "./medicine-client";
-import { requireCompletedScreening } from "../layout";
+import { requireCompletedScreening } from "@/lib/auth/patient-screening";
 
 export default async function MedicinePage() {
   await requireCompletedScreening();

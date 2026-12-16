@@ -1,5 +1,5 @@
 import HomeClient from "./home-client";
-import { requireCompletedScreening } from "../layout";
+import { requireCompletedScreening } from "@/lib/auth/patient-screening";
 
 export default async function HomePage() {
   await requireCompletedScreening();
