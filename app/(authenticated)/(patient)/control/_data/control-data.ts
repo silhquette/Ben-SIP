@@ -20,3 +20,11 @@ const EMPTY_CONTROLS: ControlSchedule[] = [];
 export function useControls() {
   return useLocalStorage<ControlSchedule[]>(KEYS.controls, EMPTY_CONTROLS);
 }
+
+export interface PatientControl {
+  szControlId: string;
+  dtmControl: string;
+  dtmControlTime: string;
+  szLocation: string;
+  szDescription: string;
+}
