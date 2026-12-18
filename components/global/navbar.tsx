@@ -7,9 +7,10 @@ import ScreeningAngkakuDialog from "@/app/(authenticated)/(patient)/screening/_c
 
 const navItems = [
   { href: "/home", label: "Beranda", icon: House },
-  { href: "/lifestyle", label: "Gaya Hidup", icon: HeartPulse },
+  { href: "/screening", label: "Pantau Angkaku", icon: ClipboardList },
   { href: "/medicine", label: "Obatku", icon: Pill },
   { href: "/control", label: "Kontrolku", icon: Calendar },
+  { href: "/lifestyle", label: "Gaya Hidup", icon: HeartPulse },
 ];
 
 const navActionItems = [
