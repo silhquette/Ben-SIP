@@ -9,7 +9,7 @@ export type ScreeningType =
 export type ScreeningRecord = {
   szScreeningId: string;
   szScreeningType: ScreeningType;
-  szUserId: string;
+  szPatientProfileId: string;
   jsAnswer: Record<string, unknown>;
   created_at: string;
   updated_at: string;
