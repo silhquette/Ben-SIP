@@ -240,7 +240,7 @@ export default function Angkaku({
             </span>
             <span>Pantau Angkaku</span>
           </CardTitle>
-          <CardDescription className="max-w-2xl text-base leading-relaxed">
+          <CardDescription className="max-w-2xl text-base leading-snug">
             Catat hasil pemeriksaan Tekanan Darah, Gula Darah, Berat Badan,
             Tinggi Badan, IMT, dan Lingkar Perut Anda.
           </CardDescription>

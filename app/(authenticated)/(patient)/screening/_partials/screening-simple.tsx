@@ -143,7 +143,7 @@ export default function SimpleScreening({ onContinue, useStepper = true }: Simpl
             </span>
             <span>Screening Singkat</span>
           </CardTitle>
-          <CardDescription className="max-w-2xl text-base leading-relaxed">
+          <CardDescription className="max-w-2xl text-base  leading-snug">
             Jawab 7 pertanyaan berikut untuk membantu menghitung faktor risiko
             Diabetes Melitus dan Hipertensi Anda.
           </CardDescription>
