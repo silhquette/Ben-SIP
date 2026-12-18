@@ -3,21 +3,18 @@ import {
   SCREENING_TYPES,
   type ScreeningRecord,
 } from "@/lib/data/screening-types";
+import type {
+  MonitoringHistoryItem,
+  ScreeningAngkakuAnswer,
+} from "../_data/lifestyle-type";
 
-type MonitoringHistoryItem = {
-  id: string;
-  date: string;
-  bloodPressure: string;
-  bloodSugar: string;
-  anthropometry: string;
-  note: string;
-};
+type AnswerValue = string | number | null | undefined;
 
-function text(value: unknown, fallback = "-") {
+function text(value: AnswerValue, fallback = "-") {
   return value === undefined || value === null || value === "" ? fallback : String(value);
 }
 
-function formatDate(value: unknown) {
+function formatDate(value: AnswerValue) {
   if (!value) return "-";
   const date = new Date(String(value));
   if (Number.isNaN(date.getTime())) return String(value);
@@ -27,14 +24,20 @@ function formatDate(value: unknown) {
   }).format(date);
 }
 
+function isAngkakuScreening(
+  screening: ScreeningRecord,
+): screening is ScreeningRecord & { jsAnswer: ScreeningAngkakuAnswer } {
+  return screening.szScreeningType === SCREENING_TYPES.ANGKAKU;
+}
+
 function toHistory(screenings: ScreeningRecord[]): MonitoringHistoryItem[] {
   return screenings
-    .filter((screening) => screening.szScreeningType === SCREENING_TYPES.ANGKAKU)
+    .filter(isAngkakuScreening)
     .map((screening) => {
       const answer = screening.jsAnswer;
       const date = answer.dtmDate ?? screening.created_at;
       const weight = text(answer.szBb);
-      const imt = text(answer.decImt);
+      const imt = answer.decImt === null ? "-" : answer.decImt.toFixed(2);
 
       return {
         id: screening.szScreeningId,
@@ -93,7 +96,6 @@ export function MonitoringHistoryCard({ screenings }: { screenings: ScreeningRec
           </table>
         </div>
 
-        {/* Tampilan card untuk mobile */}
         <div className="space-y-3 md:hidden">
           {monitoringHistory.length === 0 ? (
             <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-muted-foreground">

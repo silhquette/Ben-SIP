@@ -27,9 +27,9 @@ function Logo() {
     <Image
       src="/Lambang_Kabupaten_Gresik.webp"
       alt="Lambang Kabupaten Gresik"
-      width={128}
-      height={128}
-      className="size-32 rounded-[14px] bg-(--color-surface-raised) object-contain p-2"
+      width={96}
+      height={96}
+      className="size-24 rounded-[14px] bg-(--color-surface-raised) object-contain p-2"
     />
   );
 }
@@ -168,7 +168,6 @@ export default function LoginPage() {
                 <Field>
                   <div className="flex items-center justify-between gap-3">
                     <FieldLabel htmlFor="szPassword">Kata sandi</FieldLabel>
-                    <button type="button" className="text-xs font-semibold text-primary" onClick={() => setIsKnownNik(false)}>Ganti NIK</button>
                   </div>
                   <div className="relative">
                     <LockKeyhole aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground" />
@@ -180,7 +179,11 @@ export default function LoginPage() {
                   <FieldDescription>Masukkan kata sandi untuk NIK {identity}.</FieldDescription>
                 </Field>
                 {loginState.message && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{loginState.message}</p>}
-                <Button type="submit" size="lg" className="w-full" disabled={loggingIn}>{loggingIn ? "Memeriksa…" : "Masuk ke Ben-SIP"}<ArrowRight data-icon="inline-end" /></Button>
+
+                <div className="flex flex-col gap-2">
+                  <Button variant={'default'} type="submit" size="lg" className="w-full" disabled={loggingIn}>{loggingIn ? "Memeriksa…" : "Masuk ke Ben-SIP"}</Button>
+                  <Button variant={'outline'} type="button" size="lg" className="w-full" disabled={loggingIn}>Ubah NIK</Button>
+                </div>
               </form>
               )}
 

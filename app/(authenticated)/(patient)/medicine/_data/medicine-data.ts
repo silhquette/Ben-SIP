@@ -1,7 +1,7 @@
 "use client";
 
-import { KEYS } from "@/lib/storage/keys";
 import { useLocalStorage } from "@/lib/storage/use-storage";
+import { KEYS } from "@/lib/storage/keys";
 
 export const MEDICINE_CATEGORY = {
   HYPERTENSION: "Hipertensi (Tensi)",
@@ -26,22 +26,22 @@ export const MEDICINE_RULE = {
 } as const;
 
 export type Medicine = {
-  iId: number;
-  szName: string;
+  szMedicineId: string;
+  szPatientProfileId: string;
+  szMedName: string;
+  szMedCategory: string;
   szDose: string;
-  szRule: string;
-  szTime: string;
-  szCategory: string;
+  szSpecialDose: string | null;
+  szRules: string;
+  dtmConsume: string;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
 };
 
-export type MedicineLogs = Record<string, Record<number, string>>;
+export type MedicineLogs = Record<string, Record<string, string>>;
 
-const EMPTY_MEDICINES: Medicine[] = [];
 const EMPTY_LOGS: MedicineLogs = {};
-
-export function useMedicines() {
-  return useLocalStorage<Medicine[]>(KEYS.medicines, EMPTY_MEDICINES);
-}
 
 export function useMedicineLogs() {
   return useLocalStorage<MedicineLogs>(KEYS.medicineLogs, EMPTY_LOGS);
