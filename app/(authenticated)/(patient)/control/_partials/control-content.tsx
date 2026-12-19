@@ -101,8 +101,8 @@ export default function ControlContent({
     <div className="space-y-5">
       <Card>
         <CardHeader className="border-b border-slate-100">
-          <CardTitle className="flex items-center gap-3 text-xl text-teal-700 sm:text-2xl">
-            <span className="rounded-md bg-teal-600 p-1.5 text-white">
+          <CardTitle className="flex items-center gap-3 text-xl text-sky-700 sm:text-2xl">
+            <span className="rounded-md bg-sky-600 p-1.5 text-white">
               <BookCheck aria-hidden="true" className="size-5" />
             </span>
             <span>Pantau Angkaku</span>
@@ -177,7 +177,7 @@ export default function ControlContent({
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg font-bold text-teal-800">
+          <CardTitle className="text-lg font-bold text-sky-800">
             Daftar Jadwal Kontrol Anda
           </CardTitle>
         </CardHeader>

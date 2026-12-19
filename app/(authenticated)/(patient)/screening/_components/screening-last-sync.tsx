@@ -34,7 +34,7 @@ export default function ScreeningLastSync({
       aria-live="polite"
     >
       {syncStatus === "syncing" ? (
-        <div className="flex items-center gap-2 text-teal-700">
+        <div className="flex items-center gap-2 text-sky-700">
           <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
           <span>Menyimpan ke penyimpanan lokal...</span>
         </div>

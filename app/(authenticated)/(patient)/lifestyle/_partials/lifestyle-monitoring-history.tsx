@@ -56,7 +56,7 @@ export function MonitoringHistoryCard({ screenings }: { screenings: ScreeningRec
   return (
     <Card>
       <CardHeader className="border-b border-slate-100">
-        <CardTitle className="text-lg font-bold text-teal-800">
+        <CardTitle className="text-lg font-bold text-sky-800">
           Riwayat Pemantauan
         </CardTitle>
       </CardHeader>
@@ -108,7 +108,7 @@ export function MonitoringHistoryCard({ screenings }: { screenings: ScreeningRec
             >
               <div className="mb-3 flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
                 <h3 className="text-sm font-bold text-slate-800">{item.date}</h3>
-                <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-700">
+                <span className="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-700">
                   Tercatat
                 </span>
               </div>

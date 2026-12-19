@@ -120,7 +120,7 @@ export function RiskEvaluationCard({
   return (
     <Card>
       <CardHeader className="border-b border-slate-100">
-        <CardTitle className="text-lg font-bold text-teal-800">
+        <CardTitle className="text-lg font-bold text-sky-800">
           Evaluasi Faktor Risiko DM &amp; Hipertensi
         </CardTitle>
         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -147,7 +147,7 @@ export function RiskEvaluationCard({
             <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${dmRisk.className}`}>
               {dmRisk.label}
             </span>
-            <div className="mt-4 rounded-lg border-l-4 border-teal-700 bg-white p-3 text-sm leading-relaxed text-slate-600">
+            <div className="mt-4 rounded-lg border-l-4 border-sky-700 bg-white p-3 text-sm leading-relaxed text-slate-600">
               Lengkapi data dan pertahankan pola makan sehat, aktivitas fisik
               minimal 150 menit/minggu, serta evaluasi faktor risiko secara
               berkala.
@@ -165,7 +165,7 @@ export function RiskEvaluationCard({
                   : "Risiko terpantau"
                 : "- %"}
             </div>
-            <div className="rounded-lg border-l-4 border-teal-700 bg-white p-3 text-sm leading-relaxed text-slate-600">
+            <div className="rounded-lg border-l-4 border-sky-700 bg-white p-3 text-sm leading-relaxed text-slate-600">
               Batasi garam maksimal 5 gram per hari, olahraga teratur, dan
               lakukan pemeriksaan tekanan darah berkala.
             </div>
@@ -180,7 +180,7 @@ export function LifestyleGuideCard() {
   return (
     <Card>
       <CardHeader className="border-b border-slate-100">
-        <CardTitle className="text-lg font-bold text-teal-800">
+        <CardTitle className="text-lg font-bold text-sky-800">
           Panduan Edukasi Gaya Hidupku
         </CardTitle>
         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -222,14 +222,14 @@ export function LifestyleGuideCard() {
 
 function EducationSection({ title, items }: { title: string; items: string[] }) {
   return (
-    <section className="rounded-xl border border-slate-200 border-l-4 border-l-teal-700 bg-slate-50 p-5">
-      <h3 className="mb-3 border-b border-slate-200 pb-2 text-base font-bold text-teal-800">
+    <section className="rounded-xl border border-slate-200 border-l-4 border-l-sky-700 bg-slate-50 p-5">
+      <h3 className="mb-3 border-b border-slate-200 pb-2 text-base font-bold text-sky-800">
         {title}
       </h3>
       <ul className="space-y-2 text-sm leading-relaxed text-slate-600">
         {items.map((item) => (
           <li key={item} className="flex gap-2">
-            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-700" />
+            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-700" />
             <span>{item}</span>
           </li>
         ))}

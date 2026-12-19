@@ -1,14 +1,17 @@
 import { PhoneCall } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "./logo";
+import { HospitalLogo, RegencyLogo } from "./logo";
 
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-neutral-200 bg-white px-4 py-7 text-sm text-neutral-700 md:py-8">
       <div className="mx-auto flex max-w-260 flex-col gap-7 md:flex-row md:items-start md:justify-between md:gap-12">
-        <div className="max-w-90">
-          <div className="flex items-center gap-2">
-            <Logo className="size-2" />
+        <div className="max-w-full">
+          <div className="flex items-center gap-4">
+            <div className="flex">
+              <RegencyLogo className="size-2" />
+              <HospitalLogo className="size-2" />
+            </div>
             <div>
               <p className="text-lg font-bold text-neutral-950">Ben-SIP</p>
               <p>UPT Puskesmas Benjeng, Kabupaten Gresik</p>
@@ -18,16 +21,16 @@ export function Footer() {
         </div>
         <div className="grid w-full max-w-110 gap-4 sm:grid-cols-2">
           <Link
-            className="group flex min-h-11 items-start gap-3 rounded-xl border border-neutral-200 px-3.5 py-3 transition hover:border-teal-600 hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-200"
+            className="group flex min-h-11 items-start gap-3 rounded-xl border border-neutral-200 px-3.5 py-3 transition hover:border-sky-600 hover:bg-sky-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
             href="https://wa.me/6282143213520"
             target="_blank"
             rel="noreferrer"
             aria-label="Hubungi Puskesmas Benjeng melalui WhatsApp di 0821 4321 3520"
           >
-            <span className="mt-0.5 text-teal-600"><PhoneCall /></span>
+            <span className="mt-0.5 text-sky-600"><PhoneCall /></span>
             <span>
               <span className="block text-xs font-semibold text-neutral-500">WhatsApp</span>
-              <span className="mt-0.5 block font-semibold text-neutral-950 group-hover:text-teal-700">0821 4321 3520</span>
+              <span className="mt-0.5 block font-semibold text-neutral-950 group-hover:text-sky-700">0821 4321 3520</span>
             </span>
           </Link>
           <a

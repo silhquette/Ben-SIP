@@ -52,7 +52,7 @@ export default function MedicineList({
   return (
     <Card className="mt-5">
       <CardHeader>
-        <CardTitle className="text-lg font-bold text-teal-800">Catatan Harian Konsumsi Obat ({new Date().toLocaleDateString(LOCALE, { dateStyle: "long" })})</CardTitle>
+        <CardTitle className="text-lg font-bold text-sky-800">Catatan Harian Konsumsi Obat ({new Date().toLocaleDateString(LOCALE, { dateStyle: "long" })})</CardTitle>
         <CardDescription>Klik tombol Tandai Sudah Diminum setelah meminum obat.</CardDescription>
       </CardHeader>
       <CardContent>

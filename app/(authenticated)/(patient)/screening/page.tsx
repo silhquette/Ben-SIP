@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Angkaku from "./_partials/screening-angkaku";
 import SimpleScreening from "./_partials/screening-simple";
-import { Logo } from "@/components/global/logo";
+import { HospitalLogo, RegencyLogo } from "@/components/global/logo";
 
 export default function Screening() {
   const [step, setStep] = useState<1 | 2>(1);
@@ -12,7 +12,10 @@ export default function Screening() {
     <main className="min-h-screen bg-muted/40 px-4 py-8 text-foreground sm:py-12">
       <div className="mx-auto w-full max-w-3xl">
         <header className="flex items-center gap-3 pb-5 md:pb-7">
-          <Logo />
+          <div className="flex">
+            <RegencyLogo />
+            <HospitalLogo />
+          </div>
           <div>
             <h1 className="text-lg font-bold leading-tight xl:text-xl">
               Ben-SIP

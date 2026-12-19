@@ -72,7 +72,7 @@ export default function ProfileForm({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-3 text-xl sm:text-2xl">
-          <span className="rounded-md bg-teal-600 p-1.5 text-primary-foreground">
+          <span className="rounded-md bg-sky-600 p-1.5 text-primary-foreground">
             <UserRound aria-hidden="true" className="size-5" />
           </span>
           <span>Identitas Pasien</span>

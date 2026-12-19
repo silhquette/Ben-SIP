@@ -63,7 +63,7 @@ export default function Header({ mode = "authenticated" }: { mode?: "authenticat
   }, [mode]);
 
   return (
-    <header className="bg-linear-to-br from-teal-700 to-teal-950 px-4 py-4 text-white shadow-lg sm:py-5">
+    <header className="bg-linear-to-br from-sky-700 to-sky-950 px-4 py-4 text-white shadow-lg sm:py-5">
       <div className="mx-auto flex max-w-260 flex-col gap-5 sm:gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="hidden md:flex items-center gap-3.5">
           <Logo />
@@ -71,7 +71,7 @@ export default function Header({ mode = "authenticated" }: { mode?: "authenticat
             <h1 className="text-[1.45rem] font-bold leading-tight">
               Ben-SIP
             </h1>
-            <p className="font-semibold text-teal-100">
+            <p className="font-semibold text-sky-100">
               Benjeng Sehat, Informatif, Produktif
             </p>
             <p className="text-sm font-semibold">
@@ -83,14 +83,14 @@ export default function Header({ mode = "authenticated" }: { mode?: "authenticat
         {mode === "public" ? (
           <Link
             href="/login"
-            className={cn(buttonVariants({ variant: "secondary" }), "text-teal-800")}
+            className={cn(buttonVariants({ variant: "secondary" }), "text-sky-800")}
           >
             Masuk
           </Link>
         ) : (
           <div className="flex gap-3 rounded-xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm sm:items-center sm:justify-between sm:p-3.5 lg:min-w-105">
             <div className="flex min-w-0 grow items-center gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-800">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-800">
                 <UserRound aria-hidden="true" className="size-5" />
               </div>
               <div className="min-w-0 text-sm">
@@ -103,7 +103,7 @@ export default function Header({ mode = "authenticated" }: { mode?: "authenticat
                 ) : user ? (
                   <>
                     <p className="truncate font-semibold">{user.szName}</p>
-                    <p className="truncate text-xs text-teal-100">
+                    <p className="truncate text-xs text-sky-100">
                       {user.iAge} tahun · {user.szSex} · {user.szJob}
                     </p>
                     <Badge variant="secondary" className="mt-1">Resiko Diabetes</Badge>
@@ -111,7 +111,7 @@ export default function Header({ mode = "authenticated" }: { mode?: "authenticat
                 ) : (
                   <>
                     <p className="truncate font-semibold">Profil belum tersedia</p>
-                    <p className="truncate text-xs text-teal-100">Silakan muat ulang halaman</p>
+                    <p className="truncate text-xs text-sky-100">Silakan muat ulang halaman</p>
                   </>
                 )}
               </div>
@@ -123,7 +123,7 @@ export default function Header({ mode = "authenticated" }: { mode?: "authenticat
                 aria-label="Edit profil"
                 className={cn(
                   buttonVariants({ size: "default" }),
-                  "bg-white text-teal-800 hover:bg-teal-50",
+                  "bg-white text-sky-800 hover:bg-sky-50",
                 )}
               >
                 <Pencil aria-hidden="true" data-icon="inline-start" />
@@ -134,7 +134,7 @@ export default function Header({ mode = "authenticated" }: { mode?: "authenticat
         )}
       </div>
 
-      {/* <p className="mx-auto mt-3 max-w-260 text-xs text-teal-100/80 lg:text-right">
+      {/* <p className="mx-auto mt-3 max-w-260 text-xs text-sky-100/80 lg:text-right">
         {user.szsAddress}
       </p> */}
     </header>

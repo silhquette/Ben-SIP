@@ -343,9 +343,9 @@ function Button({
   variant?: "primary" | "outline" | "soft" | "danger";
 }) {
   const colors = {
-    primary: "bg-teal-700 text-white hover:bg-teal-800",
-    outline: "border border-teal-700 bg-white text-teal-700 hover:bg-teal-50",
-    soft: "border border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100",
+    primary: "bg-sky-700 text-white hover:bg-sky-800",
+    outline: "border border-sky-700 bg-white text-sky-700 hover:bg-sky-50",
+    soft: "border border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100",
     danger: "border border-red-200 bg-red-50 text-red-700 hover:bg-red-100",
   };
   return (
@@ -384,7 +384,7 @@ function Head({
   return (
     <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-teal-800">
+        <h2 className="text-xl font-bold tracking-tight text-sky-800">
           {title}
         </h2>
         {sub && <p className="mt-1 text-sm text-slate-500">{sub}</p>}
@@ -402,7 +402,7 @@ function Field({
       {label}
       <input
         {...props}
-        className="mt-1.5 w-full rounded-[10px] border-[1.5px] border-slate-300 bg-white px-3.5 py-2.5 font-normal text-slate-800 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
+        className="mt-1.5 w-full rounded-[10px] border-[1.5px] border-slate-300 bg-white px-3.5 py-2.5 font-normal text-slate-800 outline-none transition focus:border-sky-700 focus:ring-4 focus:ring-sky-700/10"
       />
     </label>
   );
@@ -420,7 +420,7 @@ function Select({
       {label}
       <select
         {...props}
-        className="mt-1.5 w-full rounded-[10px] border-[1.5px] border-slate-300 bg-white px-3.5 py-2.5 font-normal text-slate-800 outline-none focus:border-teal-700"
+        className="mt-1.5 w-full rounded-[10px] border-[1.5px] border-slate-300 bg-white px-3.5 py-2.5 font-normal text-slate-800 outline-none focus:border-sky-700"
       >
         {children}
       </select>
@@ -486,7 +486,7 @@ export default function Home() {
   };
   return (
     <div className="flex min-h-screen flex-col bg-slate-100 text-slate-800">
-      <header className="bg-gradient-to-br from-teal-700 to-teal-900 px-4 py-[18px] text-white shadow-lg">
+      <header className="bg-gradient-to-br from-sky-700 to-sky-900 px-4 py-[18px] text-white shadow-lg">
         <div className="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <Logo />
@@ -494,7 +494,7 @@ export default function Home() {
               <h1 className="text-[1.45rem] font-bold leading-tight">
                 Ben-SIP
               </h1>
-              <p className="font-semibold text-teal-100">
+              <p className="font-semibold text-sky-100">
                 Benjeng Sehat, Informatif, Produktif
               </p>
               <p className="text-sm font-semibold">
@@ -518,7 +518,7 @@ export default function Home() {
                 </small>
               </div>
               <Button
-                className="!bg-white !px-3 !py-1.5 !text-xs !text-teal-800"
+                className="!bg-white !px-3 !py-1.5 !text-xs !text-sky-800"
                 onClick={() => setEditing(true)}
               >
                 Ubah Data
@@ -567,7 +567,7 @@ export default function Home() {
                 <button
                   key={id}
                   onClick={() => go(id)}
-                  className={`flex shrink-0 items-center gap-2 rounded-[10px] border px-3.5 py-2.5 text-sm font-semibold ${tab === id ? "border-teal-700 bg-teal-700 text-white shadow" : "border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100"}`}
+                  className={`flex shrink-0 items-center gap-2 rounded-[10px] border px-3.5 py-2.5 text-sm font-semibold ${tab === id ? "border-sky-700 bg-sky-700 text-white shadow" : "border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100"}`}
                 >
                   {icon} {label}
                   {id === "obat" && due > 0 && (
@@ -644,7 +644,7 @@ function Auth({ onVerified }: { onVerified: (phone: string) => void }) {
       <Card>
         <div className="mb-5 text-center">
           <Logo />
-          <h2 className="mt-3 text-xl font-bold text-teal-800">
+          <h2 className="mt-3 text-xl font-bold text-sky-800">
             Masuk ke Ben-SIP
           </h2>
           <p className="text-sm text-slate-500">
@@ -697,9 +697,9 @@ function Auth({ onVerified }: { onVerified: (phone: string) => void }) {
               onVerified(pending);
             }}
           >
-            <div className="mb-4 rounded-lg border border-dashed border-teal-700 bg-teal-50 p-3 text-center text-sm text-teal-800">
+            <div className="mb-4 rounded-lg border border-dashed border-sky-700 bg-sky-50 p-3 text-center text-sm text-sky-800">
               Kode verifikasi dikirim ke <strong>{pending}</strong>
-              <div className="my-1 text-2xl font-extrabold tracking-[6px] text-teal-700">
+              <div className="my-1 text-2xl font-extrabold tracking-[6px] text-sky-700">
                 {code}
               </div>
               Masukkan 6 digit kode di atas.
@@ -1119,7 +1119,7 @@ function MetricsView({
         </form>
       </Card>
       <Card>
-        <h3 className="mb-3.5 text-lg font-bold text-teal-800">
+        <h3 className="mb-3.5 text-lg font-bold text-sky-800">
           Riwayat Pemantauan
         </h3>
         <div className="overflow-x-auto">
@@ -1323,7 +1323,7 @@ function MedsView({
             Aktifkan Pengingat Perangkat
           </Button>
         </Head>
-        <div className="mb-4 rounded-xl border border-teal-200 bg-gradient-to-r from-teal-50 to-slate-50 p-3.5 text-sm">
+        <div className="mb-4 rounded-xl border border-sky-200 bg-gradient-to-r from-sky-50 to-slate-50 p-3.5 text-sm">
           Gunakan tombol <strong>Simpan ke Kalender HP (.ics)</strong> atau{" "}
           <strong>Google Calendar</strong> pada daftar obat.
         </div>
@@ -1386,7 +1386,7 @@ function MedsView({
         </form>
       </Card>
       <Card>
-        <h3 className="mb-1 text-lg font-bold text-teal-800">
+        <h3 className="mb-1 text-lg font-bold text-sky-800">
           Catatan Harian Konsumsi Obat (
           {new Date().toLocaleDateString("id-ID", { dateStyle: "long" })})
         </h3>
@@ -1548,7 +1548,7 @@ function ControlsView({
         </form>
       </Card>
       <Card>
-        <h3 className="mb-3.5 text-lg font-bold text-teal-800">
+        <h3 className="mb-3.5 text-lg font-bold text-sky-800">
           Daftar Jadwal Kontrol Anda
         </h3>
         {controls.length ? (
@@ -1727,7 +1727,7 @@ function Lifestyle({
                 ? `Risiko ${dmScore >= 15 ? "Berat" : dmScore >= 7 ? "Sedang" : "Ringan"}`
                 : "Data Belum Lengkap"}
             </Pill>
-            <div className="mt-4 rounded-lg border-l-4 border-teal-700 bg-white p-3 text-sm">
+            <div className="mt-4 rounded-lg border-l-4 border-sky-700 bg-white p-3 text-sm">
               Lengkapi data dan pertahankan pola makan sehat, aktivitas fisik
               minimal 150 menit/minggu, serta evaluasi faktor risiko secara
               berkala.
@@ -1742,7 +1742,7 @@ function Lifestyle({
                 ? `${sys! >= 140 || dia! >= 90 ? "Risiko tinggi" : "Risiko terpantau"}`
                 : "- %"}
             </div>
-            <div className="rounded-lg border-l-4 border-teal-700 bg-white p-3 text-sm">
+            <div className="rounded-lg border-l-4 border-sky-700 bg-white p-3 text-sm">
               Batasi garam maksimal 5 gram per hari, olahraga teratur, dan
               lakukan pemeriksaan tekanan darah berkala.
             </div>
@@ -1784,7 +1784,7 @@ function Lifestyle({
         </div>
       </Card>
       <Card>
-        <h3 className="mb-1 text-lg font-bold text-teal-800">
+        <h3 className="mb-1 text-lg font-bold text-sky-800">
           Target Gaya Hidup Sehat Hari Ini
         </h3>
         <p className="mb-4 text-sm text-slate-500">
@@ -1797,7 +1797,7 @@ function Lifestyle({
           >
             <input
               type="checkbox"
-              className="h-5 w-5 accent-teal-700"
+              className="h-5 w-5 accent-sky-700"
               checked={Boolean(checked[`h${i}`])}
               onChange={() =>
                 setHabits({
@@ -1823,8 +1823,8 @@ function Lifestyle({
 }
 function Education({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="rounded-xl border border-slate-200 border-l-4 border-l-teal-700 bg-slate-50 p-5">
-      <h4 className="mb-3 border-b border-slate-200 pb-2 text-lg font-bold text-teal-800">
+    <div className="rounded-xl border border-slate-200 border-l-4 border-l-sky-700 bg-slate-50 p-5">
+      <h4 className="mb-3 border-b border-slate-200 pb-2 text-lg font-bold text-sky-800">
         {title}
       </h4>
       <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed">
@@ -1867,7 +1867,7 @@ function Myths() {
       {list.map(([cat, myth, fact]) => (
         <div
           key={myth}
-          className="mb-4 rounded-xl border border-slate-200 border-l-4 border-l-teal-700 bg-white p-5"
+          className="mb-4 rounded-xl border border-slate-200 border-l-4 border-l-sky-700 bg-white p-5"
         >
           <Pill className="border-red-200 bg-red-50 text-red-700">MITOS</Pill>
           <Pill className="ml-1.5 border-sky-200 bg-sky-100 text-sky-700">

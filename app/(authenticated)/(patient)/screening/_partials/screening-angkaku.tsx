@@ -226,16 +226,16 @@ export default function Angkaku({
         {useStepper !== false && (
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <div className="flex flex-1 gap-2" aria-label="Langkah 2 dari 2">
-              <span className="h-1.5 flex-1 rounded-full bg-teal-600" />
-              <span className="h-1.5 flex-1 rounded-full bg-teal-600" />
+              <span className="h-1.5 flex-1 rounded-full bg-sky-600" />
+              <span className="h-1.5 flex-1 rounded-full bg-sky-600" />
             </div>
             <span className="shrink-0">2 dari 2 langkah</span>
           </div>
         )}
 
         <div className="space-y-2">
-          <CardTitle className="flex items-center gap-3 text-xl text-teal-700 sm:text-2xl">
-            <span className="rounded-md bg-teal-600 p-1.5 text-white">
+          <CardTitle className="flex items-center gap-3 text-xl text-sky-700 sm:text-2xl">
+            <span className="rounded-md bg-sky-600 p-1.5 text-white">
               <ClipboardList aria-hidden="true" className="size-5" />
             </span>
             <span>Pantau Angkaku</span>

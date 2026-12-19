@@ -20,13 +20,13 @@ export default function ScreeningAngkakuDialog({
         render={
           <button
             type="button"
-            className="group flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-teal-600 bg-slate-50/80 px-4 text-sm font-semibold text-teal-800 transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5"
+            className="group flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-sky-600 bg-slate-50/80 px-4 text-sm font-semibold text-sky-800 transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5"
           />
         }
       >
           <Icon
             aria-hidden="true"
-            className="size-4 text-teal-700 transition-transform duration-200 group-hover:scale-105"
+            className="size-4 text-sky-700 transition-transform duration-200 group-hover:scale-105"
           />
           <span>{label}</span>
       </DialogTrigger>

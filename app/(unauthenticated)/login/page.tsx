@@ -72,7 +72,7 @@ export default function LoginPage() {
         />
         <div className="absolute inset-0 bg-linear-to-t from-slate-950/65 via-slate-950/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-10 text-white xl:p-14">
-          <p className="mb-3 text-sm font-semibold tracking-[0.18em] text-teal-100 uppercase">
+          <p className="mb-3 text-sm font-semibold tracking-[0.18em] text-sky-100 uppercase">
             Benjeng Sehat
           </p>
           <h2 className="max-w-xl text-3xl font-bold leading-tight xl:text-4xl">
@@ -187,8 +187,8 @@ export default function LoginPage() {
               </form>
               )}
 
-              <div className="mt-8 flex items-start gap-3 rounded-xl border border-teal-200 bg-teal-50/70 p-4 text-sm text-teal-900">
-                <ShieldCheck aria-hidden="true" className="mt-0.5 shrink-0 text-teal-700" />
+              <div className="mt-8 flex items-start gap-3 rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-sm text-sky-900">
+                <ShieldCheck aria-hidden="true" className="mt-0.5 shrink-0 text-sky-700" />
                 <p className="leading-relaxed">
                   Data kesehatan Anda bersifat pribadi. Jangan bagikan akun dan
                   kata sandi kepada orang lain.

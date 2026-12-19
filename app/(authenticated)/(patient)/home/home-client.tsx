@@ -42,7 +42,7 @@ export default function HomeClient() {
           </div>
           <div className="mt-7 grid gap-4 lg:grid-cols-2">
             {myths.map(([category, myth, fact]) => (
-              <article key={myth} className="border-l-4 border-teal-700 bg-background px-5 py-5 shadow-sm ring-1 ring-foreground/10">
+              <article key={myth} className="border-l-4 border-sky-700 bg-background px-5 py-5 shadow-sm ring-1 ring-foreground/10">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge className="border-red-200 bg-red-50 text-red-700 hover:bg-red-50">MITOS</Badge>
                   <Badge className="border-sky-200 bg-sky-100 text-sky-700 hover:bg-sky-100">{category === "DM" ? "Diabetes Melitus" : "Hipertensi"}</Badge>

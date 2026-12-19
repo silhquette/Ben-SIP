@@ -60,8 +60,8 @@ export default function MedicineForm({ medicineNames, onCreated }: {
   return <div className="space-y-5">
     <Card>
       <CardHeader className="border-b border-slate-100">
-        <CardTitle className="flex items-center gap-3 text-xl text-teal-700 sm:text-2xl">
-          <span className="rounded-md bg-teal-600 p-1.5 text-white">
+        <CardTitle className="flex items-center gap-3 text-xl text-sky-700 sm:text-2xl">
+          <span className="rounded-md bg-sky-600 p-1.5 text-white">
             <Pill aria-hidden="true" className="size-5" />
           </span>
           <span>Obatku</span>
