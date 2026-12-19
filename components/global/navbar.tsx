@@ -61,9 +61,6 @@ export default function Navbar() {
               </Link>
             );
           })}
-          {navActionItems.map(({ label, icon: Icon }) => (
-            <ScreeningAngkakuDialog key={label} label={label} icon={Icon} />
-          ))}
         </div>
       </div>
     </nav>
