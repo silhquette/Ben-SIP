@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/combobox";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { MedicineNameCombobox } from "@/components/ui/medicine-name-combobox";
 import { LOCALE } from "@/lib/constants";
 import { createMedicine, deleteMedicine } from "@/app/actions/medicine";
 import { MEDICINE_CATEGORY, MEDICINE_DOSE, MEDICINE_RULE, type Medicine, type MedicineLogs } from "../_data/medicine-data";
@@ -56,51 +57,6 @@ function MedicineCombobox({
         <ComboboxInput id={id} className="w-full" placeholder={label} />
         <ComboboxContent>
           <ComboboxEmpty>Tidak ada pilihan.</ComboboxEmpty>
-          <ComboboxList>
-            {(item) => (
-              <ComboboxItem key={item} value={item}>
-                {item}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-    </Field>
-  );
-}
-
-function MedicineNameCombobox({
-  value,
-  items,
-  onValueChange,
-}: {
-  value: string;
-  items: readonly string[];
-  onValueChange: (value: string) => void;
-}) {
-  const selectedValue = items.includes(value) ? value : null;
-
-  return (
-    <Field>
-      <FieldLabel htmlFor="medicine-name">Nama Obat *</FieldLabel>
-      <Combobox
-        items={items}
-        value={selectedValue}
-        onValueChange={(nextValue) => {
-          if (typeof nextValue === "string") onValueChange(nextValue);
-        }}
-        onInputValueChange={onValueChange}
-      >
-        <ComboboxInput
-          id="medicine-name"
-          className="w-full"
-          placeholder="Cari atau ketik nama obat"
-          required
-        />
-        <ComboboxContent>
-          <ComboboxEmpty>
-            Nama baru bisa langsung diketik dan disimpan.
-          </ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
