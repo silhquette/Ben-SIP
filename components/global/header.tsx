@@ -106,7 +106,7 @@ export default function Header({ mode = "authenticated" }: { mode?: "authenticat
                     <p className="truncate text-xs text-teal-100">
                       {user.iAge} tahun · {user.szSex} · {user.szJob}
                     </p>
-                    <Badge variant="secondary" className="mt-1">Pasien</Badge>
+                    <Badge variant="secondary" className="mt-1">Resiko Diabetes</Badge>
                   </>
                 ) : (
                   <>
