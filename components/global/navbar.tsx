@@ -3,18 +3,13 @@
 import Link from "next/link";
 import { Calendar, ClipboardList, HeartPulse, House, Pill } from "lucide-react";
 import { usePathname } from "next/navigation";
-import ScreeningAngkakuDialog from "@/app/(authenticated)/(patient)/screening/_components/screening-angkaku-dialog";
 
 const navItems = [
   { href: "/home", label: "Beranda", icon: House },
-  { href: "/screening", label: "Pantau Angkaku", icon: ClipboardList },
+  { href: "/screening/angkaku", label: "Pantau Angkaku", icon: ClipboardList },
   { href: "/medicine", label: "Obatku", icon: Pill },
   { href: "/control", label: "Kontrolku", icon: Calendar },
   { href: "/lifestyle", label: "Gaya Hidup", icon: HeartPulse },
-];
-
-const navActionItems = [
-  { label: "Pantau Angkaku", icon: ClipboardList },
 ];
 
 function isNavItemActive(pathname: string | null, href: string) {
