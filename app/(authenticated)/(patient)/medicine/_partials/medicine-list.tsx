@@ -1,0 +1,81 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { deleteMedicine } from "@/app/actions/medicine";
+import { LOCALE } from "@/lib/constants";
+import type { MedicineData, MedicineLogs } from "../_data/medicine-data";
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export default function MedicineList({
+  meds,
+  logs,
+  onLogs,
+  onDeleted,
+}: {
+  meds: MedicineData[];
+  logs: MedicineLogs;
+  onLogs: (value: MedicineLogs) => void;
+  onDeleted: (id: string) => void;
+}) {
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const log = logs[today()] || {};
+
+  const toggleTaken = (medicine: MedicineData) => {
+    const next = { ...logs, [today()]: { ...log } };
+    if (log[medicine.szMedicineId]) 
+      delete next[today()][medicine.szMedicineId];
+    else 
+      next[today()][medicine.szMedicineId] = new Date().toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
+    onLogs(next);
+  };
+
+  const removeMedicine = async (medicine: MedicineData) => {
+    setSubmitting(true);
+    setError(null);
+    
+    const result = await deleteMedicine(medicine.szMedicineId);
+    
+    if (result.success) 
+      onDeleted(medicine.szMedicineId);
+    else 
+      setError(result.message);
+    
+    setSubmitting(false);
+  };
+
+  return (
+    <Card className="mt-5">
+      <CardHeader>
+        <CardTitle className="text-lg font-bold text-teal-800">Catatan Harian Konsumsi Obat ({new Date().toLocaleDateString(LOCALE, { dateStyle: "long" })})</CardTitle>
+        <CardDescription>Klik tombol Tandai Sudah Diminum setelah meminum obat.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
+        {meds.length ? meds.map((medicine) => {
+          const taken = log[medicine.szMedicineId];
+          return (
+            <article key={medicine.szMedicineId} className={`mb-3 rounded-xl border p-4 ${taken ? "border-green-200 bg-green-50" : "border-slate-200 bg-white"}`}>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <div className="font-bold flex gap-2 items-center"><span>{medicine.szMedName} — Pukul {medicine.dtmConsume}</span><span className="ml-1 inline-flex rounded-full border border-sky-200 bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-700">{medicine.szMedCategory}</span></div>
+                  <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold"><span className="rounded-md bg-slate-100 px-2 py-1">Dosis: {medicine.szSpecialDose || medicine.szDose}</span><span className="rounded-md bg-slate-100 px-2 py-1">Aturan: {medicine.szRules}</span></div>
+                </div>
+                <div className="flex flex-wrap gap-2 items-center">
+                  {taken && <div className="text-xs font-semibold text-green-700">Status: Sudah diminum pukul {taken}</div>}
+                  <Button type="button" variant={taken ? "secondary" : "outline"} onClick={() => toggleTaken(medicine)}>{taken ? "Batalkan" : "Tandai Sudah Diminum"}</Button>
+                  <Button type="button" variant="destructive" disabled={submitting} onClick={() => void removeMedicine(medicine)}>Hapus</Button>
+                </div>
+              </div>
+            </article>
+          );
+        }) : <p className="p-3 text-center text-slate-500">Belum ada jadwal obat. Tambahkan jadwal obat Anda di atas.</p>}
+      </CardContent>
+    </Card>
+  );
+}

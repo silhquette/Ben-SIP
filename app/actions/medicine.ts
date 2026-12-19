@@ -2,21 +2,18 @@
 
 import { ApiError } from "@/lib/api/client";
 import { authedFetch } from "@/lib/data/auth";
-import type { Medicine } from "@/app/(authenticated)/(patient)/medicine/_data/medicine-data";
+import { medicineFormSchema, type MedicineForm } from "@/app/(authenticated)/(patient)/medicine/_data/medicine-schema";
+import type { MedicineData } from "@/app/(authenticated)/(patient)/medicine/_data/medicine-data";
 
-export type MedicineValues = Omit<Medicine, "szMedicineId" | "szPatientProfileId" | "created_at" | "updated_at" | "deleted_at">;
-
-export async function getMedicines() {
+export async function createMedicine(values: MedicineForm) {
   try {
-    return { success: true as const, data: await authedFetch<Medicine[]>("/api/v1/patient-medicine") };
-  } catch (error) {
-    return { success: false as const, message: error instanceof ApiError ? error.message : "Data obat gagal dimuat." };
-  }
-}
+    const parsed = medicineFormSchema.safeParse(values);
+    if (!parsed.success) {
+      return { success: false as const, message: parsed.error.issues[0]?.message ?? "Data obat tidak valid." };
+    }
 
-export async function createMedicine(values: MedicineValues) {
-  try {
-    return { success: true as const, data: await authedFetch<Medicine>("/api/v1/patient-medicine", { method: "POST", body: values }) };
+    const payload = { ...parsed.data, szSpecialDose: parsed.data.szSpecialDose || null };
+    return { success: true as const, data: await authedFetch<MedicineData>("/api/v1/patient-medicine", { method: "POST", body: payload }) };
   } catch (error) {
     return { success: false as const, message: error instanceof ApiError ? error.message : "Jadwal obat gagal disimpan." };
   }
