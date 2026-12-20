@@ -1,9 +1,4 @@
-"use client";
-
-export const CONTROL_DEFAULT_TIME = "08:00";
-export const CONTROL_DEFAULT_PLACE = "UPT PKM Benjeng - Poli PTM / Prolanis";
-
-export interface PatientControl {
+export type PatientControl = {
   szControlId: string;
   szPatientProfileId: string;
   dtmControl: string;
@@ -15,4 +10,4 @@ export interface PatientControl {
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
-}
+};
