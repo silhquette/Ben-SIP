@@ -2,8 +2,8 @@
 
 import { ApiError } from "@/lib/api/client";
 import { authedFetch } from "@/lib/data/auth";
-import { medicineFormSchema, type MedicineForm } from "@/app/(authenticated)/(patient)/medicine/_data/medicine-schema";
-import type { MedicineData } from "@/app/(authenticated)/(patient)/medicine/_data/medicine-data";
+import { medicineFormSchema, type MedicineForm } from "@/app/(authenticated)/(with-navigation)/medicine/_data/medicine-schema";
+import type { MedicineData } from "@/app/(authenticated)/(with-navigation)/medicine/_data/medicine-data";
 
 export async function createMedicine(values: MedicineForm) {
   try {

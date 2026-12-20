@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pencil, UserRound } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import AuthLogoutModal from "@/components/modals/auth-logout-modal";
 import { Badge } from "../ui/badge";
-import { getHeaderProfile, type HeaderProfile } from "@/app/actions/header";
+import type { HeaderProfile } from "@/app/actions/header";
 
 export type HeaderUser = {
   szName: string;
@@ -43,24 +43,17 @@ function toHeaderUser(profile: HeaderProfile): HeaderUser {
   };
 }
 
-export default function Header({ mode = "authenticated" }: { mode?: "authenticated" | "public" }) {
-  const [user, setUser] = useState<HeaderUser | null>(null);
-  const [loading, setLoading] = useState(mode === "authenticated");
-
-  useEffect(() => {
-    if (mode === "public") return;
-
-    let active = true;
-    void getHeaderProfile().then((result) => {
-      if (!active) return;
-      if (result.success && result.data) setUser(toHeaderUser(result.data));
-      setLoading(false);
-    });
-
-    return () => {
-      active = false;
-    };
-  }, [mode]);
+export default function Header({
+  mode = "authenticated",
+  profile = null,
+}: {
+  mode?: "authenticated" | "public";
+  profile?: HeaderProfile | null;
+}) {
+  const [user] = useState<HeaderUser | null>(() =>
+    profile ? toHeaderUser(profile) : null,
+  );
+  const loading = mode === "authenticated" && profile === undefined;
 
   return (
     <header className="bg-linear-to-br from-sky-700 to-sky-950 px-4 py-4 text-white shadow-lg sm:py-5">

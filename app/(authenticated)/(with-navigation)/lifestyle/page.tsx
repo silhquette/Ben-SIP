@@ -1,5 +1,3 @@
-import Header from "@/components/global/header";
-import Navbar from "@/components/global/navbar";
 import { RiskEvaluationCard } from "@/components/global/lifestyle-cards";
 import { MonitoringHistoryCard } from "./_partials/lifestyle-monitoring-history";
 import { authedFetch } from "@/lib/data/auth";
@@ -24,8 +22,6 @@ export default async function LifestylePage() {
 
   return (
     <>
-      <Header />
-      <Navbar />
       <main className="flex-1 bg-muted/30 px-4 py-8 sm:py-10">
         <section className="mx-auto flex w-full max-w-260 flex-col gap-6">
           <div className="max-w-3xl">

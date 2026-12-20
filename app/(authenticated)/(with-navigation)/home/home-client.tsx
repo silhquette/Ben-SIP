@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Header from "@/components/global/header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import Navbar from "@/components/global/navbar";
 import { LifestyleGuideCard } from "@/components/global/lifestyle-cards";
 
 type MythCategory = "DM" | "HT";
@@ -26,8 +24,6 @@ export default function HomeClient() {
 
   return (
     <>
-      <Header />
-      <Navbar />
       <main className="flex-1 bg-muted/30 px-4 py-8 sm:py-10">
         <section className="mx-auto w-full max-w-260">
           <div className="max-w-3xl">

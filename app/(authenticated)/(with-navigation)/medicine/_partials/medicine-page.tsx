@@ -1,7 +1,5 @@
 "use client";
 
-import Header from "@/components/global/header";
-import Navbar from "@/components/global/navbar";
 import MedicineForm from "./medicine-form";
 import MedicineList from "./medicine-list";
 import { useMedicineLogs, type MedicineData } from "../_data/medicine-data";
@@ -17,8 +15,6 @@ export default function MedicinePage({ data }: { data: MedicineData[] }) {
 
   return (
     <>
-      <Header />
-      <Navbar />
       <main className="flex-1 bg-muted/30 px-4 py-8 sm:py-10">
         <section className="mx-auto w-full max-w-260">
           <MedicineForm

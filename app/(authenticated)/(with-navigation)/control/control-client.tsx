@@ -1,7 +1,5 @@
 "use client";
 
-import Header from "@/components/global/header";
-import Navbar from "@/components/global/navbar";
 import ControlContent from "./_partials/control-content";
 import { getControls } from "@/app/actions/control";
 import { useCallback, useEffect, useState } from "react";
@@ -28,8 +26,6 @@ export default function ControlClient() {
 
   return (
     <>
-      <Header />
-      <Navbar />
       <main className="flex-1 bg-muted/30 px-4 py-8 sm:py-10">
         <section className="mx-auto w-full max-w-260">
           <ControlContent controls={controls} setControls={setControls} loading={loading} error={error} reload={load} />
