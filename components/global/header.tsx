@@ -19,16 +19,6 @@ export type HeaderUser = {
   szsAddress: string;
 };
 
-function Logo() {
-  return (
-    <img
-      src="/Lambang_Kabupaten_Gresik.webp"
-      alt="Lambang Kabupaten Gresik"
-      className="h-14 w-14 shrink-0 rounded-[14px] border border-white/35 bg-white object-contain p-1 shadow"
-    />
-  );
-}
-
 function toHeaderUser(profile: HeaderProfile): HeaderUser {
   const patient = profile.patientProfile;
 
