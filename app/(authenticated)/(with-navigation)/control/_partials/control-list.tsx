@@ -77,15 +77,22 @@ export default function ControlList({
               key={control.szControlId}
               className={`mb-3 rounded-xl border p-4 ${control.bFinished ? "border-green-200 bg-green-50" : "border-slate-200 bg-white"}`}
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex flex-wrap md:items-end items-stretch justify-between gap-3">
                 <div>
-                  <div className="font-bold">
-                    {new Date(
+                  <span
+                    className={`mb-2 inline-flex lg:hidden rounded-full border px-2.5 py-1 text-xs font-bold ${control.bFinished ? "border-green-200 bg-green-50 text-green-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}
+                  >
+                    {control.bFinished ? "Selesai Kontrol" : "Terjadwal"}
+                  </span>
+                  <div className="font-bold flex items-center gap-2">
+                    <span>
+                      {new Date(
                       `${control.dtmControl}T00:00:00`,
-                    ).toLocaleDateString(LOCALE, { dateStyle: "full" })} •
-                    Pukul {control.dtmControlTime}{" "}
+                      ).toLocaleDateString(LOCALE, { dateStyle: "full" })} •
+                      Pukul {control.dtmControlTime}{" "}
+                      </span>
                     <span
-                      className={`ml-1 inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${control.bFinished ? "border-green-200 bg-green-50 text-green-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}
+                      className={`ml-1 lg:inline-flex hidden rounded-full border px-2.5 py-1 text-xs font-bold ${control.bFinished ? "border-green-200 bg-green-50 text-green-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}
                     >
                       {control.bFinished ? "Selesai Kontrol" : "Terjadwal"}
                     </span>
@@ -99,7 +106,7 @@ export default function ControlList({
                     </div>
                   )}
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 items-center justify-end">
                   <Button
                     type="button"
                     variant={control.bFinished ? "secondary" : "outline"}
