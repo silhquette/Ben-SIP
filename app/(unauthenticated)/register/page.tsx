@@ -75,7 +75,7 @@ export default function RegisterPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-3 text-xl sm:text-2xl"><span className="rounded-md bg-teal-600 p-1.5 text-white"><UserRound className="size-5" /></span>Data Pasien</CardTitle>
+            <CardTitle className="flex items-center gap-3 text-xl sm:text-2xl"><span className="rounded-md bg-sky-600 p-1.5 text-white"><UserRound className="size-5" /></span>Data Pasien</CardTitle>
             <CardDescription>Lengkapi data akun dan data diri untuk mulai menggunakan Ben-SIP.</CardDescription>
           </CardHeader>
           <CardContent>

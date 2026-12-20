@@ -2,7 +2,7 @@
 
 import { ApiError } from "@/lib/api/client";
 import { authedFetch } from "@/lib/data/auth";
-import type { PatientControl } from "@/app/(authenticated)/(patient)/control/_data/control-data";
+import type { PatientControl } from "@/app/(authenticated)/(with-navigation)/control/_data/control-data";
 
 export type ControlValues = Omit<PatientControl, "szControlId" | "szPatientProfileId" | "created_at" | "updated_at" | "deleted_at">;
 

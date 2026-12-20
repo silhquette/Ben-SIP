@@ -95,7 +95,7 @@ export default function Home() {
             {myths.map(([category, myth, fact]) => (
               <article
                 key={myth}
-                className="border-l-4 border-teal-700 bg-background px-5 py-5 shadow-sm ring-1 ring-foreground/10"
+                className="border-l-4 border-sky-700 bg-background px-5 py-5 shadow-sm ring-1 ring-foreground/10"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge className="border-red-200 bg-red-50 text-red-700 hover:bg-red-50">

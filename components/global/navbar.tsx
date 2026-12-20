@@ -40,16 +40,16 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`group flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5 ${
+                className={`group flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5 ${
                   isActive
-                    ? "bg-teal-800 text-white shadow-sm"
-                    : "text-slate-500 hover:bg-white hover:text-teal-800"
+                    ? "bg-sky-800 text-white shadow-sm"
+                    : "text-slate-500 hover:bg-white hover:text-sky-800"
                 }`}
               >
                 <Icon
                   aria-hidden="true"
                   className={`size-4 transition-transform duration-200 group-hover:scale-105 ${
-                    isActive ? "text-teal-100" : "text-slate-400 group-hover:text-teal-700"
+                    isActive ? "text-sky-100" : "text-slate-400 group-hover:text-sky-700"
                   }`}
                 />
                 <span>{label}</span>
