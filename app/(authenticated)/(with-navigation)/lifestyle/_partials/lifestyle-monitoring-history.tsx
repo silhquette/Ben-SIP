@@ -1,34 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-  SCREENING_TYPES,
   type ScreeningRecord,
 } from "@/lib/data/screening-types";
-import type {
-  MonitoringHistoryItem,
-  ScreeningAngkakuAnswer,
-} from "../_data/lifestyle-type";
-
-type AnswerValue = string | number | null | undefined;
-
-function text(value: AnswerValue, fallback = "-") {
-  return value === undefined || value === null || value === "" ? fallback : String(value);
-}
-
-function formatDate(value: AnswerValue) {
-  if (!value) return "-";
-  const date = new Date(String(value));
-  if (Number.isNaN(date.getTime())) return String(value);
-  return new Intl.DateTimeFormat("id-ID", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(date);
-}
-
-function isAngkakuScreening(
-  screening: ScreeningRecord,
-): screening is ScreeningRecord & { jsAnswer: ScreeningAngkakuAnswer } {
-  return screening.szScreeningType === SCREENING_TYPES.ANGKAKU;
-}
+import { isAngkakuScreening } from "@/lib/domain/screening";
+import { formatDate, getAnswerValue } from "@/lib/utils";
+import type { MonitoringHistoryItem } from "../_data/lifestyle-data";
 
 function toHistory(screenings: ScreeningRecord[]): MonitoringHistoryItem[] {
   return screenings
@@ -36,16 +12,16 @@ function toHistory(screenings: ScreeningRecord[]): MonitoringHistoryItem[] {
     .map((screening) => {
       const answer = screening.jsAnswer;
       const date = answer.dtmDate ?? screening.created_at;
-      const weight = text(answer.szBb);
+      const weight = getAnswerValue(answer.szBb);
       const imt = answer.decImt === null ? "-" : answer.decImt.toFixed(2);
 
       return {
         id: screening.szScreeningId,
         date: formatDate(date),
-        bloodPressure: `${text(answer.szSys)} / ${text(answer.szDia)} mmHg`,
-        bloodSugar: `${text(answer.szBg)} mg/dL (${text(answer.szBgType)})`,
+        bloodPressure: `${getAnswerValue(answer.szSys)} / ${getAnswerValue(answer.szDia)} mmHg`,
+        bloodSugar: `${getAnswerValue(answer.szBg)} mg/dL (${getAnswerValue(answer.szBgType)})`,
         anthropometry: `BB ${weight} kg · IMT ${imt}`,
-        note: text(answer.szNote),
+        note: getAnswerValue(answer.szNote),
       };
     });
 }

@@ -1,6 +1,6 @@
 import Angkaku from "../../../screening/_partials/screening-angkaku";
 import { MonitoringHistoryCard } from "../../lifestyle/_partials/lifestyle-monitoring-history";
-import { getMyScreenings } from "@/lib/data/screening";
+import { getMyScreenings } from "@/lib/repository/screening";
 import { requireCompletedScreening } from "@/lib/auth/patient-screening";
 
 export default async function AngkakuPage() {

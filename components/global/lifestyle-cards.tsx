@@ -3,6 +3,9 @@ import {
   SCREENING_TYPES,
   type ScreeningRecord,
 } from "@/lib/data/screening-types";
+import { getLatestScreening, isAngkakuScreening, isSimpleScreening } from "@/lib/domain/screening";
+import { calculateFindrisc } from "@/lib/domain/risk-findrisc";
+import { getNumberValue } from "@/lib/utils";
 
 type RiskEvaluationCardProps = {
   screenings: ScreeningRecord[];
@@ -12,109 +15,23 @@ type RiskEvaluationCardProps = {
   } | null;
 };
 
-type RiskResult = {
-  score: number | null;
-  label: string;
-  className: string;
-};
-
-function latestScreening(
-  screenings: ScreeningRecord[],
-  type: ScreeningRecord["szScreeningType"],
-) {
-  return screenings
-    .filter((screening) => screening.szScreeningType === type)
-    .sort((a, b) => {
-      const aDate = new Date(a.updated_at || a.created_at).getTime();
-      const bDate = new Date(b.updated_at || b.created_at).getTime();
-      return bDate - aDate;
-    })[0];
-}
-
-function numberValue(value: unknown) {
-  const number = typeof value === "number" ? value : Number(value);
-  return Number.isFinite(number) ? number : null;
-}
-
-function findrisc(
-  profile: RiskEvaluationCardProps["profile"],
-  simple: ScreeningRecord | undefined,
-  angkaku: ScreeningRecord | undefined,
-): RiskResult {
-  const age = numberValue(profile?.iAge);
-  const bmi = numberValue(angkaku?.jsAnswer.decImt);
-  const waist = numberValue(angkaku?.jsAnswer.szLp);
-  const answers = simple?.jsAnswer;
-
-  const hasAllAnswers = answers
-    ? ["q_01", "q_02", "q_03", "q_04", "q_05", "q_06", "q_07"].every(
-        (key) => typeof answers[key] === "string" && answers[key] !== "",
-      )
-    : false;
-
-  if (
-    age === null ||
-    !profile?.szSex ||
-    bmi === null ||
-    waist === null ||
-    !answers ||
-    !hasAllAnswers
-  ) {
-    return {
-      score: null,
-      label: "Data Belum Lengkap",
-      className: "border-amber-200 bg-amber-50 text-amber-700",
-    };
-  }
-
-  let score = age >= 65 ? 4 : age >= 55 ? 3 : age >= 45 ? 2 : 0;
-  score += bmi >= 30 ? 3 : bmi >= 25 ? 1 : 0;
-
-  const isFemale = profile.szSex.toLowerCase() === "perempuan";
-  score += isFemale
-    ? waist >= 88
-      ? 4
-      : waist >= 80
-        ? 3
-        : 0
-    : waist >= 102
-      ? 4
-      : waist >= 94
-        ? 3
-        : 0;
-
-  score += answers.q_01 === "Tidak" ? 2 : 0;
-  score += answers.q_02 === "Tidak" ? 1 : 0;
-  score += answers.q_03 === "Ya" ? 2 : 0;
-  score += answers.q_06 === "Ya" ? 5 : 0;
-  score +=
-    answers.q_07 === "Keluarga inti"
-      ? 5
-      : answers.q_07 === "Keluarga lain"
-        ? 3
-        : 0;
-
-  return {
-    score,
-    label: `Risiko ${score >= 15 ? "Berat" : score >= 7 ? "Sedang" : "Ringan"}`,
-    className:
-      score >= 15
-        ? "border-red-200 bg-red-50 text-red-700"
-        : score >= 7
-          ? "border-amber-200 bg-amber-50 text-amber-700"
-          : "border-green-200 bg-green-50 text-green-700",
-  };
-}
-
 export function RiskEvaluationCard({
   screenings,
   profile,
 }: RiskEvaluationCardProps) {
-  const simple = latestScreening(screenings, SCREENING_TYPES.SIMPLE);
-  const angkaku = latestScreening(screenings, SCREENING_TYPES.ANGKAKU);
-  const dmRisk = findrisc(profile, simple, angkaku);
-  const sys = numberValue(angkaku?.jsAnswer.szSys);
-  const dia = numberValue(angkaku?.jsAnswer.szDia);
+  const simple = getLatestScreening(screenings, SCREENING_TYPES.SIMPLE);
+  const angkaku = getLatestScreening(screenings, SCREENING_TYPES.ANGKAKU);
+  const simpleAnswer = isSimpleScreening(simple) ? simple.jsAnswer : undefined;
+  const angkakuAnswer = isAngkakuScreening(angkaku) ? angkaku.jsAnswer : undefined;
+  const dmRisk = calculateFindrisc({
+    age: getNumberValue(profile?.iAge),
+    sex: profile?.szSex,
+    bmi: getNumberValue(angkakuAnswer?.decImt),
+    waist: getNumberValue(angkakuAnswer?.szLp),
+    answers: simpleAnswer,
+  });
+  const sys = getNumberValue(angkakuAnswer?.szSys);
+  const dia = getNumberValue(angkakuAnswer?.szDia);
   const hasBloodPressure = sys !== null && dia !== null;
 
   return (
