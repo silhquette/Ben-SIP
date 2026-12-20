@@ -15,7 +15,7 @@ import { MedicineNameCombobox } from "@/components/ui/medicine-name-combobox";
 import { MedicineCombobox } from "../_components/medicine-combobox";
 import { Pill } from "lucide-react";
 
-import { createMedicine } from "@/app/actions/medicine";
+import { createMedicine } from "../_actions/medicine";
 import { MEDICINE_CATEGORY, MEDICINE_DOSE, MEDICINE_RULE} from "../_data/medicine-constants";
 import { type MedicineData } from "../_data/medicine-data";
 import type { MedicineForm } from "../_data/medicine-schema";

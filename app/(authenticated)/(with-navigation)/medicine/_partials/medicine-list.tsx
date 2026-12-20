@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { deleteMedicine } from "@/app/actions/medicine";
+import { deleteMedicine } from "../_actions/medicine";
 import { LOCALE } from "@/lib/constants";
 import type { MedicineData, MedicineLogs } from "../_data/medicine-data";
 
