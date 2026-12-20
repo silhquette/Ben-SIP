@@ -8,6 +8,7 @@ import { cn } from "cn";
 import AuthLogoutModal from "@/components/modals/auth-logout-modal";
 import { Badge } from "../ui/badge";
 import type { HeaderProfile } from "@/app/actions/header";
+import { HospitalLogo, RegencyLogo } from "./logo";
 
 export type HeaderUser = {
   szName: string;
@@ -59,7 +60,10 @@ export default function Header({
     <header className="bg-linear-to-br from-sky-700 to-sky-950 px-4 py-4 text-white shadow-lg sm:py-5">
       <div className="mx-auto flex max-w-260 flex-col gap-5 sm:gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="hidden md:flex items-center gap-3.5">
-          <Logo />
+          <div className="flex gap-3">
+            <RegencyLogo className="md:h-14! md:w-14! shrink-0 rounded-[14px] border border-white/35 bg-white object-contain" />
+            <HospitalLogo className="md:h-14! md:w-14! shrink-0 rounded-[14px] border border-white/35 bg-white object-contain" />
+          </div>
           <div>
             <h1 className="text-[1.45rem] font-bold leading-tight">
               Ben-SIP
