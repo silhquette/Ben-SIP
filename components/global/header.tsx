@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import AuthLogoutModal from "@/components/modals/auth-logout-modal";
 import { Badge } from "../ui/badge";
-import type { HeaderProfile } from "@/app/actions/header";
+import type { ProfileResponse } from "@/lib/data/profile-types";
 import { HospitalLogo, RegencyLogo } from "./logo";
 
 export type HeaderUser = {
@@ -19,7 +19,7 @@ export type HeaderUser = {
   szsAddress: string;
 };
 
-function toHeaderUser(profile: HeaderProfile): HeaderUser {
+function toHeaderUser(profile: ProfileResponse): HeaderUser {
   const patient = profile.patientProfile;
 
   return {
@@ -39,7 +39,7 @@ export default function Header({
   profile = null,
 }: {
   mode?: "authenticated" | "public";
-  profile?: HeaderProfile | null;
+  profile?: ProfileResponse | null;
 }) {
   const [user] = useState<HeaderUser | null>(() =>
     profile ? toHeaderUser(profile) : null,

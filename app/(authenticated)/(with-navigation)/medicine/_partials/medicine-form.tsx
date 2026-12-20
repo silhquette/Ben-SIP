@@ -15,7 +15,7 @@ import { MedicineNameCombobox } from "@/components/ui/medicine-name-combobox";
 import { MedicineCombobox } from "../_components/medicine-combobox";
 import { Pill } from "lucide-react";
 
-import { createMedicine } from "@/app/actions/medicine";
+import { createMedicine } from "../_actions/medicine";
 import { MEDICINE_CATEGORY, MEDICINE_DOSE, MEDICINE_RULE} from "../_data/medicine-constants";
 import { type MedicineData } from "../_data/medicine-data";
 import type { MedicineForm } from "../_data/medicine-schema";
@@ -69,23 +69,6 @@ export default function MedicineForm({ medicineNames, onCreated }: {
         <CardDescription className="mt-2 max-w-2xl text-base leading-snug">
           Atur jadwal minum obat dan tandai catatan harian konsumsi obat Anda.
         </CardDescription>
-        <Button
-          className="mt-2 w-fit"
-          type="button"
-          variant="outline"
-          onClick={() => {
-            if (!("Notification" in window)) return;
-            void Notification.requestPermission().then((permission) => {
-              if (permission === "granted") {
-                new Notification("Ben-SIP UPT PKM Benjeng", {
-                  body: "Pengingat telah diaktifkan.",
-                });
-              }
-            });
-          }}
-        >
-          Aktifkan Pengingat Perangkat
-        </Button>
       </CardHeader>
       <CardContent className="pb-2">
         {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
