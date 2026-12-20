@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { deleteMedicine } from "../_actions/medicine";
 import { LOCALE } from "@/lib/constants";
 import type { MedicineData, MedicineLogs } from "../_data/medicine-data";
+import { Bell } from "lucide-react";
 
 function today() {
   return new Date().toISOString().slice(0, 10);
@@ -53,7 +54,12 @@ export default function MedicineList({
     <Card className="mt-5">
       <CardHeader>
         <CardTitle className="text-lg font-bold text-sky-800">Catatan Harian Konsumsi Obat ({new Date().toLocaleDateString(LOCALE, { dateStyle: "long" })})</CardTitle>
-        <CardDescription>Klik tombol Tandai Sudah Diminum setelah meminum obat.</CardDescription>
+        <CardDescription>
+          <div className="flex flex-col gap-2">
+            <span>Klik tombol Tandai Sudah Diminum setelah meminum obat.</span>
+            <Button variant="outline" className={`md:max-w-46 text-primary`}><Bell /><span> Aktifkan Pengingat</span></Button>
+          </div>
+        </CardDescription>
       </CardHeader>
       <CardContent>
         {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
