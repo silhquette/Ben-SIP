@@ -71,7 +71,16 @@ export function calculateFindrisc({
 
   return {
     score,
-    label: `Risiko ${score >= 15 ? "Berat" : score >= 7 ? "Sedang" : "Ringan"}`,
+    label:
+      score >= 21
+        ? "Risiko sangat tinggi"
+        : score >= 15
+          ? "Risiko tinggi"
+          : score >= 12
+            ? "Risiko sedang"
+            : score >= 7
+              ? "Risiko sedikit meningkat"
+              : "Risiko rendah",
     className:
       score >= 15
         ? "border-red-200 bg-red-50 text-red-700"
