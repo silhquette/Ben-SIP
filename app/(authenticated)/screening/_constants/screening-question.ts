@@ -17,7 +17,7 @@ export const QUESTIONS = [
   [
     "q_04",
     "Apakah terdapat riwayat hipertensi pada orang tua?",
-    ["Ya", "Tidak"],
+    ["Tidak ada", "Satu orang tua", "Kedua orang tua"],
   ],
   [
     "q_05", 

@@ -19,7 +19,7 @@ export type ScreeningSimpleAnswer = {
   q_01: "Ya" | "Tidak";
   q_02: "Ya" | "Tidak";
   q_03: "Ya" | "Tidak";
-  q_04: "Ya" | "Tidak";
+  q_04: "Tidak ada" | "Satu orang tua" | "Kedua orang tua" | "Ya" | "Tidak";
   q_05: "Ya" | "Tidak";
   q_06: "Ya" | "Tidak";
   q_07: "Tidak ada" | "Keluarga lain" | "Keluarga inti";

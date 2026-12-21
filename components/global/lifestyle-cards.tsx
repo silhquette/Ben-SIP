@@ -5,6 +5,11 @@ import {
 } from "@/lib/data/screening-types";
 import { getLatestScreening, isAngkakuScreening, isSimpleScreening } from "@/lib/domain/screening";
 import { calculateFindrisc } from "@/lib/domain/risk-findrisc";
+import {
+  FINDRISC_EDUCATION,
+  HYPERTENSION_EDUCATION,
+} from "@/lib/constants";
+import { calculateFraminghamHypertensionRisk } from "@/lib/domain/risk-framingham-hypertension";
 import { getNumberValue } from "@/lib/utils";
 
 type RiskEvaluationCardProps = {
@@ -32,7 +37,36 @@ export function RiskEvaluationCard({
   });
   const sys = getNumberValue(angkakuAnswer?.szSys);
   const dia = getNumberValue(angkakuAnswer?.szDia);
-  const hasBloodPressure = sys !== null && dia !== null;
+  const bmi = getNumberValue(angkakuAnswer?.decImt);
+  const smoker = simpleAnswer?.q_05
+    ? simpleAnswer.q_05 === "Ya"
+    : null;
+  const parentalHypertension = simpleAnswer?.q_04
+    ? simpleAnswer.q_04 === "Kedua orang tua"
+      ? 2
+      : simpleAnswer.q_04 === "Satu orang tua" || simpleAnswer.q_04 === "Ya"
+        ? 1
+        : 0
+    : null;
+  const hypertensionRisk = calculateFraminghamHypertensionRisk({
+    age: getNumberValue(profile?.iAge),
+    sex: profile?.szSex,
+    systolic: sys,
+    diastolic: dia,
+    bmi,
+    smoker,
+    parentalHypertension,
+  });
+  const hasBaselineHypertension =
+    simpleAnswer?.q_03 === "Ya" ||
+    (sys !== null && sys > 140) ||
+    (dia !== null && dia > 90);
+  const applicableHypertensionRisk = hasBaselineHypertension ? null : hypertensionRisk;
+  const dmEducation = dmRisk.score === null
+    ? null
+    : FINDRISC_EDUCATION.find(
+        ({ minScore, maxScore }) => dmRisk.score! >= minScore && dmRisk.score! <= maxScore,
+      );
 
   return (
     <Card>
@@ -64,11 +98,7 @@ export function RiskEvaluationCard({
             <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${dmRisk.className}`}>
               {dmRisk.label}
             </span>
-            <div className="mt-4 rounded-lg border-l-4 border-sky-700 bg-white p-3 text-sm leading-relaxed text-slate-600">
-              Lengkapi data dan pertahankan pola makan sehat, aktivitas fisik
-              minimal 150 menit/minggu, serta evaluasi faktor risiko secara
-              berkala.
-            </div>
+            {dmEducation && <EducationSection {...dmEducation} compact />}
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
@@ -76,20 +106,44 @@ export function RiskEvaluationCard({
               Faktor risiko Hipertensi (framingham)
             </div>
             <div className="my-2 text-2xl font-extrabold text-slate-800">
-              {hasBloodPressure
-                ? sys >= 140 || dia >= 90
-                  ? "Risiko tinggi"
-                  : "Risiko terpantau"
-                : "- %"}
+              {applicableHypertensionRisk ? `${applicableHypertensionRisk.fourYear.toFixed(1)}%` : "-"}
             </div>
-            <div className="rounded-lg border-l-4 border-sky-700 bg-white p-3 text-sm leading-relaxed text-slate-600">
-              Batasi garam maksimal 5 gram per hari, olahraga teratur, dan
-              lakukan pemeriksaan tekanan darah berkala.
-            </div>
+            {applicableHypertensionRisk ? (
+              <>
+                <div className="grid grid-cols-3 gap-2 text-center text-xs text-slate-600">
+                  <RiskPeriod label="1 tahun" value={applicableHypertensionRisk.oneYear} />
+                  <RiskPeriod label="2 tahun" value={applicableHypertensionRisk.twoYear} />
+                  <RiskPeriod label="4 tahun" value={applicableHypertensionRisk.fourYear} />
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  Probabilitas mengalami hipertensi pada periode tersebut, bukan diagnosis hipertensi saat ini.
+                </p>
+                <EducationSection
+                  title="Panduan menjaga tekanan darah"
+                  items={HYPERTENSION_EDUCATION.lower.items}
+                  compact
+                />
+              </>
+            ) : (
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {hasBaselineHypertension
+                  ? "Model ini ditujukan untuk memprediksi kejadian hipertensi baru. Data saat ini menunjukkan hipertensi atau penggunaan obat antihipertensi."
+                  : "Lengkapi Identitas, Screening Singkat, serta tekanan darah dan IMT di Pantau Angkaku untuk menghitung risiko."}
+              </p>
+            )}
           </div>
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+function RiskPeriod({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-md bg-white p-2">
+      <div className="font-semibold text-slate-700">{value.toFixed(1)}%</div>
+      <div>{label}</div>
+    </div>
   );
 }
 
@@ -137,9 +191,19 @@ export function LifestyleGuideCard() {
   );
 }
 
-function EducationSection({ title, items }: { title: string; items: string[] }) {
+function EducationSection({
+  title,
+  items,
+  compact = false,
+}: {
+  title: string;
+  items: string[];
+  compact?: boolean;
+}) {
   return (
-    <section className="rounded-xl border border-slate-200 border-l-4 border-l-sky-700 bg-slate-50 p-5">
+    <section className={compact
+      ? "mt-4 rounded-lg border-l-4 border-l-sky-700 bg-white p-3"
+      : "rounded-xl border border-slate-200 border-l-4 border-l-sky-700 bg-slate-50 p-5"}>
       <h3 className="mb-3 border-b border-slate-200 pb-2 text-base font-bold text-sky-800">
         {title}
       </h3>
