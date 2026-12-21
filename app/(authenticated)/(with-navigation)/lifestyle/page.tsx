@@ -1,5 +1,4 @@
 import { RiskEvaluationCard } from "@/components/global/lifestyle-cards";
-import { MonitoringHistoryCard } from "./_partials/lifestyle-monitoring-history";
 import { authedFetch } from "@/lib/data/auth";
 import { getMyScreenings } from "@/lib/repository/screening";
 import { requireCompletedScreening } from "@/lib/auth/patient-screening";
@@ -33,7 +32,6 @@ export default async function LifestylePage() {
             screenings={screenings}
             profile={profile.patientProfile}
           />
-          <MonitoringHistoryCard screenings={screenings} />
         </section>
       </main>
     </>
