@@ -1,26 +1,26 @@
 import "server-only";
 
 /**
- * Satu-satunya tempat di project ini yang memanggil `fetch` ke API Laravel.
+ * The only place in this project that calls `fetch` for the Laravel API.
  *
- * Tugasnya hanya tiga:
- * 1. menyusun URL dan header,
- * 2. membuka envelope `{ success, message, data }` milik Laravel,
- * 3. mengubah response gagal menjadi `ApiError`.
+ * It has only three tasks:
+ * 1. build the URL and headers,
+ * 2. unwrap Laravel's `{ success, message, data }` response,
+ * 3. turn failed responses into `ApiError`.
  *
- * Tidak ada logika bisnis di sini. Token dioper lewat parameter, bukan dibaca
- * dari cookie, supaya file ini tetap bisa dipakai untuk request tanpa login
- * (misalnya login itu sendiri).
+ * There is no business logic here. The token is passed as a parameter instead
+ * of being read from a cookie, so this file can also be used for requests that
+ * do not require login, such as the login request itself.
  */
 
 const BASE_URL = process.env.API_BASE_URL;
 
 export class ApiError extends Error {
   constructor(
-    /** HTTP status dari Laravel. 401 = token tidak valid, 422 = validasi gagal. */
+    /** HTTP status from Laravel. 401 = invalid token, 422 = validation failed. */
     readonly status: number,
     message: string,
-    /** Isi `errors` dari Laravel, untuk ditampilkan per field. */
+    /** Contents of Laravel's `errors`, shown for each field. */
     readonly fields: Record<string, string[]> = {},
   ) {
     super(message);
@@ -31,7 +31,7 @@ export class ApiError extends Error {
 type ApiOptions = {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   body?: unknown;
-  /** Sanctum bearer token. Kosongkan untuk endpoint publik seperti login. */
+  /** Sanctum bearer token. Leave empty for public endpoints such as login. */
   token?: string;
 };
 
@@ -47,14 +47,14 @@ export async function apiFetch<T>(
     method: options.method ?? "GET",
     headers: {
       "Content-Type": "application/json",
-      // Tanpa ini Laravel membalas HTML/redirect saat error, bukan JSON.
+      // Without this, Laravel returns HTML or a redirect on errors instead of JSON.
       Accept: "application/json",
       ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
     },
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
-    // Tanpa timeout, satu request yang menggantung bisa menahan halaman.
+    // Without a timeout, one hanging request could block the page.
     signal: AbortSignal.timeout(10_000),
-    // Data pasien tidak boleh di-cache.
+    // Patient data must not be cached.
     cache: "no-store",
   });
 

@@ -3,14 +3,14 @@ import "server-only";
 import { apiFetch } from "@/lib/api/client";
 
 /**
- * Endpoint auth Laravel, dalam bentuk fungsi TypeScript.
+ * Laravel authentication endpoints as TypeScript functions.
  *
- * File ini tidak tahu-menahu soal cookie. Tugasnya hanya memanggil API dan
- * mengembalikan data yang sudah bertipe. Kalau nanti ada endpoint baru
- * (misalnya /auth/tokens untuk revoke perangkat), tambahkan di sini.
+ * This file does not handle cookies. It only calls the API and returns typed
+ * data. Add new endpoints here if needed, such as /auth/tokens for revoking a
+ * device.
  */
 
-/** Bentuk user sesuai `App\Http\Resources\UserResource` di Laravel. */
+/** User shape based on Laravel's `App\Http\Resources\UserResource`. */
 export type ApiUser = {
   szUserId: string;
   szName: string;
@@ -42,6 +42,13 @@ export type RegisterInput = {
   szPassword_confirmation: string;
 };
 
+/**
+ * Authenticates a user with their identity and password.
+ * @param szIdentity The user's NIK or username.
+ * @param szIdentityType The type of identity used to log in.
+ * @param szPassword The user's password.
+ * @returns A promise containing the authenticated user and token.
+ */
 export function login(szIdentity: string, szIdentityType: IdentityType, szPassword: string) {
   return apiFetch<LoginResult>("/api/v1/auth/login", {
     method: "POST",
@@ -49,6 +56,11 @@ export function login(szIdentity: string, szIdentityType: IdentityType, szPasswo
   });
 }
 
+/**
+ * Checks whether a NIK is already registered.
+ * @param szNIK The NIK to check.
+ * @returns A promise containing the registration status.
+ */
 export function checkNik(szNIK: string) {
   return apiFetch<{ exists: boolean }>("/api/v1/auth/check-nik", {
     method: "POST",
@@ -56,6 +68,11 @@ export function checkNik(szNIK: string) {
   });
 }
 
+/**
+ * Registers a new user.
+ * @param input The user's registration data.
+ * @returns A promise containing the registered user and token.
+ */
 export function register(input: RegisterInput) {
   return apiFetch<LoginResult>("/api/v1/auth/register", {
     method: "POST",
@@ -63,10 +80,20 @@ export function register(input: RegisterInput) {
   });
 }
 
+/**
+ * Logs out the current user.
+ * @param token The user's Sanctum bearer token.
+ * @returns A promise that resolves when the logout request succeeds.
+ */
 export function logout(token: string) {
   return apiFetch<[]>("/api/v1/auth/logout", { method: "POST", token });
 }
 
+/**
+ * Gets the profile of the authenticated user.
+ * @param token The user's Sanctum bearer token.
+ * @returns A promise containing the authenticated user's profile.
+ */
 export function me(token: string) {
   return apiFetch<ApiUser>("/api/v1/auth/me", { token });
 }

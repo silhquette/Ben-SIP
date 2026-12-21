@@ -4,11 +4,11 @@ import { cookies } from "next/headers";
 import { EncryptJWT, jwtDecrypt } from "jose";
 
 /**
- * Satu-satunya tempat yang membaca dan menulis cookie sesi.
+ * The only place that reads and writes the session cookie.
  *
- * Isi cookie adalah JWE (terenkripsi), bukan sekadar JWT yang ditandatangani.
- * Alasannya: di dalamnya ada Sanctum token. Kalau hanya ditandatangani, token
- * itu masih bisa dibaca siapa pun yang memegang cookie.
+ * The cookie contains an encrypted JWE, not only a signed JWT.
+ * This is because it contains the Sanctum token. If it were only signed, the
+ * token could still be read by anyone who had the cookie.
  */
 
 const COOKIE_NAME = "ben_sip_session";
@@ -23,7 +23,7 @@ function getKey() {
 }
 
 export type Session = {
-  /** Sanctum token. Hanya dipakai di server, tidak pernah dikirim ke browser. */
+  /** Sanctum token. Used only on the server and never sent to the browser. */
   token: string;
   userId: string;
   roles: string[];
@@ -47,8 +47,8 @@ export async function createSession(session: Session) {
 }
 
 /**
- * Mengembalikan null kalau cookie tidak ada, rusak, atau sudah kedaluwarsa.
- * Pemanggil tidak perlu membedakan ketiga kasus itu.
+ * Returns null if the cookie is missing, invalid, or expired.
+ * Callers do not need to distinguish between these cases.
  */
 export async function readSession(): Promise<Session | null> {
   const raw = (await cookies()).get(COOKIE_NAME)?.value;
