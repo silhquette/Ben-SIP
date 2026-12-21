@@ -70,8 +70,8 @@ export default function RegisterPage() {
       <div className="mx-auto w-full max-w-3xl">
         <header className="mb-6 flex items-center gap-3">
           <div className="flex">
-            <RegencyLogo />
-            <HospitalLogo />
+            <RegencyLogo className="md:size-20! size-16!" />
+            <HospitalLogo className="md:size-20! size-16!" />
           </div>
           <div><h1 className="text-lg font-bold">Ben-SIP</h1><p className="text-sm text-muted-foreground">Buat akun pasien</p></div>
         </header>
