@@ -1,18 +1,34 @@
 export { cn } from "cn";
 export type AnswerValue = string | number | null | undefined;
 
+/**
+ * Returns a displayable answer value.
+ *
+ * Empty, null, and undefined values are replaced with the provided fallback.
+ * Other values are converted to strings.
+ */
 export function getAnswerValue(value: AnswerValue, fallback = "-"): string {
   return value === undefined || value === null || value === ""
     ? fallback
     : String(value);
 }
 
-// Number
+/**
+ * Converts an unknown value to a finite number.
+ *
+ * Returns null when the value cannot be converted to a valid number.
+ */
 export function getNumberValue(value: unknown): number | null {
   const number = typeof value === "number" ? value : Number(value);
   return Number.isFinite(number) ? number : null;
 }
 
+/**
+ * Formats a date or timestamp for display using the Indonesian locale.
+ *
+ * Returns "-" for an empty value and returns the original value when it is
+ * not a valid date.
+ */
 export function formatDate(value: AnswerValue): string {
   if (!value) return "-";
   const date = new Date(String(value));
@@ -23,6 +39,12 @@ export function formatDate(value: AnswerValue): string {
   }).format(date);
 }
 
+/**
+ * Escapes text for use in an iCalendar (ICS) file.
+ *
+ * Backslashes, semicolons, commas, and line breaks must be escaped according
+ * to the iCalendar text format.
+ */
 export function escapeIcsText(value: string): string {
   return value
     .replace(/\\/g, "\\\\")
@@ -31,6 +53,12 @@ export function escapeIcsText(value: string): string {
     .replace(/\r?\n/g, "\\n");
 }
 
+/**
+ * Formats a date as YYYYMMDD in the given time zone.
+ *
+ * This format is useful for date-only values in calendar files because it does
+ * not include a time or time-zone offset.
+ */
 export function formatDateInTimeZone(date: Date, timeZone: string): string {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone,
@@ -43,6 +71,11 @@ export function formatDateInTimeZone(date: Date, timeZone: string): string {
   return `${values.year}${values.month}${values.day}`;
 }
 
+/**
+ * Formats a date as an iCalendar UTC timestamp.
+ *
+ * The result uses the compact format YYYYMMDDTHHMMSSZ.
+ */
 export function formatTimestamp(date: Date): string {
   return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }

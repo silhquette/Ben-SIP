@@ -6,16 +6,16 @@ import { ApiError, apiFetch } from "@/lib/api/client";
 import { deleteSession, readSession } from "@/lib/session";
 
 /**
- * Lapisan data untuk auth.
+ * Data layer for authentication.
  *
- * `verifySession()` adalah gerbang utama. Middleware hanya mengecek ada atau
- * tidaknya cookie (optimistic), jadi pengecekan yang sebenarnya ada di sini.
+ * `verifySession()` is the main entry point. The middleware only checks whether
+ * a cookie exists as an optimistic check, so the real check happens here.
  */
 
 /**
- * Mengembalikan sesi yang valid, atau mengalihkan ke /login.
- * Dibungkus `cache()` supaya dalam satu kali render tidak membaca cookie
- * berkali-kali walau dipanggil dari beberapa tempat.
+ * Returns a valid session or redirects to /login.
+ * Wrapped with `cache()` so the cookie is not read multiple times during one
+ * render, even when this function is called from several places.
  */
 export const verifySession = cache(async () => {
   const session = await readSession();
@@ -24,11 +24,11 @@ export const verifySession = cache(async () => {
 });
 
 /**
- * `apiFetch` + token dari cookie, untuk endpoint yang butuh login.
+ * `apiFetch` with the token from the cookie, for endpoints that require login.
  *
- * Kalau Laravel membalas 401 (token sudah dicabut dari perangkat lain atau
- * kedaluwarsa), sesi dibersihkan lalu user dikirim ke halaman login. Tanpa ini
- * cookie akan jadi zombie sampai 30 hari.
+ * If Laravel returns 401 because the token was revoked on another device or
+ * expired, the session is cleared and the user is sent to the login page.
+ * Without this, the cookie would remain active for up to 30 days.
  *
  * Contoh pemakaian di Server Component:
  *   const data = await authedFetch<Screening[]>("/api/v1/screening");
@@ -45,8 +45,8 @@ export async function authedFetch<T>(
     if (!(error instanceof ApiError) || error.status !== 401) throw error;
   }
 
-  // `redirect()` sengaja di luar try/catch: ia melempar error sebagai kontrol
-  // alur, jadi kalau ditaruh di dalam catch ia akan tertangkap sendiri.
+  // `redirect()` is intentionally outside the try/catch because it throws an
+  // error as a control-flow signal. If placed inside the catch, it would catch itself.
   await deleteSession();
   redirect("/login");
 }
