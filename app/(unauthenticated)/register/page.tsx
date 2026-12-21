@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { ArrowRight, LockKeyhole, UserRound } from "lucide-react";
@@ -10,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { HospitalLogo, RegencyLogo } from "@/components/global/logo";
 
 const DESA = ["Benjeng", "Bulurejo", "Deliksumber", "Glindah", "Kedungrukem"];
 const DUSUN = ["Krajan", "Sumberrejo", "Balong", "Gempol"];
@@ -69,7 +69,10 @@ export default function RegisterPage() {
     <main className="min-h-svh bg-muted/40 px-4 py-8 text-foreground sm:py-12">
       <div className="mx-auto w-full max-w-3xl">
         <header className="mb-6 flex items-center gap-3">
-          <Image src="/Lambang_Kabupaten_Gresik.webp" alt="Lambang Kabupaten Gresik" width={64} height={64} className="size-16 rounded-xl bg-white object-contain p-1" />
+          <div className="flex">
+            <RegencyLogo />
+            <HospitalLogo />
+          </div>
           <div><h1 className="text-lg font-bold">Ben-SIP</h1><p className="text-sm text-muted-foreground">Buat akun pasien</p></div>
         </header>
 

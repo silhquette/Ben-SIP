@@ -21,18 +21,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-
-function Logo() {
-  return (
-    <Image
-      src="/Lambang_Kabupaten_Gresik.webp"
-      alt="Lambang Kabupaten Gresik"
-      width={96}
-      height={96}
-      className="size-24 rounded-[14px] bg-(--color-surface-raised) object-contain p-2"
-    />
-  );
-}
+import { HospitalLogo, RegencyLogo } from "@/components/global/logo";
 
 /** Kotak pesan error, dipakai untuk error umum maupun error per field. */
 function FieldError({ children }: { children?: string }) {
@@ -88,7 +77,10 @@ export default function LoginPage() {
       <section className="flex items-center justify-center bg-background px-5 py-10 sm:px-8 lg:px-12 xl:px-20">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center justify-center lg:justify-start gap-4 lg:hidden">
-            <Logo />
+            <div className="flex">
+              <RegencyLogo className="size-24!" />
+              <HospitalLogo className="size-24!" />
+            </div>
             <div className="hidden lg:block">
               <p className="font-bold text-foreground">Ben-SIP</p>
               <p className="text-sm text-muted-foreground">
@@ -100,7 +92,10 @@ export default function LoginPage() {
           <Card className="border-0 bg-transparent shadow-none ring-0 overflow-visible">
             <CardHeader className="gap-4 px-0">
               <div className="hidden lg:block">
-                <Logo />
+                <div className="flex">
+                  <RegencyLogo className="size-24!" />
+                  <HospitalLogo className="size-24!" />
+                </div>
               </div>
               <div>
                 <CardTitle className="text-2xl font-bold tracking-tight sm:text-3xl">
