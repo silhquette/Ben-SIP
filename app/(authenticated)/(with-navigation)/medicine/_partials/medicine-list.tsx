@@ -7,6 +7,7 @@ import { deleteMedicine } from "../_actions/medicine";
 import { LOCALE } from "@/lib/constants";
 import type { MedicineData, MedicineLogs } from "../_data/medicine-data";
 import { Bell } from "lucide-react";
+import { createMedicineCalendar } from "../_utils/medicine-calendar";
 
 function today() {
   return new Date().toISOString().slice(0, 10);
@@ -24,8 +25,30 @@ export default function MedicineList({
   onDeleted: (id: string) => void;
 }) {
   const [submitting, setSubmitting] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const log = logs[today()] || {};
+
+  const downloadCalendar = () => {
+    if (!meds.length || isGenerating) return;
+
+    setIsGenerating(true);
+    try {
+      const calendar = createMedicineCalendar(meds);
+      const blob = new Blob([calendar], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "pengingat-obat.ics";
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      // Invalid medicine data should not trigger a download.
+    } finally {
+      setIsGenerating(false);
+    }
+  };
 
   const toggleTaken = (medicine: MedicineData) => {
     const next = { ...logs, [today()]: { ...log } };
@@ -57,7 +80,16 @@ export default function MedicineList({
         <CardDescription>
           <div className="flex flex-col gap-2">
             <span>Klik tombol Tandai Sudah Diminum setelah meminum obat.</span>
-            <Button variant="outline" className={`md:max-w-46 text-primary`}><Bell /><span> Aktifkan Pengingat</span></Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="md:max-w-46 text-primary"
+              disabled={!meds.length || isGenerating}
+              onClick={downloadCalendar}
+            >
+              <Bell />
+              <span>Unduh Pengingat (.ics)</span>
+            </Button>
           </div>
         </CardDescription>
       </CardHeader>
