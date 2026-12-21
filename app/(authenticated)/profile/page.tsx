@@ -2,6 +2,7 @@ import { RegencyLogo, HospitalLogo } from "@/components/global/logo";
 import { authedFetch } from "@/lib/data/auth";
 import { requireCompletedScreening } from "@/lib/auth/patient-screening";
 import ProfileForm from "./_partials/profile-form";
+import ProfileBackButton from "./_components/profile-back-button";
 
 type ProfileResponse = {
   szName: string;
@@ -40,28 +41,34 @@ export default async function ProfilePage() {
           </div>
         </header>
 
-         <ProfileForm
-           initial={patient ? {
-             szName: profile.szName,
-             iAge: String(patient.iAge),
-             szSex: patient.szSex,
-             szJob: patient.szJob,
-             szAddress1: patient.szAddress1,
-             szAddress2: patient.szAddress2,
-             szAddress3: patient.szAddress3,
-             phone: profile.szPhone,
-             updatedAt: patient.updated_at,
-           } : {
-             szName: profile.szName,
-             iAge: "",
-             szSex: "",
-             szJob: "",
-             szAddress1: "",
-             szAddress2: "",
-             szAddress3: "",
-             phone: profile.szPhone,
-           }}
-         />
+        <ProfileBackButton />
+
+        <ProfileForm
+          initial={
+            patient
+              ? {
+                  szName: profile.szName,
+                  iAge: String(patient.iAge),
+                  szSex: patient.szSex,
+                  szJob: patient.szJob,
+                  szAddress1: patient.szAddress1,
+                  szAddress2: patient.szAddress2,
+                  szAddress3: patient.szAddress3,
+                  phone: profile.szPhone,
+                  updatedAt: patient.updated_at,
+                }
+              : {
+                  szName: profile.szName,
+                  iAge: "",
+                  szSex: "",
+                  szJob: "",
+                  szAddress1: "",
+                  szAddress2: "",
+                  szAddress3: "",
+                  phone: profile.szPhone,
+                }
+          }
+        />
 
         <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
           Pastikan data identitas yang Anda masukkan sudah benar. Data ini akan
