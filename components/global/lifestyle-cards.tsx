@@ -38,7 +38,7 @@ export function RiskEvaluationCard({
     <Card>
       <CardHeader className="border-b border-slate-100">
         <CardTitle className="text-lg font-bold text-sky-800">
-          Evaluasi Faktor Risiko DM &amp; Hipertensi
+          Evaluasi Faktor Risiko Diabetes Mellitus &amp; Hipertensi
         </CardTitle>
         <p className="text-sm leading-relaxed text-muted-foreground">
           Penilaian risiko dihitung berdasarkan data Identitas, Screening
@@ -56,7 +56,7 @@ export function RiskEvaluationCard({
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
             <div className="text-xs font-bold uppercase tracking-wide text-slate-500">
-              Faktor Risiko DM (FINDRISC)
+              Faktor Risiko diabetes mellitus (Findrisc)
             </div>
             <div className="my-2 text-2xl font-extrabold text-slate-800">
               {dmRisk.score === null ? "- / 26" : `${dmRisk.score} / 26 poin`}
@@ -73,7 +73,7 @@ export function RiskEvaluationCard({
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
             <div className="text-xs font-bold uppercase tracking-wide text-slate-500">
-              Faktor Risiko HT (Framingham)
+              Faktor risiko Hipertensi (framingham)
             </div>
             <div className="my-2 text-2xl font-extrabold text-slate-800">
               {hasBloodPressure
