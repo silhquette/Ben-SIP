@@ -10,11 +10,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { LOCALE } from "@/lib/constants";
+import { Calendar } from "lucide-react";
 import {
   deleteControl,
   updateControl,
 } from "../_actions/control";
 import type { PatientControl } from "../_data/control-data";
+import { createControlCalendar } from "../_utils/control-calendar";
 
 export default function ControlList({
   controls,
@@ -26,7 +28,30 @@ export default function ControlList({
   onDeleted: (id: string) => void;
 }) {
   const [submitting, setSubmitting] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const activeControls = controls.filter((control) => !control.bFinished);
+
+  const downloadCalendar = () => {
+    if (!activeControls.length || isGenerating) return;
+
+    setIsGenerating(true);
+    try {
+      const calendar = createControlCalendar(activeControls);
+      const blob = new Blob([calendar], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "jadwal-kontrol.ics";
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      // Invalid control data should not trigger a download.
+    } finally {
+      setIsGenerating(false);
+    }
+  };
 
   const toggleFinished = async (control: PatientControl) => {
     setSubmitting(true);
@@ -68,6 +93,16 @@ export default function ControlList({
         <CardDescription>
           Tandai jadwal sebagai selesai setelah pemeriksaan dilakukan.
         </CardDescription>
+        <Button
+          type="button"
+          variant="outline"
+          className="text-primary"
+          disabled={!activeControls.length || isGenerating}
+          onClick={downloadCalendar}
+        >
+          <Calendar />
+          <span>Unduh Jadwal Kontrol (.ics)</span>
+        </Button>
       </CardHeader>
       <CardContent>
         {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
