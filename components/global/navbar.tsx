@@ -7,8 +7,8 @@ import { usePathname } from "next/navigation";
 const navItems = [
   { href: "/home", label: "Beranda", icon: House },
   { href: "/screening/angkaku", label: "Pantau Angkaku", icon: ClipboardList },
-  { href: "/medicine", label: "Obatku", icon: Pill },
-  { href: "/control", label: "Kontrolku", icon: Calendar },
+  { href: "/medicine", label: "Obatku", icon: Pill, permission: "patient-medicine.access" },
+  { href: "/control", label: "Kontrolku", icon: Calendar, permission: "patient-control.access" },
   { href: "/lifestyle", label: "Gaya Hidup", icon: HeartPulse },
 ];
 
@@ -22,8 +22,9 @@ function isNavItemActive(pathname: string | null, href: string) {
   return currentPath === href || currentPath.startsWith(`${href}/`);
 }
 
-export default function Navbar() {
+export default function Navbar({ permissions = [] }: { permissions?: string[] }) {
   const pathname = usePathname();
+  const availablePermissions = new Set(permissions);
 
   return (
     <nav
@@ -32,7 +33,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-260 items-center justify-start overflow-x-auto px-4 py-3 sm:px-6">
         <div className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50/80 p-1.5 sm:w-auto sm:min-w-0">
-          {navItems.map(({ href, label, icon: Icon }) => {
+          {navItems.filter(({ permission }) => !permission || availablePermissions.has(permission)).map(({ href, label, icon: Icon }) => {
             const isActive = isNavItemActive(pathname, href);
 
             return (

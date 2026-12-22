@@ -10,13 +10,28 @@ type MedicineNameComboboxProps = {
   onValueChange: (value: string) => void;
 };
 
+const INITIAL_MEDICINE_ITEMS = [
+  "Amlodipine 5 mg",
+  "Amlodipine 10 mg",
+  "Candesartan 8 mg",
+  "Candesartan 16 mg",
+  "Captopril 12,5 mg",
+  "Captopril 25 mg",
+  "Captopril 50 mg",
+  "Metformin 500 mg",
+  "Glimepiride 2 mg",
+  "Glimepiride 4 mg",
+  "Glibenclamide 5 mg",
+] as const;
+
 export function MedicineNameCombobox({
   value,
   items,
   onValueChange,
 }: MedicineNameComboboxProps) {
   const [open, setOpen] = useState(false);
-  const filteredItems = items.filter((item) =>
+  const availableItems = Array.from(new Set([...INITIAL_MEDICINE_ITEMS, ...items]));
+  const filteredItems = availableItems.filter((item) =>
     item.toLowerCase().includes(value.trim().toLowerCase()),
   );
 

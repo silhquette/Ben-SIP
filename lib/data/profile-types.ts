@@ -13,4 +13,5 @@ export type ProfileResponse = {
   szName: string;
   szPhone: string | null;
   patientProfile: PatientProfile | null;
+  permissions: string[];
 };
