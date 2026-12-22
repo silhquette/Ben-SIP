@@ -10,12 +10,20 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxItem,
+  ComboboxInput,
+  ComboboxList,
+} from "@/components/ui/combobox";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { createControl } from "../_actions/control";
 import {
   CONTROL_DEFAULT_PLACE,
   CONTROL_DEFAULT_TIME,
+  CONTROL_LOCATION_OPTIONS,
 } from "../_data/control-constants";
 import type { PatientControl } from "../_data/control-data";
 import type { ControlForm } from "../_data/control-schema";
@@ -106,14 +114,31 @@ export default function ControlForm({
               <FieldLabel htmlFor="control-place">
                 Poli / Lokasi Kontrol
               </FieldLabel>
-              <Input
-                id="control-place"
+              <Combobox
+                items={CONTROL_LOCATION_OPTIONS}
                 value={form.szLocation}
-                onChange={(event) =>
-                  setForm({ ...form, szLocation: event.target.value })
-                }
-                required
-              />
+                onValueChange={(value) => {
+                  if (typeof value === "string") {
+                    setForm({ ...form, szLocation: value });
+                  }
+                }}
+              >
+                <ComboboxInput
+                  id="control-place"
+                  className="w-full"
+                  placeholder="Pilih lokasi kontrol"
+                  required
+                />
+                <ComboboxContent>
+                  <ComboboxList>
+                    {(item) => (
+                      <ComboboxItem key={item} value={item}>
+                        {item}
+                      </ComboboxItem>
+                    )}
+                  </ComboboxList>
+                </ComboboxContent>
+              </Combobox>
             </Field>
             <Field className="md:col-span-3">
               <FieldLabel htmlFor="control-note">
