@@ -209,7 +209,7 @@ export default function Angkaku({
     setSyncStatus("synced");
 
     if (redirectOnSubmit) {
-      router.push("/home");
+      router.push("/lifestyle");
       return;
     }
 

@@ -68,7 +68,7 @@ export default function ControlForm({
           <span className="rounded-md bg-sky-600 p-1.5 text-white">
             <BookCheck aria-hidden="true" className="size-5" />
           </span>
-          <span>Pantau Angkaku</span>
+          <span>Kontrolku</span>
         </CardTitle>
         <CardDescription className="mt-2 max-w-2xl text-base leading-snug">
           Catat jadwal pemeriksaan kesehatan Anda.
