@@ -3,6 +3,7 @@ import { authedFetch } from "@/lib/data/auth";
 import { getMyScreenings } from "@/lib/repository/screening";
 import { requireCompletedScreening } from "@/lib/auth/patient-screening";
 import type { ProfileResponse } from "@/lib/data/profile-types";
+import Image from "next/image";
 
 export default async function LifestylePage() {
   await requireCompletedScreening();
@@ -32,6 +33,9 @@ export default async function LifestylePage() {
             screenings={screenings}
             profile={profile.patientProfile}
           />
+
+          <Image alt="" src="/Diet Piring T.WEBP" width="1536" height="1024" />
+          <Image alt="" src="/Diet Dash.WEBP" width="1536" height="1024" />
         </section>
       </main>
     </>
