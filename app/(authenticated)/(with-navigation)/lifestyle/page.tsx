@@ -34,8 +34,8 @@ export default async function LifestylePage() {
             profile={profile.patientProfile}
           />
 
-          <Image alt="" src="/Diet_Piring_T.WEBP" width="1536" height="1024" />
-          <Image alt="" src="/Diet_Dash.WEBP" width="1536" height="1024" />
+          <Image alt="Diet Piring" src="/Diet_Piring_T.webp" width="1536" height="1024" />
+          <Image alt="Diet DASH" src="/Diet_DASH.webp" width="1536" height="1024" />
         </section>
       </main>
     </>
