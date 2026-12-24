@@ -58,7 +58,7 @@ export function MonitoringHistoryCard({ screenings }: { screenings: ScreeningRec
                 </tr>
               ) : monitoringHistory.map((item) => (
                 <tr
-                  key={`${item.date}-${item.bloodPressure}`}
+                  key={item.id}
                   className="border-t border-slate-200 text-slate-600"
                 >
                   <td className="p-3 font-medium text-slate-700">{item.date}</td>
@@ -79,7 +79,7 @@ export function MonitoringHistoryCard({ screenings }: { screenings: ScreeningRec
             </p>
           ) : monitoringHistory.map((item) => (
             <article
-              key={`${item.date}-${item.bloodPressure}-mobile`}
+              key={`${item.id}-mobile`}
               className="rounded-xl border border-slate-200 bg-slate-50 p-4"
             >
               <div className="mb-3 flex items-center justify-between gap-3 border-b border-slate-200 pb-3">

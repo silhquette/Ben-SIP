@@ -52,6 +52,7 @@ type AngkakuProps = {
   onBack?: () => void;
   useStepper?: boolean;
   redirectOnSubmit?: boolean;
+  initialData?: Partial<AngkakuForm>;
 };
 
 const AUTOSAVE_DELAY = 1000;
@@ -113,10 +114,18 @@ function formatImt(value: number | null) {
   return value === null ? "" : value.toFixed(1);
 }
 
+function currentDateTimeLocal() {
+  const date = new Date();
+  const offset = date.getTimezoneOffset();
+  const localDate = new Date(date.getTime() - offset * 60 * 1000);
+  return localDate.toISOString().slice(0, 16);
+}
+
 export default function Angkaku({
   onBack,
   useStepper = true,
   redirectOnSubmit = true,
+  initialData,
 }: AngkakuProps) {
   const router = useRouter();
   const [form, setForm] = React.useState<AngkakuForm>(EMPTY_ANGKAKU_FORM);
@@ -129,11 +138,20 @@ export default function Angkaku({
 
   React.useEffect(() => {
     const current = loadAngkaku();
-    setForm(formFromRecord(current));
+    const nextForm = current
+      ? formFromRecord(current)
+      : {
+          ...EMPTY_ANGKAKU_FORM,
+          ...initialData,
+          dtmDate: currentDateTimeLocal(),
+          szNote: "",
+        };
+
+    setForm(nextForm);
     setLastSyncedAt(dateFromValue(current?.dtmSavedAt));
     setSyncStatus(current ? "synced" : "idle");
     setReady(true);
-  }, []);
+  }, [initialData]);
 
   const sys = numberValue(form.szSys);
   const dia = numberValue(form.szDia);
