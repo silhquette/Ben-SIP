@@ -53,7 +53,7 @@ export async function apiFetch<T>(
     },
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
     // Without a timeout, one hanging request could block the page.
-    signal: AbortSignal.timeout(10_000),
+    signal: AbortSignal.timeout(20_000),
     // Patient data must not be cached.
     cache: "no-store",
   });

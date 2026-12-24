@@ -1,4 +1,8 @@
-export type PatientProfile = {
+export interface PatientDiagnose {
+  szDiagnose: string;
+}
+
+export interface PatientProfile {
   szPatientProfileId?: string;
   iAge: number;
   szSex: string;
@@ -7,7 +11,8 @@ export type PatientProfile = {
   szAddress2?: string;
   szAddress3?: string;
   updated_at?: string | null;
-};
+  diagnose?: PatientDiagnose | null;
+}
 
 export type ProfileResponse = {
   szName: string;
