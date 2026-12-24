@@ -17,6 +17,7 @@ export type HeaderUser = {
   szSex: string;
   szJob: string;
   szsAddress: string;
+  diagnose: string | null;
 };
 
 function toHeaderUser(profile: ProfileResponse): HeaderUser {
@@ -31,6 +32,7 @@ function toHeaderUser(profile: ProfileResponse): HeaderUser {
     szsAddress: patient
       ? [patient.szAddress1, patient.szAddress2, patient.szAddress3].filter(Boolean).join(", ")
       : "-",
+    diagnose: patient?.diagnose?.szDiagnose ?? null,
   };
 }
 
@@ -93,7 +95,7 @@ export default function Header({
                     <p className="truncate text-xs text-sky-100">
                       {user.iAge} tahun · {user.szSex} · {user.szJob}
                     </p>
-                    <Badge variant="secondary" className="mt-1">Resiko Diabetes</Badge>
+                    {user.diagnose && <Badge variant="secondary" className="mt-1">{user.diagnose}</Badge>}
                   </>
                 ) : (
                   <>
