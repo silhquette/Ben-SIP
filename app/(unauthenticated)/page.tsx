@@ -53,8 +53,6 @@ export default function Home() {
     <>
       <Header mode="public" />
 
-      <Navbar />     
-
       <main className="flex-1 bg-muted/30 px-4 py-8 sm:py-10">
         <section className="mx-auto w-full max-w-260">
           <div className="max-w-3xl">

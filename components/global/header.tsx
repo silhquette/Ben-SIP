@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ChevronDown, Pencil, UserRound } from "lucide-react";
+import { Activity, useState } from "react";
+import { ChevronDown, LogIn, Pencil, UserRound } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import AuthLogoutModal from "@/components/modals/auth-logout-modal";
@@ -101,22 +101,33 @@ export default function Header({
         })}
       </div>
 
-      <div className="col-span-2 flex items-center gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <UserRound aria-hidden="true" className="size-5" />
+      {mode === "authenticated" && user && (
+        <div className="col-span-2 flex items-center gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <UserRound aria-hidden="true" className="size-5" />
+          </div>
+          <div className="flex flex-col grow">
+            <span className="order-2 leading-tight capitalize line-clamp-1">
+              {user!.szName}
+            </span>
+            <span className="order-4 leading-tight text-neutral-500">
+              {user!.iAge} tahun - {user!.szSex}
+            </span>
+          </div>
+          <Button variant='link' className='order-3'>
+            <ChevronDown />
+          </Button>
         </div>
-        <div className="flex flex-col grow">
-          <span className="order-2 leading-tight capitalize line-clamp-1">
-            {user!.szName}
-          </span>
-          <span className="order-4 leading-tight text-neutral-500">
-            {user!.iAge} tahun - {user!.szSex}
-          </span>
+      )}
+
+      {mode === "public" && (
+        <div className="col-span-2 flex items-center gap-3">
+          <Button variant='secondary' className='order-3'>
+            <LogIn className="mr-1" />
+            <span>Masuk Sebagai Pasien</span>
+          </Button>
         </div>
-        <Button variant='link' className='order-3'>
-          <ChevronDown />
-        </Button>
-      </div>
+      )}
     </header>
   );
 }

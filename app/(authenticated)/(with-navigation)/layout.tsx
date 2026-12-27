@@ -11,7 +11,6 @@ export default async function NavigationLayout({
   return (
     <>
       <Header profile={profile} permissions={profile.permissions} />
-      <Navbar permissions={profile.permissions} />
       {children}
     </>
   );
