@@ -1,22 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, useState } from "react";
+import { useState } from "react";
 import { ChevronDown, LogIn, Pencil, UserRound } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import AuthLogoutModal from "@/components/modals/auth-logout-modal";
 import type { ProfileResponse } from "@/lib/data/profile-types";
 import { HospitalLogo, RegencyLogo } from "./logo";
-import { usePathname } from "next/navigation";
-
-const navItems = [
-  { href: "/home", label: "Beranda" },
-  { href: "/screening/angkaku", label: "Pantau Angkaku" },
-  { href: "/medicine", label: "Obatku", permission: "patient-medicine.access" },
-  { href: "/control", label: "Kontrolku", permission: "patient-control.access" },
-  { href: "/lifestyle", label: "Gaya Hidup" },
-];
+import NavigationBar from "./navbar";
+import { AuthProfileDropdown } from "../modals/auth-profile-dropdown";
 
 export type HeaderUser = {
   szName: string;
@@ -46,16 +39,6 @@ function toHeaderUser(profile: ProfileResponse): HeaderUser {
   };
 }
 
-function isNavItemActive(pathname: string | null, href: string) {
-  const currentPath = pathname ?? "/";
-
-  if (href === "/home") {
-    return currentPath === "/" || currentPath === "/home" || currentPath.startsWith("/home/");
-  }
-
-  return currentPath === href || currentPath.startsWith(`${href}/`);
-}
-
 export default function Header({
   mode = "authenticated",
   profile = null,
@@ -68,9 +51,6 @@ export default function Header({
   const [user] = useState<HeaderUser | null>(() =>
     profile ? toHeaderUser(profile) : null,
   );
-  const loading = mode === "authenticated" && profile === undefined;
-  const pathname = usePathname();
-    const availablePermissions = new Set(permissions);
 
   return (
     <header className="bg-neutral-50 px-20 grid grid-cols-9">
@@ -79,26 +59,7 @@ export default function Header({
         <HospitalLogo className="md:h-14! md:w-14! shrink-0 rounded-[14px] object-contain" />
       </div>
 
-      <div className="col-span-5 flex items-stretch justify-center gap-1">
-        {navItems.filter(({ permission }) => !permission || availablePermissions.has(permission)).map(({ href, label }) => {
-          const isActive = isNavItemActive(pathname, href);
-
-          return (
-            <Link
-              key={href}
-              href={href}
-              aria-current={isActive ? "page" : undefined}
-              className={`group flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5 ${
-                isActive
-                  ? " text-primary font-semibold border-b-2 border-b-primary"
-                  : "text-slate-500 hover:text-primary"
-              }`}
-            >
-              <span>{label}</span>
-            </Link>
-          );
-        })}
-      </div>
+      <NavigationBar permissions={permissions} />
 
       {mode === "authenticated" && user && (
         <div className="col-span-2 flex items-center gap-3">
@@ -107,15 +68,13 @@ export default function Header({
           </div>
           <div className="flex flex-col grow">
             <span className="order-2 leading-tight capitalize line-clamp-1">
-              {user!.szName}
+              {user.szName}
             </span>
-            <span className="order-4 leading-tight text-neutral-500">
-              {user!.iAge} tahun - {user!.szSex}
+            <span className="order-4 leading-tight text-neutral-500 text-sm line-clamp-1">
+              {user.iAge} tahun - {user.szSex} - {user.szJob}
             </span>
           </div>
-          <Button variant='link' className='order-3'>
-            <ChevronDown />
-          </Button>
+          <AuthProfileDropdown />
         </div>
       )}
 
