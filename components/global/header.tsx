@@ -6,7 +6,6 @@ import { ChevronDown, LogIn, Pencil, UserRound } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import AuthLogoutModal from "@/components/modals/auth-logout-modal";
-import { Badge } from "../ui/badge";
 import type { ProfileResponse } from "@/lib/data/profile-types";
 import { HospitalLogo, RegencyLogo } from "./logo";
 import { usePathname } from "next/navigation";
@@ -122,10 +121,13 @@ export default function Header({
 
       {mode === "public" && (
         <div className="col-span-2 flex items-center gap-3">
-          <Button variant='secondary' className='order-3'>
+          <Link
+            href="/login"
+            className={cn(buttonVariants({ variant: "secondary" }), "text-primary")}
+          >
             <LogIn className="mr-1" />
             <span>Masuk Sebagai Pasien</span>
-          </Button>
+          </Link>
         </div>
       )}
     </header>
