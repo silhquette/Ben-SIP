@@ -2,6 +2,9 @@ import { Calendar, ClipboardList, HeartPulse, House, Pill } from "lucide-react";
 
 export const LOCALE = "id-ID";
 
+/**
+ * Navigation used in NavigationBar and NavigationTrail
+ */
 export const NAV_ITEMS = [
   { href: "/home", label: "Beranda", icon: House },
   { href: "/screening/angkaku", label: "Pantau Angkaku", icon: ClipboardList },
@@ -20,6 +23,93 @@ export const NAV_ITEMS = [
   { href: "/lifestyle", label: "Gaya Hidup", icon: HeartPulse },
 ];
 
+/**
+ * Coonst
+ */
+export const DESA = [
+  "Balongmojo",
+  "Balongtunjung",
+  "Bengkelolor",
+  "Bulangkulon",
+  "Bulurejo",
+  "Deliksumber",
+  "Dermo",
+  "Gluranploso",
+  "Kedungsekar",
+  "Kedungrukem",
+  "Klampok",
+  "Lundo",
+  "Munggugianti",
+  "Sedapurklagen",
+  "Sirnoboyo",
+];
+
+export const DUSUN = [
+  "Balong",
+  "Balong Kepuh",
+  "Balong Tunjung",
+  "Balong wangon",
+  "Balongmojo Kidul",
+  "Balongmojo Kulon",
+  "Balongmojo Krajan",
+  "Balongmojo Sawahan",
+  "Batokan",
+  "Benjeng",
+  "Bengkelo Kidul",
+  "Bengkelo Lor",
+  "Boro",
+  "BPH Blok K",
+  "Bulakploso",
+  "Bulangkulon",
+  "Bulurejo",
+  "Deliksumber",
+  "Dermo",
+  "Gempal",
+  "Gempol",
+  "Gluran",
+  "Jemek",
+  "Jeruk 1",
+  "Jeruk 2",
+  "Kacangan",
+  "Kalipang",
+  "Karangasem",
+  "Karangploso",
+  "Kedungkakap",
+  "Kedungploso",
+  "Kedungsambi",
+  "Kedungsekar",
+  "Kedungsekar Lor",
+  "Klampok",
+  "Krajan",
+  "Lepit",
+  "Lidah Buaya (Bulang)",
+  "Lumpang",
+  "Lundo",
+  "Mawar (Delik Kulon)",
+  "Melati (Delik Wetan)",
+  "Melati BPH Blok L",
+  "Mergayu",
+  "Ngablak",
+  "Ngegot",
+  "Ngepung",
+  "Nyayat",
+  "Paras",
+  "Patuk",
+  "Ploso",
+  "Prambon",
+  "Rayung",
+  "Sedapurklagen",
+  "Sensifera (Sumber)",
+  "Setran",
+  "Sirnoboyo",
+  "Sumberrejo",
+  "Telbek",
+  "Wonokerto",
+];
+
+/**
+ * Lifestyle Risk Content
+ */
 export type LifestyleRiskEducation = {
   title: string;
   items: string[];
