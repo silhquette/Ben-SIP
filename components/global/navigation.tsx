@@ -69,7 +69,7 @@ export function NavigationTrail({
   return (
     <nav
       aria-label="Navigasi utama"
-      className="col-span-5 flex items-stretch justify-center gap-1"
+      className="flex flex-col items-start justify-start gap-2"
     >
       {NAV_ITEMS
         .filter(
@@ -84,11 +84,7 @@ export function NavigationTrail({
               key={href}
               href={href}
               aria-current={isActive ? "page" : undefined}
-              className={`group flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5 ${
-                isActive
-                  ? " text-primary font-semibold border-b-2 border-b-primary"
-                  : "text-slate-500 hover:text-primary"
-              }`}
+              className={`group flex shrink-0 items-center justify-center gap-2 whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5 text-neutral-200 hover:text-neutral-50`}
             >
               <span>{label}</span>
             </Link>
