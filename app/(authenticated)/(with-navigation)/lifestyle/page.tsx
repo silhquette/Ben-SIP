@@ -1,15 +1,14 @@
 import { RiskEvaluationCard } from "@/components/global/lifestyle-cards";
-import { authedFetch } from "@/lib/data/auth";
 import { getMyScreenings } from "@/lib/repository/screening";
+import { getProfile } from "@/lib/repository/profile";
 import { requireCompletedScreening } from "@/lib/auth/patient-screening";
-import type { ProfileResponse } from "@/lib/data/profile-types";
 import Image from "next/image";
 
 export default async function LifestylePage() {
   await requireCompletedScreening();
   const [screenings, profile] = await Promise.all([
     getMyScreenings(),
-    authedFetch<ProfileResponse>("/api/v1/profile"),
+    getProfile(),
   ]);
 
   return (

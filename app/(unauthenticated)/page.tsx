@@ -4,7 +4,7 @@ import { useState } from "react";
 import Header from "@/components/global/header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import Navbar from "@/components/global/navbar";
+import Navbar from "@/components/global/navigation";
 import { LifestyleGuideCard } from "@/components/global/lifestyle-cards";
 
 type MythCategory = "DM" | "HT";

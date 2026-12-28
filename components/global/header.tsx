@@ -8,7 +8,7 @@ import { cn } from "cn";
 import AuthLogoutModal from "@/components/modals/auth-logout-modal";
 import type { ProfileResponse } from "@/lib/data/profile-types";
 import { HospitalLogo, RegencyLogo } from "./logo";
-import NavigationBar from "./navbar";
+import { NavigationBar } from "./navigation";
 import { AuthProfileDropdown } from "../modals/auth-profile-dropdown";
 
 export type HeaderUser = {

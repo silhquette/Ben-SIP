@@ -1,25 +1,38 @@
 import { PhoneCall } from "lucide-react";
 import Link from "next/link";
 import { HospitalLogo, RegencyLogo } from "./logo";
+import { NavigationTrail } from "./navigation";
 
-export function Footer() {
+export function Footer({
+  permissions = [],
+}: {
+  permissions?: string[];
+}) {
   return (
-    <footer className="mt-auto border-t border-neutral-200 bg-white px-4 py-7 text-sm text-neutral-700 md:py-8">
+    <footer className="mt-auto border-t bg-primary px-4 py-7 text-sm text-neutral-700 md:py-8">
       <div className="mx-auto flex max-w-260 flex-col gap-7 md:flex-row md:items-start md:justify-between md:gap-12">
         <div className="max-w-full">
-          <div className="flex items-center gap-4">
-            <div className="flex">
-              <RegencyLogo className="size-2" />
-              <HospitalLogo className="size-2" />
-            </div>
-            <div>
-              <p className="text-lg font-bold text-neutral-950">Ben-SIP</p>
-              <p>UPT Puskesmas Benjeng, Kabupaten Gresik</p>
-            </div>
+          <div className="flex">
+            <RegencyLogo className="size-2" />
+            <HospitalLogo className="size-2" />
           </div>
-          <p className="mt-2 text-neutral-500">Layanan pemantauan mandiri diabetes melitus dan hipertensi.</p>
+          <div>
+            <p className="text-lg text-primary-foreground">Ben-SIP</p>
+            <p className="text-lg text-primary-foreground">Benjeng Sehat, Informatif, Produktif</p>
+          </div>
+          <p className="mt-2 text-neutral-100">Layanan pemantauan mandiri diabetes melitus dan hipertensi.</p>
         </div>
-        <div className="grid w-full max-w-110 gap-4 sm:grid-cols-2">
+        <div className="text-primary-foreground">
+          <h3 className="text-lg font-semibold">UPT Puskesmas Benjeng, Kabupaten Gresik</h3>
+          <p>Jl. Raya Nyanyat No. 34, Bulurejo, Kec. Benjeng, Kabupaten Gresik, Jawa Timur 61172</p>
+          <p>Phone: (031) 7921167 / 0821-4321-3520</p>
+          <p>24-Hour / Emergency Line: 0823-3349-9800</p>
+          <p>Email: puskbenj@gmail.com</p>
+        </div>
+        
+        <NavigationTrail permissions={permissions} />
+
+        <div className="w-full max-w-110 gap-4 sm:grid-cols-2 hidden">
           <Link
             className="group flex min-h-11 items-start gap-3 rounded-xl border border-neutral-200 px-3.5 py-3 transition hover:border-sky-600 hover:bg-sky-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
             href="https://wa.me/6282143213520"

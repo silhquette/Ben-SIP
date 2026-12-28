@@ -1,26 +1,12 @@
 import { RegencyLogo, HospitalLogo } from "@/components/global/logo";
-import { authedFetch } from "@/lib/data/auth";
+import { getProfile } from "@/lib/repository/profile";
 import { requireCompletedScreening } from "@/lib/auth/patient-screening";
 import ProfileForm from "./_partials/profile-form";
 import ProfileBackButton from "./_components/profile-back-button";
 
-type ProfileResponse = {
-  szName: string;
-  szPhone: string;
-  patientProfile: {
-    iAge: number;
-    szSex: string;
-    szJob: string;
-    szAddress1: string;
-    szAddress2: string;
-    szAddress3: string;
-    updated_at: string;
-  } | null;
-};
-
 export default async function ProfilePage() {
   await requireCompletedScreening();
-  const profile = await authedFetch<ProfileResponse>("/api/v1/profile");
+  const profile = await getProfile();
   const patient = profile.patientProfile;
 
   return (
@@ -50,12 +36,12 @@ export default async function ProfilePage() {
                   szName: profile.szName,
                   iAge: String(patient.iAge),
                   szSex: patient.szSex,
-                  szJob: patient.szJob,
-                  szAddress1: patient.szAddress1,
-                  szAddress2: patient.szAddress2,
-                  szAddress3: patient.szAddress3,
-                  phone: profile.szPhone,
-                  updatedAt: patient.updated_at,
+                  szJob: patient.szJob ?? "",
+                  szAddress1: patient.szAddress1 ?? "",
+                  szAddress2: patient.szAddress2 ?? "",
+                  szAddress3: patient.szAddress3 ?? "",
+                  phone: profile.szPhone ?? undefined,
+                  updatedAt: patient.updated_at ?? undefined,
                 }
               : {
                   szName: profile.szName,
@@ -65,7 +51,7 @@ export default async function ProfilePage() {
                   szAddress1: "",
                   szAddress2: "",
                   szAddress3: "",
-                  phone: profile.szPhone,
+                  phone: profile.szPhone ?? undefined,
                 }
           }
         />

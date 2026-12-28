@@ -1,17 +1,17 @@
-import { verifySession } from "@/lib/data/auth";
 import { Footer } from "@/components/global/footer";
+import { getProfile } from "@/lib/repository/profile";
 
 export default async function AuthenticatedLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  await verifySession();
+  const profile = await getProfile();
 
   return (
     <>
       <div className="flex min-h-[calc(100svh-177px)] flex-col">
         {children}
       </div>
-      <Footer />
+      <Footer permissions={profile.permissions} />
     </>
   );
 }

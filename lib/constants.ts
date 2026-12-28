@@ -1,4 +1,24 @@
+import { Calendar, ClipboardList, HeartPulse, House, Pill } from "lucide-react";
+
 export const LOCALE = "id-ID";
+
+export const NAV_ITEMS = [
+  { href: "/home", label: "Beranda", icon: House },
+  { href: "/screening/angkaku", label: "Pantau Angkaku", icon: ClipboardList },
+  {
+    href: "/medicine",
+    label: "Obatku",
+    icon: Pill,
+    permission: "patient-medicine.access",
+  },
+  {
+    href: "/control",
+    label: "Kontrolku",
+    icon: Calendar,
+    permission: "patient-control.access",
+  },
+  { href: "/lifestyle", label: "Gaya Hidup", icon: HeartPulse },
+];
 
 export type LifestyleRiskEducation = {
   title: string;
