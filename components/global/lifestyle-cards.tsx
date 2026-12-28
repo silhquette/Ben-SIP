@@ -71,7 +71,7 @@ export function RiskEvaluationCard({
   return (
     <Card>
       <CardHeader className="border-b border-slate-100">
-        <CardTitle className="text-lg font-bold text-sky-800">
+        <CardTitle className="text-lg font-bold text-primary">
           Evaluasi Faktor Risiko Diabetes Mellitus &amp; Hipertensi
         </CardTitle>
         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -202,15 +202,15 @@ function EducationSection({
 }) {
   return (
     <section className={compact
-      ? "mt-4 rounded-lg border-l-4 border-l-sky-700 bg-white p-3"
-      : "rounded-xl border border-slate-200 border-l-4 border-l-sky-700 bg-slate-50 p-5"}>
-      <h3 className="mb-3 border-b border-slate-200 pb-2 text-base font-bold text-sky-800">
+      ? "mt-4 rounded-lg border-l-4 border-l-primary bg-white p-3"
+      : "rounded-xl border border-slate-200 border-l-4 border-l-primary bg-slate-50 p-5"}>
+      <h3 className="mb-3 border-b border-slate-200 pb-2 text-base font-bold text-primary">
         {title}
       </h3>
       <ul className="space-y-2 text-sm leading-relaxed text-slate-600">
         {items.map((item) => (
           <li key={item} className="flex gap-2">
-            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-700" />
+            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
             <span>{item}</span>
           </li>
         ))}
