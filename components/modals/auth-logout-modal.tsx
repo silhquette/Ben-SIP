@@ -13,37 +13,28 @@ import {
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 
-export default function AuthLogoutModal() {
+export default function AuthLogoutModal({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const [pending, startTransition] = useTransition();
 
   // Server Action mencabut token di Laravel, menghapus cookie, lalu
   // mengalihkan ke /login. Jangan pakai window.location: token akan tetap
   // hidup di server sampai masa berlakunya habis.
   const handleLogout = () => {
-    startTransition(() => {
-      void logoutAction();
+    startTransition(async () => {
+      await logoutAction();
     });
   };
 
   return (
-    <AlertDialog>
-      <AlertDialogTrigger
-        render={
-          <Button
-            type="button"
-            variant="outline"
-            size="default"
-            className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"
-          />
-        }
-      >
-        <LogOut aria-hidden="true" data-icon="inline-start" />
-        <span className="hidden xl:inline">Keluar</span>
-      </AlertDialogTrigger>
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia className="bg-amber-50 text-amber-700">

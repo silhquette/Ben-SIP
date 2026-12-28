@@ -5,7 +5,6 @@ import { useState } from "react";
 import { ChevronDown, LogIn, Pencil, UserRound } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
-import AuthLogoutModal from "@/components/modals/auth-logout-modal";
 import type { ProfileResponse } from "@/lib/data/profile-types";
 import { HospitalLogo, RegencyLogo } from "./logo";
 import { NavigationBar } from "./navigation";
