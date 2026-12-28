@@ -19,7 +19,7 @@ export default async function LifestylePage() {
             <p className="mb-2 text-sm font-semibold text-primary">
               Gaya hidup sehat
             </p>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="text-3xl font-bold tracking-tight sm:text-3xl">
               Kenali risiko dan pantau kesehatanmu
             </h1>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
