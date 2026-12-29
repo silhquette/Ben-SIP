@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { LifestyleGuideCard } from "@/components/global/lifestyle-cards";
+import Link from "next/link";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
 
 type MythCategory = "DM" | "HT";
 type Filter = "ALL" | MythCategory;
@@ -24,32 +26,30 @@ export default function HomeClient() {
 
   return (
     <>
-      <main className="flex-1 bg-muted/30 px-4 py-8 sm:py-10">
+      <main className="flex-1 px-4 py-8 sm:py-10">
         <section className="mx-auto w-full max-w-260">
-          <div className="max-w-3xl">
-            <p className="mb-2 text-sm font-semibold text-primary">Edukasi kesehatan</p>
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-3xl">Mitos dan Fakta Seputar DM &amp; Hipertensi</h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">Jangan mudah percaya kabar yang belum tentu benar. Kenali fakta medisnya di sini.</p>
+          <header>
+            <h1 className="text-3xl font-semibold leading-snug">Aktivitas Kesehatan Anda</h1>
+            <span className="text-neutral-500">Pantau jadwal kontrol dan konsumsi obat agar kesehatan Anda tetap terjaga.</span>
+          </header>
+          <div className="flex flex-col gap-3 mt-12">
+            <div className="flex justify-between">
+              <h2 className="text-xl font-semibold">Jadwal Kontrol Bulan Ini</h2>
+              <Link className="flex items-center gap-2 text-primary" href="/control">Lihat Jadwal Lainnya <ArrowRight size={16} /></Link>
+            </div>
+            <div className="grid grid-cols-3">
+              <div className="flex flex-col gap-1 border border-neutral-200 rounded-lg p-3">
+                <h3 className="text-lg line-clamp-1 leading-tight">UPT PKM Benjeng - Poli PTM / Prolanis</h3>
+                <p className="line-clamp-2 font-light leading-snug">Jl. Raya Nyanyat No. 34, Benjeng, Desa Bulurejo, Kec. Benjeng, Kabupaten Gresik.</p>
+                <div className="flex gap-2 mt-1"><Calendar/> Sabtu, 12 Desember 2026</div>
+                <div className="flex gap-2 mt-1"><Clock/> 08:00 WIB</div>
+              </div>
+            </div>
           </div>
-          <div className="mt-7 flex flex-wrap gap-2" aria-label="Filter edukasi">
-            <Button variant={filter === "ALL" ? "default" : "outline"} onClick={() => setFilter("ALL")}>Semua</Button>
-            <Button variant={filter === "DM" ? "default" : "outline"} onClick={() => setFilter("DM")}>Diabetes Melitus (DM)</Button>
-            <Button variant={filter === "HT" ? "default" : "outline"} onClick={() => setFilter("HT")}>Hipertensi (HT)</Button>
+          <div aria-description="Action Banner" className="px-6 py-4 flex justify-between items-center rounded-xl bg-primary/10 mt-12">
+            <h2 className="font-semibold text-xl">Cek daftar dan jadwal obat yang perlu Anda konsumsi hari ini</h2>
+            <Button size="lg" className="text-neutral-100">Lihat Obatku <ArrowRight /></Button>
           </div>
-          <div className="mt-7 grid gap-4 lg:grid-cols-2">
-            {myths.map(([category, myth, fact]) => (
-              <article key={myth} className="border-l-4 border-primary-700 bg-background px-5 py-5 shadow-sm ring-1 ring-foreground/10">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge className="border-red-200 bg-red-50 text-red-700 hover:bg-red-50">MITOS</Badge>
-                  <Badge className="border-primary-200 bg-primary-100 text-primary-700 hover:bg-primary-100">{category === "DM" ? "Diabetes Melitus" : "Hipertensi"}</Badge>
-                </div>
-                <p className="my-4 text-lg font-bold leading-snug text-foreground">“{myth}”</p>
-                <Badge className="border-green-200 bg-green-50 text-green-700 hover:bg-green-50">FAKTA MEDIS</Badge>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{fact}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-7"><LifestyleGuideCard /></div>
         </section>
       </main>
     </>
