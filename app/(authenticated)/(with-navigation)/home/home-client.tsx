@@ -42,8 +42,8 @@ export default function HomeClient() {
               <li className="flex flex-col gap-1 border border-neutral-200 rounded-lg p-3">
                 <h3 className="text-lg line-clamp-1 leading-tight">UPT PKM Benjeng - Poli PTM / Prolanis</h3>
                 <p className="line-clamp-2 font-light leading-snug">Jl. Raya Nyanyat No. 34, Benjeng, Desa Bulurejo, Kec. Benjeng, Kabupaten Gresik.</p>
-                <p className="flex gap-2 mt-1"><Calendar aria-hidden="true" /> Sabtu, <time dateTime="2026-12-12">12 Desember 2026</time></p>
-                <p className="flex gap-2 mt-1"><Clock aria-hidden="true" /> <time dateTime="08:00">08:00 WIB</time></p>
+                <p className="flex gap-2 mt-1"><Calendar className="text-primary" aria-hidden="true" /> Sabtu, <time dateTime="2026-12-12">12 Desember 2026</time></p>
+                <p className="flex gap-2 mt-1"><Clock className="text-primary" aria-hidden="true" /> <time dateTime="08:00">08:00 WIB</time></p>
               </li>
             </ul>
           </section>
