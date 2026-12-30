@@ -25,13 +25,13 @@ export default function HomeSectionActivities({
   return (
     <section aria-labelledby="health-activities" className="mx-auto w-full max-w-260 py-14 px-8 lg:px-0">
       <header>
-        <h1 id="health-activities" className="text-2xl lg:text-3xl font-semibold leading-snug">Aktivitas Kesehatan Anda</h1>
+        <h2 id="health-activities" className="text-2xl lg:text-3xl font-semibold leading-snug">Aktivitas Kesehatan Anda</h2>
         <p className="text-neutral-500">Pantau jadwal kontrol dan konsumsi obat agar kesehatan Anda tetap terjaga.</p>
       </header>
       {canViewControl && (
         <section aria-labelledby="control-schedule-title" className="flex flex-col gap-3 mt-12">
           <div className="flex flex-col lg:flex-row justify-between">
-            <h2 id="control-schedule-title" className="text-lg lg:text-xl font-semibold">Jadwal Kontrol Bulan Ini</h2>
+            <h3 id="control-schedule-title" className="text-lg lg:text-xl font-semibold">Jadwal Kontrol Bulan Ini</h3>
             <Link className="flex items-center gap-2 text-primary" href="/control">Lihat Jadwal Lainnya <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           {upcomingControls.length > 0 ? (
@@ -49,7 +49,7 @@ export default function HomeSectionActivities({
                       className="hidden lg:block aspect-square h-33.5 w-33.5 rounded-md"
                       />
                     <div className="flex flex-col gap-1">
-                      <h3 className="text-lg line-clamp-1 leading-tight">{control.szLocation}</h3>
+                      <h4 className="text-lg line-clamp-1 leading-tight">{control.szLocation}</h4>
                       <p className="line-clamp-2 font-light leading-snug">Jl. Raya Nyanyat No. 34, Benjeng, Desa Bulurejo, Kec. Benjeng, Kabupaten Gresik.</p>
                       <p className="flex gap-2 mt-1"><Calendar className="text-primary" aria-hidden="true" /> {dayName}, <time dateTime={control.dtmControl}>{fullDate}</time></p>
                       <p className="flex gap-2 mt-1"><Clock className="text-primary" aria-hidden="true" /> <time dateTime={control.dtmControlTime}>{control.dtmControlTime} WIB</time></p>
@@ -65,7 +65,7 @@ export default function HomeSectionActivities({
       )}
       {canViewMedicine && (
         <section aria-labelledby="medicine-cta-title" className="px-6 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-0 rounded-xl bg-primary/10 mt-12">
-          <h2 id="medicine-cta-title" className="font-semibold text-xl">Cek daftar dan jadwal obat yang perlu Anda konsumsi hari ini</h2>
+          <h3 id="medicine-cta-title" className="font-semibold text-xl">Cek daftar dan jadwal obat yang perlu Anda konsumsi hari ini</h3>
           <Link href="/medicine" className={cn(buttonVariants({ size: "lg" }), "text-neutral-100")}>Lihat Obatku <ArrowRight aria-hidden="true" /></Link>
         </section>
       )}
