@@ -23,19 +23,19 @@ export default function HomeSectionActivities({
     .sort((a, b) => a.dtmControl.localeCompare(b.dtmControl) || a.dtmControlTime.localeCompare(b.dtmControlTime));
 
   return (
-    <section aria-labelledby="health-activities" className="mx-auto w-full max-w-260 py-14">
+    <section aria-labelledby="health-activities" className="mx-auto w-full max-w-260 py-14 px-8 lg:px-0">
       <header>
-        <h1 id="health-activities" className="text-3xl font-semibold leading-snug">Aktivitas Kesehatan Anda</h1>
+        <h1 id="health-activities" className="text-2xl lg:text-3xl font-semibold leading-snug">Aktivitas Kesehatan Anda</h1>
         <p className="text-neutral-500">Pantau jadwal kontrol dan konsumsi obat agar kesehatan Anda tetap terjaga.</p>
       </header>
       {canViewControl && (
         <section aria-labelledby="control-schedule-title" className="flex flex-col gap-3 mt-12">
-          <div className="flex justify-between">
-            <h2 id="control-schedule-title" className="text-xl font-semibold">Jadwal Kontrol Bulan Ini</h2>
+          <div className="flex flex-col lg:flex-row justify-between">
+            <h2 id="control-schedule-title" className="text-lg lg:text-xl font-semibold">Jadwal Kontrol Bulan Ini</h2>
             <Link className="flex items-center gap-2 text-primary" href="/control">Lihat Jadwal Lainnya <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           {upcomingControls.length > 0 ? (
-            <ul role="list" className="grid grid-cols-2 gap-3">
+            <ul role="list" className="grid grid-cols-1 lg:grid-cols-2 gap-3">
               {upcomingControls.slice(0,2).map((control) => {
                 const { dayName, fullDate } = formatControlDate(control.dtmControl);
 
@@ -46,7 +46,7 @@ export default function HomeSectionActivities({
                       width={612}
                       src="/placeholder.webp"
                       alt="Hospital Photo"
-                      className="aspect-square h-33.5 w-33.5 rounded-md"
+                      className="hidden lg:block aspect-square h-33.5 w-33.5 rounded-md"
                       />
                     <div className="flex flex-col gap-1">
                       <h3 className="text-lg line-clamp-1 leading-tight">{control.szLocation}</h3>
@@ -64,7 +64,7 @@ export default function HomeSectionActivities({
         </section>
       )}
       {canViewMedicine && (
-        <section aria-labelledby="medicine-cta-title" className="px-6 py-4 flex justify-between items-center rounded-xl bg-primary/10 mt-12">
+        <section aria-labelledby="medicine-cta-title" className="px-6 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-0 rounded-xl bg-primary/10 mt-12">
           <h2 id="medicine-cta-title" className="font-semibold text-xl">Cek daftar dan jadwal obat yang perlu Anda konsumsi hari ini</h2>
           <Link href="/medicine" className={cn(buttonVariants({ size: "lg" }), "text-neutral-100")}>Lihat Obatku <ArrowRight aria-hidden="true" /></Link>
         </section>
