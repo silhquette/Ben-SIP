@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { LifestyleGuideCard } from "@/components/global/lifestyle-cards";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
@@ -28,9 +28,9 @@ export default function HomeClient() {
   return (
     <>
       <main className="flex-1 px-4 py-8 sm:py-10">
-        <section aria-labelledby="home-title" className="mx-auto w-full max-w-260">
+        <section aria-labelledby="health-activities" className="mx-auto w-full max-w-260 py-14">
           <header>
-            <h1 id="home-title" className="text-3xl font-semibold leading-snug">Aktivitas Kesehatan Anda</h1>
+            <h1 id="health-activities" className="text-3xl font-semibold leading-snug">Aktivitas Kesehatan Anda</h1>
             <p className="text-neutral-500">Pantau jadwal kontrol dan konsumsi obat agar kesehatan Anda tetap terjaga.</p>
           </header>
           <section aria-labelledby="control-schedule-title" className="flex flex-col gap-3 mt-12">
@@ -51,6 +51,49 @@ export default function HomeClient() {
             <h2 id="medicine-cta-title" className="font-semibold text-xl">Cek daftar dan jadwal obat yang perlu Anda konsumsi hari ini</h2>
             <Link href="/medicine" className={cn(buttonVariants({ size: "lg" }), "text-neutral-100")}>Lihat Obatku <ArrowRight aria-hidden="true" /></Link>
           </section>
+        </section>
+
+        <section aria-labelledby="disease-education" className="mx-auto w-full max-w-260 py-14">
+          <header>
+            <h2 id="disease-education" className="text-3xl font-semibold leading-snug">Kenali Mitos, Temukan Faktanya!</h2>
+            <p className="text-neutral-500">Jangan mudah percaya informasi kesehatan. Kenali fakta medis seputar diabetes melitus dan hipertensi.</p>
+          </header>
+          <div className="flex flex-col gap-3 mt-6">
+            <div role="search" className="flex justify-between items-center gap-28">
+              <div role="group" aria-label="Filter kategori" className="inline-flex p-2 border border-neutral-200 rounded-xl shrink-0">
+                <Button type="button" aria-pressed={filter === "ALL"} onClick={() => setFilter("ALL")} className="cursor-pointer bg-primary/10 hover:bg-primary/10 text-base text-primary h-10 w-40">Semua</Button>
+                <Button type="button" aria-pressed={filter === "DM"} onClick={() => setFilter("DM")} className="cursor-pointer bg-transparent hover:bg-primary/10 text-base text-black h-10 w-40">Diabetes Melitus</Button>
+                <Button type="button" aria-pressed={filter === "HT"} onClick={() => setFilter("HT")} className="cursor-pointer bg-transparent hover:bg-primary/10 text-base text-black h-10 w-40">Hipertensi</Button>
+              </div>
+              <label htmlFor="mitos-fakta-keyword" className="sr-only">Cari mitos atau fakta kesehatan</label>
+              <input type="text" id="mitos-fakta-keyword" name="mitos-fakta-keyword" className="px-10 h-14 grow border border-neutral-200 rounded-xl" placeholder="Cari mitos atau fakta yang Anda ketahui" />
+            </div>
+            <table>
+              <caption className="sr-only">Daftar mitos dan fakta seputar diabetes melitus dan hipertensi</caption>
+              <thead className="font-semibold text-xl text-left">
+                <tr>
+                  <th scope="col" className="py-3 px-8">No</th>
+                  <th scope="col" className="py-3 px-8">Mitos</th>
+                  <th scope="col" className="py-3 px-8">Fakta Medis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="py-3 px-8">1</td>
+                  <td className="py-3 px-8">Gula merah, gula batu, atau madu boleh dikonsumsi bebas oleh penderita diabetes karena alami.</td>
+                  <td className="py-3 px-8">Salah. Gula merah, gula aren, gula batu, dan madu tetap mengandung karbohidrat sederhana yang dapat menaikkan kadar gula darah jika dikonsumsi berlebihan.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-8">1</td>
+                  <td className="py-3 px-8">Gula merah, gula batu, atau madu boleh dikonsumsi bebas oleh penderita diabetes karena alami.</td>
+                  <td className="py-3 px-8">Salah. Gula merah, gula aren, gula batu, dan madu tetap mengandung karbohidrat sederhana yang dapat menaikkan kadar gula darah jika dikonsumsi berlebihan.</td>
+                </tr>
+              </tbody>
+            </table>
+            <div className="flex justify-end">
+              {/* Pagination */}
+            </div>
+          </div>
         </section>
       </main>
     </>
