@@ -1,12 +1,13 @@
-"use client";
-
-import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { LifestyleGuideCard } from "@/components/global/lifestyle-cards";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { cn } from "cn";
+
+import type { PatientControl } from "@/app/(authenticated)/(with-navigation)/control/_data/control-data";
+import HomeSectionActivities from "./home-section-activities";
+import { Activity } from "react";
 
 type MythCategory = "DM" | "HT";
 type Filter = "ALL" | MythCategory;
@@ -21,37 +22,28 @@ const MYTHS: Myth[] = [
   ["HT", "Penderita hipertensi cukup menghindari garam meja saja.", "Kurang tepat. Natrium tinggi banyak tersembunyi di makanan kemasan, mi instan, kerupuk, ikan asin, kecap, saus, dan penyedap rasa."],
 ];
 
-export default function HomeClient() {
-  const [filter, setFilter] = useState<Filter>("ALL");
-  const myths = filter === "ALL" ? MYTHS : MYTHS.filter(([category]) => category === filter);
-
+export default function HomePage({
+  controls,
+  canViewControl,
+  canViewMedicine,
+}: {
+  controls: PatientControl[];
+  canViewControl: boolean;
+  canViewMedicine: boolean;
+}) {
   return (
     <>
       <main className="flex-1 px-4 py-8 sm:py-10">
-        <section aria-labelledby="health-activities" className="mx-auto w-full max-w-260 py-14">
-          <header>
-            <h1 id="health-activities" className="text-3xl font-semibold leading-snug">Aktivitas Kesehatan Anda</h1>
-            <p className="text-neutral-500">Pantau jadwal kontrol dan konsumsi obat agar kesehatan Anda tetap terjaga.</p>
-          </header>
-          <section aria-labelledby="control-schedule-title" className="flex flex-col gap-3 mt-12">
-            <div className="flex justify-between">
-              <h2 id="control-schedule-title" className="text-xl font-semibold">Jadwal Kontrol Bulan Ini</h2>
-              <Link className="flex items-center gap-2 text-primary" href="/control">Lihat Jadwal Lainnya <ArrowRight size={16} aria-hidden="true" /></Link>
-            </div>
-            <ul role="list" className="grid grid-cols-3">
-              <li className="flex flex-col gap-1 border border-neutral-200 rounded-lg p-3">
-                <h3 className="text-lg line-clamp-1 leading-tight">UPT PKM Benjeng - Poli PTM / Prolanis</h3>
-                <p className="line-clamp-2 font-light leading-snug">Jl. Raya Nyanyat No. 34, Benjeng, Desa Bulurejo, Kec. Benjeng, Kabupaten Gresik.</p>
-                <p className="flex gap-2 mt-1"><Calendar className="text-primary" aria-hidden="true" /> Sabtu, <time dateTime="2026-12-12">12 Desember 2026</time></p>
-                <p className="flex gap-2 mt-1"><Clock className="text-primary" aria-hidden="true" /> <time dateTime="08:00">08:00 WIB</time></p>
-              </li>
-            </ul>
-          </section>
-          <section aria-labelledby="medicine-cta-title" className="px-6 py-4 flex justify-between items-center rounded-xl bg-primary/10 mt-12">
-            <h2 id="medicine-cta-title" className="font-semibold text-xl">Cek daftar dan jadwal obat yang perlu Anda konsumsi hari ini</h2>
-            <Link href="/medicine" className={cn(buttonVariants({ size: "lg" }), "text-neutral-100")}>Lihat Obatku <ArrowRight aria-hidden="true" /></Link>
-          </section>
-        </section>
+
+        {
+          (canViewControl || canViewMedicine) && (
+            <HomeSectionActivities
+              controls={controls}
+              canViewControl={canViewControl}
+              canViewMedicine={canViewMedicine}
+            />
+          )
+        }
 
         <section aria-labelledby="disease-education" className="mx-auto w-full max-w-260 py-14">
           <header>
@@ -61,9 +53,9 @@ export default function HomeClient() {
           <div className="flex flex-col gap-3 mt-6">
             <div role="search" className="flex justify-between items-center gap-28">
               <div role="group" aria-label="Filter kategori" className="inline-flex p-2 border border-neutral-200 rounded-xl shrink-0">
-                <Button type="button" aria-pressed={filter === "ALL"} onClick={() => setFilter("ALL")} className="cursor-pointer bg-primary/10 hover:bg-primary/10 text-base text-primary h-10 w-40">Semua</Button>
-                <Button type="button" aria-pressed={filter === "DM"} onClick={() => setFilter("DM")} className="cursor-pointer bg-transparent hover:bg-primary/10 text-base text-black h-10 w-40">Diabetes Melitus</Button>
-                <Button type="button" aria-pressed={filter === "HT"} onClick={() => setFilter("HT")} className="cursor-pointer bg-transparent hover:bg-primary/10 text-base text-black h-10 w-40">Hipertensi</Button>
+                <Button type="button" className="cursor-pointer bg-primary/10 hover:bg-primary/10 text-base text-primary h-10 w-40">Semua</Button>
+                <Button type="button" className="cursor-pointer bg-transparent hover:bg-primary/10 text-base text-black h-10 w-40">Diabetes Melitus</Button>
+                <Button type="button" className="cursor-pointer bg-transparent hover:bg-primary/10 text-base text-black h-10 w-40">Hipertensi</Button>
               </div>
               <label htmlFor="mitos-fakta-keyword" className="sr-only">Cari mitos atau fakta kesehatan</label>
               <input type="text" id="mitos-fakta-keyword" name="mitos-fakta-keyword" className="px-10 h-14 grow border border-neutral-200 rounded-xl" placeholder="Cari mitos atau fakta yang Anda ketahui" />
