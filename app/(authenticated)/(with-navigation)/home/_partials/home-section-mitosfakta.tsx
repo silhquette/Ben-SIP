@@ -49,20 +49,20 @@ export default function HomeSectionMitosFakta() {
   };
 
   return (
-    <section aria-labelledby="disease-mitos-fakta" className="mx-auto w-full max-w-260 py-14">
+    <section aria-labelledby="disease-mitos-fakta" className="mx-auto w-full max-w-260 py-14 px-8 lg:px-0">
       <header>
-        <h2 id="disease-mitos-fakta" className="text-3xl font-semibold leading-snug">Kenali Mitos, Temukan Faktanya!</h2>
+        <h2 id="disease-mitos-fakta" className="text-2xl lg:text-3xl font-semibold leading-snug">Kenali Mitos, Temukan Faktanya!</h2>
         <p className="text-neutral-500">Jangan mudah percaya informasi kesehatan. Kenali fakta medis seputar diabetes melitus dan hipertensi.</p>
       </header>
       <div className="flex flex-col gap-3 mt-6">
-        <div role="search" className="flex justify-between items-center gap-28">
-          <div role="group" aria-label="Filter kategori" className="inline-flex p-2 border border-neutral-200 rounded-xl shrink-0">
+        <div role="search" className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-28">
+          <div role="group" aria-label="Filter kategori" className="inline-flex flex-col lg:flex-row p-2 border border-neutral-200 rounded-xl shrink-0">
             <Button
               type="button"
               aria-pressed={filter === "ALL"}
               onClick={() => changeFilter("ALL")}
               className={cn(
-                "cursor-pointer text-base h-10 w-40",
+                "cursor-pointer text-base h-10 w-full lg:w-40",
                 filter === "ALL"
                   ? "bg-primary/10 hover:bg-primary/10 text-primary"
                   : "bg-transparent hover:bg-primary/10 text-black",
@@ -75,7 +75,7 @@ export default function HomeSectionMitosFakta() {
               aria-pressed={filter === "DM"}
               onClick={() => changeFilter("DM")}
               className={cn(
-                "cursor-pointer text-base h-10 w-40",
+                "cursor-pointer text-base h-10 w-full lg:w-40",
                 filter === "DM"
                   ? "bg-primary/10 hover:bg-primary/10 text-primary"
                   : "bg-transparent hover:bg-primary/10 text-black",
@@ -88,7 +88,7 @@ export default function HomeSectionMitosFakta() {
               aria-pressed={filter === "HT"}
               onClick={() => changeFilter("HT")}
               className={cn(
-                "cursor-pointer text-base h-10 w-40",
+                "cursor-pointer text-base h-10 w-full lg:w-40",
                 filter === "HT"
                   ? "bg-primary/10 hover:bg-primary/10 text-primary"
                   : "bg-transparent hover:bg-primary/10 text-black",
@@ -108,7 +108,7 @@ export default function HomeSectionMitosFakta() {
             placeholder="Cari mitos atau fakta yang Anda ketahui"
           />
         </div>
-        <table>
+        <table className="hidden lg:table">
           <caption className="sr-only">Daftar mitos dan fakta seputar diabetes melitus dan hipertensi</caption>
           <thead className="font-semibold text-xl text-left">
             <tr>
