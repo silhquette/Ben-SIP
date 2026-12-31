@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Marker, MarkerContent } from "@/components/ui/marker";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 
 type MythCategory = "DM" | "HT";
 type Filter = "ALL" | MythCategory;
@@ -108,6 +112,8 @@ export default function HomeSectionMitosFakta() {
             placeholder="Cari mitos atau fakta yang Anda ketahui"
           />
         </div>
+
+        {/* Table View */}
         <table className="hidden lg:table">
           <caption className="sr-only">Daftar mitos dan fakta seputar diabetes melitus dan hipertensi</caption>
           <thead className="font-semibold text-xl text-left">
@@ -135,6 +141,33 @@ export default function HomeSectionMitosFakta() {
             )}
           </tbody>
         </table>
+
+        {/* Card View */}
+        <div className="flex flex-col lg:hidden gap-4">
+            {paginatedMyths.length > 0 ? (
+              paginatedMyths.map(([category, myth, fact], index) => (
+                <div key={`${category}-${myth}`} className="flex flex-col p-4 border border-neutral-200 rounded-xl">
+                  <div className="flex gap-2 mb-3">
+                    <Badge variant="destructive">Mitos</Badge>
+                    <Badge variant="secondary">{category}</Badge>
+                  </div>
+                  <p>{myth}</p>
+                  <Marker variant="separator">
+                    <MarkerContent>Vs</MarkerContent>
+                  </Marker>
+                  <p><strong>Faktanya: </strong>{fact}</p>
+                </div>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={3} className="py-3 px-8 text-center text-neutral-500">
+                  Mitos atau fakta tidak ditemukan.
+                </td>
+              </tr>
+            )}
+        </div>
+
+        {/* Pagination */}
         <div className="flex justify-end items-center gap-3">
           <Button
             type="button"
@@ -142,7 +175,8 @@ export default function HomeSectionMitosFakta() {
             disabled={currentPage <= 1}
             onClick={() => setPage((current) => Math.max(1, current - 1))}
           >
-            Sebelumnya
+            <span className="hidden lg:inline">Sebelumnya</span>
+            <ChevronsLeft />
           </Button>
           <span className="text-sm text-neutral-600">
             Halaman {currentPage} dari {totalPages}
@@ -153,7 +187,8 @@ export default function HomeSectionMitosFakta() {
             disabled={currentPage >= totalPages}
             onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
           >
-            Berikutnya
+            <span className="hidden lg:inline">Berikutnya</span>
+            <ChevronsRight />
           </Button>
         </div>
       </div>
