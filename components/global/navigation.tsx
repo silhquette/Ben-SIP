@@ -311,7 +311,7 @@ export function NavigationTrail({
             key={href}
             href={href}
             aria-current={isActive ? "page" : undefined}
-            className="group flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-neutral-200 transition-colors duration-200 hover:text-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5"
+            className="group flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-neutral-200 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:flex-none sm:px-5"
           >
             <span>{label}</span>
           </Link>
