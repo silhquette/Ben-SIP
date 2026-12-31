@@ -1,7 +1,11 @@
+"use client";
+
 import { ArrowRight, Dot, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { LOCALE, TIME_ZONE } from "@/lib/constants";
+import { motion } from "motion/react";
+import { revealContainer, revealItem, viewportOnce } from "./home-motion";
 
 const VIDEOS = [
   {
@@ -10,7 +14,7 @@ const VIDEOS = [
     szTitle: "EDUKASI DIABETES MELITUS",
     szDesc: "Edukasi Diabetes Melitus kolaboratif yang disampaikan oleh Dokter Spesialis Penyakit Dalam, Perawat Luka, Nutrisionis dan Apoteker.",
     iDurationSec: 1422,
-    dtmUpload: new Date(),
+    dtmUpload: new Date("2026-11-18"),
     szCategory: "Diabetes Melitus",
   },
   {
@@ -19,7 +23,7 @@ const VIDEOS = [
     szTitle: "EDUKASI DIABETES MELITUS",
     szDesc: "Edukasi Diabetes Melitus kolaboratif yang disampaikan oleh Dokter Spesialis Penyakit Dalam, Perawat Luka, Nutrisionis dan Apoteker.",
     iDurationSec: 1422,
-    dtmUpload: new Date(),
+    dtmUpload: new Date("2026-11-18"),
     szCategory: "Diabetes Melitus",
   },
   {
@@ -28,7 +32,7 @@ const VIDEOS = [
     szTitle: "EDUKASI DIABETES MELITUS",
     szDesc: "Edukasi Diabetes Melitus kolaboratif yang disampaikan oleh Dokter Spesialis Penyakit Dalam, Perawat Luka, Nutrisionis dan Apoteker.",
     iDurationSec: 1422,
-    dtmUpload: new Date(),
+    dtmUpload: new Date("2026-11-18"),
     szCategory: "Diabetes Melitus",
   },
 ];
@@ -56,15 +60,28 @@ function formatDuration(totalSeconds: number): string {
 export default function HomeSectionVideos() {
   return (
     <section aria-labelledby="home-videos-title" className="mx-auto w-full max-w-260 py-14 px-8 lg:px-0">
-      <header className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-2">
-        <h2 id="home-videos-title" className="text-2xl lg:text-3xl font-semibold leading-snug">Belajar Sehat Jadi Lebih Mudah</h2>
-        <span className="flex items-center gap-2 text-neutral-500">
+      <motion.header
+        variants={revealContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-2"
+      >
+        <motion.h2 variants={revealItem} id="home-videos-title" className="text-2xl lg:text-3xl font-semibold leading-snug">Belajar Sehat Jadi Lebih Mudah</motion.h2>
+        <motion.span variants={revealItem} className="flex items-center gap-2 text-neutral-500">
           Lihat Video Lainnya <ArrowRight size={16} aria-hidden="true" />
-        </span>
-      </header>
-      <ul role="list" className="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-6">
+        </motion.span>
+      </motion.header>
+      <motion.ul
+        role="list"
+        variants={revealContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-6"
+      >
         {VIDEOS.map((video, index) => (
-          <li key={`${video.szUrl}-${index}`} className="group relative flex flex-col gap-2">
+          <motion.li variants={revealItem} key={`${video.szUrl}-${index}`} className="group relative flex flex-col gap-2">
             <div className="relative aspect-video overflow-hidden rounded-lg bg-neutral-100">
               <Image
                 src={video.szThumbnail}
@@ -100,9 +117,9 @@ export default function HomeSectionVideos() {
               </Link>
             </h3>
             <p className="text-sm text-neutral-500 line-clamp-2">{video.szDesc}</p>
-          </li>
+          </motion.li>
         ))}
-      </ul>
+      </motion.ul>
     </section>
   );
 }
