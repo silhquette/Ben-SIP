@@ -1,11 +1,11 @@
 import type { PatientControl } from "@/app/(authenticated)/(with-navigation)/control/_data/control-data";
 import HomeSectionActivities from "./home-section-activities";
-import HomeSectionMitosFakta from "./home-section-mitosfakta";
-import HomeBanner from "./home-banner";
-import HomeCTA from "./home-cta";
-import HomeSectionVideos from "./home-section-videos";
-import HomeSectionArticles from "./home-section-articles";
-import { HomeMotionConfig } from "./home-motion";
+import HomeSectionMitosFakta from "@/components/home/home-section-mitosfakta";
+import HomeBanner from "@/components/home/home-banner";
+import HomeCTA from "@/components/home/home-cta";
+import HomeSectionVideos from "@/components/home/home-section-videos";
+import HomeSectionArticles from "@/components/home/home-section-articles";
+import { HomeMotionConfig } from "@/components/home/home-motion";
 
 export default function HomePage({
   controls,

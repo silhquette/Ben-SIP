@@ -9,7 +9,7 @@ import { formatControlDate } from "@/lib/utils";
 import Image from "next/image";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { motion } from "motion/react";
-import { revealContainer, revealItem, viewportOnce } from "./home-motion";
+import { revealContainer, revealItem, viewportOnce } from "@/components/home/home-motion";
 
 export default function HomeSectionActivities({
   controls,

@@ -9,12 +9,17 @@ import { motion } from "motion/react";
 import { revealContainer, revealItem } from "./home-motion";
 
 export default function HomeBanner({
-  canViewControl,
-  canViewMedicine,
+  mode = "authenticated",
+  canViewControl = false,
+  canViewMedicine = false,
 }: {
-  canViewControl: boolean;
-  canViewMedicine: boolean;
+  mode?: "authenticated" | "public";
+  canViewControl?: boolean;
+  canViewMedicine?: boolean;
 }) {
+  const isPublic = mode === "public";
+  const ctaLabel = isPublic ? "Masuk untuk Mengakses" : "Cek Selengkapnya";
+
   return (
     <section aria-labelledby="home-banner-title" className="mx-auto w-full relative px-8 lg:px-0">
       <Image
@@ -33,9 +38,15 @@ export default function HomeBanner({
         animate="visible"
         className="relative z-20 mx-auto w-full max-w-260 pt-19.5"
       >
-        <motion.h1 variants={revealItem} id="home-banner-title" className="text-primary-foreground text-3xl font-semibold leading-snug">Halo, Andi Wijaya!</motion.h1>
-        <motion.p variants={revealItem} className="text-neutral-50">Status Kesehatan Anda:</motion.p>
-        <motion.p variants={revealItem} className="text-neutral-50">Risiko diabetes rendah dan hipertensi 1%</motion.p>
+        <motion.h1 variants={revealItem} id="home-banner-title" className="text-primary-foreground text-3xl font-semibold leading-snug">
+          {isPublic ? "Selamat Datang di Ben-SIP" : "Halo, Andi Wijaya!"}
+        </motion.h1>
+        <motion.p variants={revealItem} className="text-neutral-50">
+          {isPublic ? "Pantau risiko diabetes melitus dan hipertensi Anda secara mandiri." : "Status Kesehatan Anda:"}
+        </motion.p>
+        <motion.p variants={revealItem} className="text-neutral-50">
+          {isPublic ? "Mulai langkah sehat Anda dengan screening dan pemantauan rutin." : "Risiko diabetes rendah dan hipertensi 1%"}
+        </motion.p>
       </motion.header>
       <div className="relative z-20 mx-auto w-full max-w-260 pt-13 pb-8">
         <motion.p
@@ -59,7 +70,13 @@ export default function HomeBanner({
               <h2 className="text-xl font-semibold text-neutral-800">Pantau Angkaku</h2>
               <p className="text-sm font-light text-neutral-500">Catat dan pantau hasil pemeriksaan kesehatan Anda.</p>
             </div>
-            <Link href="/screening/angkaku" aria-label="Cek Selengkapnya Pantau Angkaku" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
+            <Link
+              href={isPublic ? "/login" : "/screening/angkaku"}
+              aria-label={isPublic ? "Masuk untuk mengakses Pantau Angkaku" : "Cek Selengkapnya Pantau Angkaku"}
+              className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}
+            >
+              {ctaLabel} <ArrowRight aria-hidden="true" />
+            </Link>
           </motion.li>
           <motion.li variants={revealItem} className="bg-white flex flex-col gap-3 px-4 py-3 rounded-lg">
             <Pill className="text-primary" size={28} aria-hidden="true" />
@@ -67,8 +84,14 @@ export default function HomeBanner({
               <h2 className="text-xl font-semibold text-neutral-800">Obatku</h2>
               <p className="text-sm font-light text-neutral-500">Lihat informasi obat dan pantau konsumsi obat harian Anda.</p>
             </div>
-            {canViewMedicine ? (
-              <Link href="/medicine" aria-label="Cek Selengkapnya Obatku" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
+            {isPublic || canViewMedicine ? (
+              <Link
+                href={isPublic ? "/login" : "/medicine"}
+                aria-label={isPublic ? "Masuk untuk mengakses Obatku" : "Cek Selengkapnya Obatku"}
+                className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}
+              >
+                {ctaLabel} <ArrowRight aria-hidden="true" />
+              </Link>
             ) : (
               <span className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-neutral-500 p-0 h-fit! w-fit!")}>Fitur Terkunci <Lock aria-hidden="true" /></span>
             )}
@@ -79,8 +102,14 @@ export default function HomeBanner({
               <h2 className="text-xl font-semibold text-neutral-800">Kontrolku</h2>
               <p className="text-sm font-light text-neutral-500">Lihat jadwal dan riwayat pemeriksaan kesehatan Anda.</p>
             </div>
-            {canViewControl ? (
-              <Link href="/control" aria-label="Cek Selengkapnya Kontrolku" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
+            {isPublic || canViewControl ? (
+              <Link
+                href={isPublic ? "/login" : "/control"}
+                aria-label={isPublic ? "Masuk untuk mengakses Kontrolku" : "Cek Selengkapnya Kontrolku"}
+                className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}
+              >
+                {ctaLabel} <ArrowRight aria-hidden="true" />
+              </Link>
             ) : (
               <span className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-neutral-500 p-0 h-fit! w-fit!")}>Fitur Terkunci <Lock aria-hidden="true" /></span>
             )}
