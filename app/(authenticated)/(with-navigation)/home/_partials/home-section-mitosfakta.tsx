@@ -6,7 +6,9 @@ import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Marker, MarkerContent } from "@/components/ui/marker";
-import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 
 type MythCategory = "DM" | "HT";
 type Filter = "ALL" | MythCategory;
@@ -102,15 +104,20 @@ export default function HomeSectionMitosFakta() {
             </Button>
           </div>
           <label htmlFor="mitos-fakta-keyword" className="sr-only">Cari mitos atau fakta kesehatan</label>
-          <input
-            type="text"
-            id="mitos-fakta-keyword"
-            name="mitos-fakta-keyword"
-            value={keyword}
-            onChange={(event) => changeKeyword(event.target.value)}
-            className="px-10 h-14 grow border border-neutral-200 rounded-xl"
-            placeholder="Cari mitos atau fakta yang Anda ketahui"
-          />
+          <InputGroup 
+              className="px-2 h-13 grow border border-neutral-200 rounded-xl" >
+            <InputGroupInput 
+              type="text"
+              id="mitos-fakta-keyword"
+              name="mitos-fakta-keyword"
+              value={keyword}
+              onChange={(event) => changeKeyword(event.target.value)}
+              placeholder="Cari mitos atau fakta yang Anda ketahui" />
+            <InputGroupAddon>
+              <Search />
+            </InputGroupAddon>
+            <InputGroupAddon align="inline-end">{filteredMyths.length} results</InputGroupAddon>
+          </InputGroup>
         </div>
 
         {/* Table View */}
@@ -175,8 +182,8 @@ export default function HomeSectionMitosFakta() {
             disabled={currentPage <= 1}
             onClick={() => setPage((current) => Math.max(1, current - 1))}
           >
-            <span className="hidden lg:inline">Sebelumnya</span>
             <ChevronsLeft />
+            <span className="hidden lg:inline">Sebelumnya</span>
           </Button>
           <span className="text-sm text-neutral-600">
             Halaman {currentPage} dari {totalPages}
