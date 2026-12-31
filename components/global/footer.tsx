@@ -1,6 +1,6 @@
 import { PhoneCall } from "lucide-react";
 import Link from "next/link";
-import { HospitalLogo, RegencyLogo } from "./logo";
+import { BensipLogo, HospitalLogo, RegencyLogo,  } from "./logo";
 import { NavigationTrail } from "./navigation";
 import { Separator } from "../ui/separator";
 
@@ -10,13 +10,14 @@ export function Footer({
   permissions?: string[];
 }) {
   return (
-    <footer className="mt-auto border-t bg-primary px-4 py-7 text-sm text-neutral-700 md:py-8">
+    <footer className="mt-auto bg-primary px-4 py-7 text-sm text-neutral-700 md:py-8">
       <div className="mx-auto max-w-260 flex flex-col gap-6">
         <div className="flex flex-col gap-7 md:flex-row md:items-stretch md:justify-between md:gap-12">
           <div className="max-w-full">
             <div className="flex">
               <RegencyLogo className="size-2" />
               <HospitalLogo className="size-2" />
+              <BensipLogo className="size-2" />
             </div>
             <div>
               <p className="text-lg text-primary-foreground">Ben-SIP</p>

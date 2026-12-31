@@ -1,6 +1,12 @@
 import { Calendar, ClipboardList, HeartPulse, House, Pill } from "lucide-react";
 
 export const LOCALE = "id-ID";
+export const TIME_ZONE = "Asia/Jakarta";
+
+export const PERMISSIONS = {
+  PATIENT_MEDICINE_ACCESS: "patient-medicine.access",
+  PATIENT_CONTROL_ACCESS: "patient-control.access",
+} as const;
 
 /**
  * Navigation used in NavigationBar and NavigationTrail
@@ -12,13 +18,13 @@ export const NAV_ITEMS = [
     href: "/medicine",
     label: "Obatku",
     icon: Pill,
-    permission: "patient-medicine.access",
+    permission: PERMISSIONS.PATIENT_MEDICINE_ACCESS,
   },
   {
     href: "/control",
     label: "Kontrolku",
     icon: Calendar,
-    permission: "patient-control.access",
+    permission: PERMISSIONS.PATIENT_CONTROL_ACCESS,
   },
   { href: "/lifestyle", label: "Gaya Hidup", icon: HeartPulse },
 ];
