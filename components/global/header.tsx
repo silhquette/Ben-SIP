@@ -5,7 +5,7 @@ import { LogIn, UserRound } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import type { ProfileResponse } from "@/lib/data/profile-types";
-import { HospitalLogo, RegencyLogo } from "./logo";
+import { BensipLogo, HospitalLogo, RegencyLogo } from "./logo";
 import { NavigationBar, NavigationMenu, toHeaderUser } from "./navigation";
 import { AuthProfileDropdown } from "../modals/auth-profile-dropdown";
 
@@ -25,6 +25,7 @@ export default function Header({
       <div className="col-span-3 lg:col-span-2 flex justify-start lg:justify-center">
         <RegencyLogo className="md:h-14! md:w-14! shrink-0 rounded-[14px] object-contain" />
         <HospitalLogo className="md:h-14! md:w-14! shrink-0 rounded-[14px] object-contain" />
+        <BensipLogo className="md:h-14! md:w-14! shrink-0 rounded-[14px] object-contain" />
       </div>
 
       <NavigationBar

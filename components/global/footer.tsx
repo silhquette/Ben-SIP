@@ -1,6 +1,6 @@
 import { PhoneCall } from "lucide-react";
 import Link from "next/link";
-import { HospitalLogo, RegencyLogo } from "./logo";
+import { BensipLogo, HospitalLogo, RegencyLogo,  } from "./logo";
 import { NavigationTrail } from "./navigation";
 import { Separator } from "../ui/separator";
 
@@ -17,6 +17,7 @@ export function Footer({
             <div className="flex">
               <RegencyLogo className="size-2" />
               <HospitalLogo className="size-2" />
+              <BensipLogo className="size-2" />
             </div>
             <div>
               <p className="text-lg text-primary-foreground">Ben-SIP</p>
