@@ -71,7 +71,7 @@ export default function HomeSectionMitosFakta() {
                 "cursor-pointer text-base h-10 w-full lg:w-40",
                 filter === "ALL"
                   ? "bg-primary/10 hover:bg-primary/10 text-primary"
-                  : "bg-transparent hover:bg-primary/10 text-black",
+                  : "bg-transparent hover:bg-primary/10 text-black font-normal",
               )}
             >
               Semua
@@ -84,7 +84,7 @@ export default function HomeSectionMitosFakta() {
                 "cursor-pointer text-base h-10 w-full lg:w-40",
                 filter === "DM"
                   ? "bg-primary/10 hover:bg-primary/10 text-primary"
-                  : "bg-transparent hover:bg-primary/10 text-black",
+                  : "bg-transparent hover:bg-primary/10 text-black font-normal",
               )}
             >
               Diabetes Melitus
@@ -97,7 +97,7 @@ export default function HomeSectionMitosFakta() {
                 "cursor-pointer text-base h-10 w-full lg:w-40",
                 filter === "HT"
                   ? "bg-primary/10 hover:bg-primary/10 text-primary"
-                  : "bg-transparent hover:bg-primary/10 text-black",
+                  : "bg-transparent hover:bg-primary/10 text-black font-normal",
               )}
             >
               Hipertensi
