@@ -1,10 +1,11 @@
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRightIcon, Calendar, CalendarClock, Clock } from "lucide-react";
 import { cn } from "cn";
 import type { PatientControl } from "@/app/(authenticated)/(with-navigation)/control/_data/control-data";
 import { formatControlDate, getTodayInJakarta } from "@/lib/utils";
 import Image from "next/image";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 
 export default function HomeSectionActivities({
   controls,
@@ -59,13 +60,24 @@ export default function HomeSectionActivities({
               })}
             </ul>
           ) : (
-            <p className="text-neutral-500">Belum ada jadwal kontrol bulan ini.</p>
+            <Empty className="pb-0 px-0">
+              <EmptyHeader className="max-w-md">
+                <EmptyMedia variant="icon">
+                  <CalendarClock />
+                </EmptyMedia>
+                <EmptyTitle>Belum ada jadwal kontrol bulan ini.</EmptyTitle>
+                <EmptyDescription>
+                  Silakan buat jadwal kontrol baru atau minta jadwal dari nakes.
+                </EmptyDescription>
+              </EmptyHeader>
+              <Button variant="link" className="text-muted-foreground" size="sm" nativeButton={false} render={<a href="/control">Menu Kontrolku <ArrowUpRightIcon /></a>} />
+            </Empty>
           )}
         </section>
       )}
       {canViewMedicine && (
-        <section aria-labelledby="medicine-cta-title" className="px-6 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-0 rounded-xl bg-primary/10 mt-12">
-          <h3 id="medicine-cta-title" className="font-semibold text-xl">Cek daftar dan jadwal obat yang perlu Anda konsumsi hari ini</h3>
+        <section aria-labelledby="medicine-cta-title" className="px-6 py-4 flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-0 rounded-xl bg-linear-to-r from-primary/15 to-75% to-primary/5 mt-12">
+          <h3 id="medicine-cta-title" className="lg:font-semibold lg:text-xl">Cek daftar dan jadwal obat yang perlu Anda konsumsi hari ini</h3>
           <Link href="/medicine" className={cn(buttonVariants({ size: "lg" }), "text-neutral-100")}>Lihat Obatku <ArrowRight aria-hidden="true" /></Link>
         </section>
       )}
