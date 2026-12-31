@@ -9,10 +9,14 @@ import { HomeMotionConfig } from "@/components/home/home-motion";
 
 export default function HomePage({
   controls,
+  userName,
+  riskSummary,
   canViewControl,
   canViewMedicine,
 }: {
   controls: PatientControl[];
+  userName: string;
+  riskSummary: string;
   canViewControl: boolean;
   canViewMedicine: boolean;
 }) {
@@ -22,6 +26,8 @@ export default function HomePage({
 
         {/* Home Banner */}
         <HomeBanner
+          userName={userName}
+          riskSummary={riskSummary}
           canViewControl={canViewControl}
           canViewMedicine={canViewMedicine}
         />

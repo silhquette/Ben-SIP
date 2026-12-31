@@ -10,10 +10,14 @@ import { revealContainer, revealItem } from "./home-motion";
 
 export default function HomeBanner({
   mode = "authenticated",
+  userName,
+  riskSummary,
   canViewControl = false,
   canViewMedicine = false,
 }: {
   mode?: "authenticated" | "public";
+  userName?: string;
+  riskSummary?: string;
   canViewControl?: boolean;
   canViewMedicine?: boolean;
 }) {
@@ -39,13 +43,13 @@ export default function HomeBanner({
         className="relative z-20 mx-auto w-full max-w-260 pt-19.5"
       >
         <motion.h1 variants={revealItem} id="home-banner-title" className="text-primary-foreground text-3xl font-semibold leading-snug">
-          {isPublic ? "Selamat Datang di Ben-SIP" : "Halo, Andi Wijaya!"}
+          {isPublic ? "Selamat Datang di Ben-SIP" : `Halo, ${userName || "Pengguna"}!`}
         </motion.h1>
         <motion.p variants={revealItem} className="text-neutral-50">
           {isPublic ? "Pantau risiko diabetes melitus dan hipertensi Anda secara mandiri." : "Status Kesehatan Anda:"}
         </motion.p>
         <motion.p variants={revealItem} className="text-neutral-50">
-          {isPublic ? "Mulai langkah sehat Anda dengan screening dan pemantauan rutin." : "Risiko diabetes rendah dan hipertensi 1%"}
+          {isPublic ? "Mulai langkah sehat Anda dengan screening dan pemantauan rutin." : riskSummary || "Lengkapi data screening untuk melihat status risiko Anda."}
         </motion.p>
       </motion.header>
       <div className="relative z-20 mx-auto w-full max-w-260 pt-13 pb-8">
