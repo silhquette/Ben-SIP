@@ -2,6 +2,7 @@ import type { PatientControl } from "@/app/(authenticated)/(with-navigation)/con
 import HomeSectionActivities from "./home-section-activities";
 import HomeSectionMitosFakta from "./home-section-mitosfakta";
 import HomeBanner from "./home-banner";
+import HomeCTA from "./home-cta";
 
 export default function HomePage({
   controls,
@@ -35,6 +36,9 @@ export default function HomePage({
 
         {/* Mitos dan Fakta Section */}
         <HomeSectionMitosFakta />
+
+        {/* Home Footer CTA Banner */}
+        <HomeCTA />
       </main>
     </>
   );
