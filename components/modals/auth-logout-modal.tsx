@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useTransition, type RefObject } from "react";
 import { LogOut, ShieldAlert } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
 import {
@@ -18,9 +18,11 @@ import {
 export default function AuthLogoutModal({
   open,
   onOpenChange,
+  finalFocus,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  finalFocus?: RefObject<HTMLElement | null>;
 }) {
   const [pending, startTransition] = useTransition();
 
@@ -35,7 +37,7 @@ export default function AuthLogoutModal({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent>
+      <AlertDialogContent finalFocus={finalFocus}>
         <AlertDialogHeader>
           <AlertDialogMedia className="bg-amber-50 text-amber-700">
             <ShieldAlert aria-hidden="true" />

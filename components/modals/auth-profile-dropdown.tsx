@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
+import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -16,19 +17,35 @@ import AuthLogoutModal from "@/components/modals/auth-logout-modal"
 
 export function AuthProfileDropdown() {
   const [logoutOpen, setLogoutOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger render={
-          <Button variant='link' className='transition-all'>
-            <ChevronDown className="transition-transform group-data-popup-open/button:rotate-180" />
-          </Button>
-        } />
-        <DropdownMenuContent>
+        <DropdownMenuTrigger
+          ref={triggerRef}
+          render={
+            <Button
+              type="button"
+              variant='link'
+              size="icon"
+              aria-label="Menu akun"
+              className='transition-all'
+            >
+              <ChevronDown
+                aria-hidden="true"
+                className="transition-transform group-data-popup-open/button:rotate-180"
+              />
+            </Button>
+          }
+        />
+        <DropdownMenuContent align="end">
           <DropdownMenuGroup>
-            <DropdownMenuItem>
-              Edit Profile
+            <DropdownMenuItem
+              nativeButton={false}
+              render={<Link href="/profile" />}
+            >
+              Edit Profil
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -42,7 +59,11 @@ export function AuthProfileDropdown() {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-      <AuthLogoutModal open={logoutOpen} onOpenChange={setLogoutOpen} />
+      <AuthLogoutModal
+        open={logoutOpen}
+        onOpenChange={setLogoutOpen}
+        finalFocus={triggerRef}
+      />
     </>
   )
 }
