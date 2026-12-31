@@ -9,6 +9,8 @@ import { Marker, MarkerContent } from "@/components/ui/marker";
 import { ChevronsLeft, ChevronsRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { motion } from "motion/react";
+import { revealContainer, revealItem, viewportOnce } from "./home-motion";
 
 type MythCategory = "DM" | "HT";
 type Filter = "ALL" | MythCategory;
@@ -61,12 +63,25 @@ export default function HomeSectionMitosFakta() {
 
   return (
     <section aria-labelledby="disease-mitos-fakta" className="mx-auto w-full max-w-260 py-14 px-8 lg:px-0">
-      <header>
-        <h2 id="disease-mitos-fakta" className="text-2xl lg:text-3xl font-semibold leading-snug">Kenali Mitos, Temukan Faktanya!</h2>
-        <p className="text-neutral-500">Jangan mudah percaya informasi kesehatan. Kenali fakta medis seputar diabetes melitus dan hipertensi.</p>
-      </header>
+      <motion.header
+        variants={revealContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+      >
+        <motion.h2 variants={revealItem} id="disease-mitos-fakta" className="text-2xl lg:text-3xl font-semibold leading-snug">Kenali Mitos, Temukan Faktanya!</motion.h2>
+        <motion.p variants={revealItem} className="text-neutral-500">Jangan mudah percaya informasi kesehatan. Kenali fakta medis seputar diabetes melitus dan hipertensi.</motion.p>
+      </motion.header>
       <div className="flex flex-col gap-3 mt-6">
-        <div role="search" aria-label="Cari mitos dan fakta" className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-28">
+        <motion.div
+          variants={revealItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          role="search"
+          aria-label="Cari mitos dan fakta"
+          className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-28"
+        >
           <div role="group" aria-label="Filter kategori" className="inline-flex flex-col lg:flex-row p-2 border border-neutral-200 rounded-xl shrink-0">
             <Button
               type="button"
@@ -125,10 +140,16 @@ export default function HomeSectionMitosFakta() {
               <span aria-live="polite">{filteredMyths.length} hasil</span>
             </InputGroupAddon>
           </InputGroup>
-        </div>
+        </motion.div>
 
         {/* Table View */}
-        <table className="hidden lg:table">
+        <motion.table
+          variants={revealItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="hidden lg:table"
+        >
           <caption className="sr-only">Daftar mitos dan fakta seputar diabetes melitus dan hipertensi</caption>
           <thead className="font-semibold text-xl text-left">
             <tr>
@@ -154,13 +175,20 @@ export default function HomeSectionMitosFakta() {
               </tr>
             )}
           </tbody>
-        </table>
+        </motion.table>
 
         {/* Card View */}
-        <ul role="list" className="flex flex-col lg:hidden gap-4">
+        <motion.ul
+          role="list"
+          variants={revealContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="flex flex-col lg:hidden gap-4"
+        >
             {paginatedMyths.length > 0 ? (
               paginatedMyths.map(([category, myth, fact], index) => (
-                <li key={`${category}-${myth}`} className="flex flex-col p-4 border border-neutral-200 rounded-xl">
+                <motion.li variants={revealItem} key={`${category}-${myth}`} className="flex flex-col p-4 border border-neutral-200 rounded-xl">
                   <div className="flex gap-2 mb-3">
                     <Badge variant="destructive">Mitos</Badge>
                     <Badge variant="secondary">{CATEGORY_LABEL[category]}</Badge>
@@ -170,17 +198,23 @@ export default function HomeSectionMitosFakta() {
                     <MarkerContent>Vs</MarkerContent>
                   </Marker>
                   <p><strong>Faktanya: </strong>{fact}</p>
-                </li>
+                </motion.li>
               ))
             ) : (
-              <li className="py-3 px-8 text-center text-neutral-500">
+              <motion.li variants={revealItem} className="py-3 px-8 text-center text-neutral-500">
                 Mitos atau fakta tidak ditemukan.
-              </li>
+              </motion.li>
             )}
-        </ul>
+        </motion.ul>
 
         {/* Pagination */}
-        <div className="flex justify-end items-center gap-3">
+        <motion.div
+          variants={revealItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="flex justify-end items-center gap-3"
+        >
           <Button
             type="button"
             variant="outline"
@@ -204,7 +238,7 @@ export default function HomeSectionMitosFakta() {
             <span className="hidden lg:inline">Berikutnya</span>
             <ChevronsRight aria-hidden="true" />
           </Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

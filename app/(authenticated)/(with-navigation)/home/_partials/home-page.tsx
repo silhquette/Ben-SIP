@@ -5,6 +5,7 @@ import HomeBanner from "./home-banner";
 import HomeCTA from "./home-cta";
 import HomeSectionVideos from "./home-section-videos";
 import HomeSectionArticles from "./home-section-articles";
+import { HomeMotionConfig } from "./home-motion";
 
 export default function HomePage({
   controls,
@@ -16,7 +17,7 @@ export default function HomePage({
   canViewMedicine: boolean;
 }) {
   return (
-    <>
+    <HomeMotionConfig>
       <main className="flex-1">
 
         {/* Home Banner */}
@@ -48,6 +49,6 @@ export default function HomePage({
         {/* Home Footer CTA Banner */}
         <HomeCTA />
       </main>
-    </>
+    </HomeMotionConfig>
   );
 }

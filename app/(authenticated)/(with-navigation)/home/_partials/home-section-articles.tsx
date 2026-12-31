@@ -1,8 +1,12 @@
+"use client";
+
 import { ArrowRight, Dot } from "lucide-react";
 import Image from "next/image";
 import { Fragment } from "react";
 import { LOCALE, TIME_ZONE } from "@/lib/constants";
 import { Separator } from "@/components/ui/separator";
+import { motion } from "motion/react";
+import { revealContainer, revealItem, viewportOnce } from "./home-motion";
 
 const ARTICLES = [
   {
@@ -61,14 +65,26 @@ export default function HomeSectionArticles() {
 
   return (
     <section aria-labelledby="home-article-title" className="mx-auto w-full max-w-260 py-14 px-8 lg:px-0">
-      <header className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-2">
-        <h2 id="home-article-title" className="text-2xl lg:text-3xl font-semibold leading-snug">Informasi Kesehatan Terkini</h2>
-        <span className="flex items-center gap-2 text-neutral-500">
+      <motion.header
+        variants={revealContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-2"
+      >
+        <motion.h2 variants={revealItem} id="home-article-title" className="text-2xl lg:text-3xl font-semibold leading-snug">Informasi Kesehatan Terkini</motion.h2>
+        <motion.span variants={revealItem} className="flex items-center gap-2 text-neutral-500">
           Lihat Informasi Lainnya <ArrowRight size={16} aria-hidden="true" />
-        </span>
-      </header>
+        </motion.span>
+      </motion.header>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
-        <article className="group hidden lg:flex cursor-pointer flex-col gap-3">
+        <motion.article
+          variants={revealItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="group hidden lg:flex cursor-pointer flex-col gap-3"
+        >
           <div className="relative aspect-video overflow-hidden rounded-lg bg-neutral-100">
             <Image
               src={featured.szThumbnail}
@@ -84,20 +100,26 @@ export default function HomeSectionArticles() {
           <span className="flex w-fit items-center gap-2 text-neutral-500">
             Baca Selengkapnya <ArrowRight size={16} aria-hidden="true" />
           </span>
-        </article>
+        </motion.article>
 
-        <div className="flex flex-col gap-5">
+        <motion.div
+          variants={revealContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="flex flex-col gap-5"
+        >
           {others.map((article, index) => (
             <Fragment key={`${article.szCategory}-${index}`}>
               {index > 0 && <Separator />}
-              <article className="group flex cursor-pointer flex-col gap-1.5">
+              <motion.article variants={revealItem} className="group flex cursor-pointer flex-col gap-1.5">
                 <ArticleMeta article={article} />
                 <h3 className="line-clamp-2 text-base font-medium leading-snug transition-colors group-hover:text-primary">{article.szTitle}</h3>
                 <p className="line-clamp-2 text-neutral-500 text-sm">{article.szDesc}</p>
-              </article>
+              </motion.article>
             </Fragment>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
