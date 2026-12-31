@@ -68,7 +68,7 @@ export default function HomeSectionArticles() {
         </span>
       </header>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
-        <article className="hidden lg:flex flex-col gap-3">
+        <article className="group hidden lg:flex cursor-pointer flex-col gap-3">
           <div className="relative aspect-video overflow-hidden rounded-lg bg-neutral-100">
             <Image
               src={featured.szThumbnail}
@@ -79,7 +79,7 @@ export default function HomeSectionArticles() {
             />
           </div>
           <ArticleMeta article={featured} />
-          <h3 className="line-clamp-2 text-xl font-semibold leading-snug">{featured.szTitle}</h3>
+          <h3 className="line-clamp-2 text-xl font-semibold leading-snug transition-colors group-hover:text-primary">{featured.szTitle}</h3>
           <p className="line-clamp-2 text-neutral-500 text-sm">{featured.szDesc}</p>
           <span aria-disabled="true" className="flex w-fit items-center gap-2 text-neutral-400">
             Baca Selengkapnya <ArrowRight size={16} aria-hidden="true" />
@@ -90,9 +90,9 @@ export default function HomeSectionArticles() {
           {others.map((article, index) => (
             <Fragment key={`${article.szCategory}-${index}`}>
               {index > 0 && <Separator />}
-              <article className="flex flex-col gap-1.5">
+              <article className="group flex cursor-pointer flex-col gap-1.5">
                 <ArticleMeta article={article} />
-                <h3 className="line-clamp-2 text-base font-medium leading-snug">{article.szTitle}</h3>
+                <h3 className="line-clamp-2 text-base font-medium leading-snug transition-colors group-hover:text-primary">{article.szTitle}</h3>
                 <p className="line-clamp-2 text-neutral-500 text-sm">{article.szDesc}</p>
               </article>
             </Fragment>
