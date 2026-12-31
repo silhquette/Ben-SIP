@@ -37,7 +37,7 @@ export default function HomeBanner({
               <h2 className="text-xl font-semibold text-neutral-800">Pantau Angkaku</h2>
               <p className="text-sm font-light text-neutral-500">Catat dan pantau hasil pemeriksaan kesehatan Anda.</p>
             </div>
-            <Link href="/screening/angkaku" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
+            <Link href="/screening/angkaku" aria-label="Cek Selengkapnya Pantau Angkaku" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
           </li>
           <li className="bg-white flex flex-col gap-3 px-4 py-3 rounded-lg">
             <Pill className="text-primary" size={28} aria-hidden="true" />
@@ -46,9 +46,9 @@ export default function HomeBanner({
               <p className="text-sm font-light text-neutral-500">Lihat informasi obat dan pantau konsumsi obat harian Anda.</p>
             </div>
             {canViewMedicine ? (
-              <Link href="/medicine" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
+              <Link href="/medicine" aria-label="Cek Selengkapnya Obatku" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
             ) : (
-              <span aria-disabled="true" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-neutral-400 p-0 h-fit! w-fit!")}>Fitur Terkunci <Lock aria-hidden="true" /></span>
+              <span className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-neutral-500 p-0 h-fit! w-fit!")}>Fitur Terkunci <Lock aria-hidden="true" /></span>
             )}
           </li>
           <li className="bg-white flex flex-col gap-3 px-4 py-3 rounded-lg">
@@ -58,9 +58,9 @@ export default function HomeBanner({
               <p className="text-sm font-light text-neutral-500">Lihat jadwal dan riwayat pemeriksaan kesehatan Anda.</p>
             </div>
             {canViewControl ? (
-              <Link href="/control" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
+              <Link href="/control" aria-label="Cek Selengkapnya Kontrolku" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-primary p-0 h-fit! w-fit!")}>Cek Selengkapnya <ArrowRight aria-hidden="true" /></Link>
             ) : (
-              <span aria-disabled="true" className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-neutral-400 p-0 h-fit! w-fit!")}>Fitur Terkunci <Lock aria-hidden="true" /></span>
+              <span className={cn(buttonVariants({ size: "lg", variant: "link" }), "text-neutral-500 p-0 h-fit! w-fit!")}>Fitur Terkunci <Lock aria-hidden="true" /></span>
             )}
           </li>
         </ul>

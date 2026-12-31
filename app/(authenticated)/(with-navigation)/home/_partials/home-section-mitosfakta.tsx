@@ -25,6 +25,11 @@ const MYTHS: Myth[] = [
   ["HT", "Penderita hipertensi cukup menghindari garam meja saja.", "Kurang tepat. Natrium tinggi banyak tersembunyi di makanan kemasan, mi instan, kerupuk, ikan asin, kecap, saus, dan penyedap rasa."],
 ];
 
+const CATEGORY_LABEL: Record<MythCategory, string> = {
+  DM: "Diabetes Melitus",
+  HT: "Hipertensi",
+};
+
 const PAGE_SIZE = 5;
 
 export default function HomeSectionMitosFakta() {
@@ -61,7 +66,7 @@ export default function HomeSectionMitosFakta() {
         <p className="text-neutral-500">Jangan mudah percaya informasi kesehatan. Kenali fakta medis seputar diabetes melitus dan hipertensi.</p>
       </header>
       <div className="flex flex-col gap-3 mt-6">
-        <div role="search" className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-28">
+        <div role="search" aria-label="Cari mitos dan fakta" className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 lg:gap-28">
           <div role="group" aria-label="Filter kategori" className="inline-flex flex-col lg:flex-row p-2 border border-neutral-200 rounded-xl shrink-0">
             <Button
               type="button"
@@ -107,16 +112,18 @@ export default function HomeSectionMitosFakta() {
           <InputGroup 
               className="px-2 h-13 grow border border-neutral-200 rounded-xl" >
             <InputGroupInput 
-              type="text"
+              type="search"
               id="mitos-fakta-keyword"
               name="mitos-fakta-keyword"
               value={keyword}
               onChange={(event) => changeKeyword(event.target.value)}
               placeholder="Cari mitos atau fakta yang Anda ketahui" />
             <InputGroupAddon>
-              <Search />
+              <Search aria-hidden="true" />
             </InputGroupAddon>
-            <InputGroupAddon align="inline-end">{filteredMyths.length} results</InputGroupAddon>
+            <InputGroupAddon align="inline-end">
+              <span aria-live="polite">{filteredMyths.length} hasil</span>
+            </InputGroupAddon>
           </InputGroup>
         </div>
 
@@ -150,52 +157,52 @@ export default function HomeSectionMitosFakta() {
         </table>
 
         {/* Card View */}
-        <div className="flex flex-col lg:hidden gap-4">
+        <ul role="list" className="flex flex-col lg:hidden gap-4">
             {paginatedMyths.length > 0 ? (
               paginatedMyths.map(([category, myth, fact], index) => (
-                <div key={`${category}-${myth}`} className="flex flex-col p-4 border border-neutral-200 rounded-xl">
+                <li key={`${category}-${myth}`} className="flex flex-col p-4 border border-neutral-200 rounded-xl">
                   <div className="flex gap-2 mb-3">
                     <Badge variant="destructive">Mitos</Badge>
-                    <Badge variant="secondary">{category}</Badge>
+                    <Badge variant="secondary">{CATEGORY_LABEL[category]}</Badge>
                   </div>
                   <p>{myth}</p>
                   <Marker variant="separator">
                     <MarkerContent>Vs</MarkerContent>
                   </Marker>
                   <p><strong>Faktanya: </strong>{fact}</p>
-                </div>
+                </li>
               ))
             ) : (
-              <tr>
-                <td colSpan={3} className="py-3 px-8 text-center text-neutral-500">
-                  Mitos atau fakta tidak ditemukan.
-                </td>
-              </tr>
+              <li className="py-3 px-8 text-center text-neutral-500">
+                Mitos atau fakta tidak ditemukan.
+              </li>
             )}
-        </div>
+        </ul>
 
         {/* Pagination */}
         <div className="flex justify-end items-center gap-3">
           <Button
             type="button"
             variant="outline"
+            aria-label="Halaman sebelumnya"
             disabled={currentPage <= 1}
             onClick={() => setPage((current) => Math.max(1, current - 1))}
           >
-            <ChevronsLeft />
+            <ChevronsLeft aria-hidden="true" />
             <span className="hidden lg:inline">Sebelumnya</span>
           </Button>
-          <span className="text-sm text-neutral-600">
+          <span aria-live="polite" className="text-sm text-neutral-600">
             Halaman {currentPage} dari {totalPages}
           </span>
           <Button
             type="button"
             variant="outline"
+            aria-label="Halaman berikutnya"
             disabled={currentPage >= totalPages}
             onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
           >
             <span className="hidden lg:inline">Berikutnya</span>
-            <ChevronsRight />
+            <ChevronsRight aria-hidden="true" />
           </Button>
         </div>
       </div>

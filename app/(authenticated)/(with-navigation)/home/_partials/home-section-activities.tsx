@@ -1,11 +1,11 @@
 import { Button, buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRightIcon, Calendar, CalendarClock, Clock } from "lucide-react";
+import { ArrowRight, Calendar, CalendarClock, Clock } from "lucide-react";
 import { cn } from "cn";
 import type { PatientControl } from "@/app/(authenticated)/(with-navigation)/control/_data/control-data";
 import { formatControlDate, getTodayInJakarta } from "@/lib/utils";
 import Image from "next/image";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 
 export default function HomeSectionActivities({
   controls,
@@ -46,7 +46,7 @@ export default function HomeSectionActivities({
                       height={612}
                       width={612}
                       src="/placeholder.webp"
-                      alt="Hospital Photo"
+                      alt=""
                       className="hidden lg:block aspect-square h-33.5 w-33.5 rounded-md"
                       />
                     <div className="flex flex-col gap-1">
@@ -63,14 +63,14 @@ export default function HomeSectionActivities({
             <Empty className="pb-0 px-0">
               <EmptyHeader className="max-w-md">
                 <EmptyMedia variant="icon">
-                  <CalendarClock />
+                  <CalendarClock aria-hidden="true" />
                 </EmptyMedia>
                 <EmptyTitle>Belum ada jadwal kontrol bulan ini.</EmptyTitle>
                 <EmptyDescription>
                   Silakan buat jadwal kontrol baru atau minta jadwal dari nakes.
                 </EmptyDescription>
               </EmptyHeader>
-              <Button variant="link" className="text-muted-foreground" size="sm" nativeButton={false} render={<a href="/control">Menu Kontrolku <ArrowUpRightIcon /></a>} />
+              <Button variant="link" className="text-muted-foreground" size="sm" nativeButton={false} render={<Link href="/control">Menu Kontrolku <ArrowRight aria-hidden="true" /></Link>} />
             </Empty>
           )}
         </section>

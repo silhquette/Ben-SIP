@@ -58,7 +58,7 @@ export default function HomeSectionVideos() {
     <section aria-labelledby="home-videos-title" className="mx-auto w-full max-w-260 py-14 px-8 lg:px-0">
       <header className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-2">
         <h2 id="home-videos-title" className="text-2xl lg:text-3xl font-semibold leading-snug">Belajar Sehat Jadi Lebih Mudah</h2>
-        <span aria-disabled="true" className="flex items-center gap-2 text-neutral-400">
+        <span className="flex items-center gap-2 text-neutral-500">
           Lihat Video Lainnya <ArrowRight size={16} aria-hidden="true" />
         </span>
       </header>
@@ -74,7 +74,7 @@ export default function HomeSectionVideos() {
                 className="object-cover"
               />
               <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-                <span className="flex size-12 items-center justify-center rounded-full bg-white/60 text-primary/75 group-hover:text-primary transition-transform group-hover:scale-110">
+                <span className="flex size-12 items-center justify-center rounded-full bg-white/60 text-primary/75 group-hover:text-primary motion-safe:transition-transform motion-safe:group-hover:scale-110">
                   <Play size={24} fill="currentColor" />
                 </span>
               </span>

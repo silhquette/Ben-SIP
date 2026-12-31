@@ -1,9 +1,7 @@
-import { ArrowRight, ChartLine, Lock, Pill, Stethoscope } from "lucide-react";
 import Link from "next/link";
 import { cn } from "cn";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
 
 export default function HomeCTA() {
   return (
@@ -21,7 +19,7 @@ export default function HomeCTA() {
       <div aria-hidden="true" className="absolute z-0 top-0 left-0 bottom-0 right-0 bg-linear-to-t from-primary/10 to-transparent to-50%"></div>
       <div className="relative z-20 mx-auto w-full max-w-261 py-15">
         <div className="max-w-xl">
-          <h2 className="font-semibold text-3xl">Punya Pertanyaan Seputar Diabetes Melitus atau Hipertensi?</h2>
+          <h2 id="home-cta-title" className="font-semibold text-3xl">Punya Pertanyaan Seputar Diabetes Melitus atau Hipertensi?</h2>
           <p className="font-normal mt-1">Temukan jawaban seputar diabetes melitus, hipertensi, pemeriksaan kesehatan, dan pola hidup sehat.</p>
         </div>
         <div className="mt-8">

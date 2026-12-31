@@ -63,7 +63,7 @@ export default function HomeSectionArticles() {
     <section aria-labelledby="home-article-title" className="mx-auto w-full max-w-260 py-14 px-8 lg:px-0">
       <header className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-2">
         <h2 id="home-article-title" className="text-2xl lg:text-3xl font-semibold leading-snug">Informasi Kesehatan Terkini</h2>
-        <span aria-disabled="true" className="flex items-center gap-2 text-neutral-400">
+        <span className="flex items-center gap-2 text-neutral-500">
           Lihat Informasi Lainnya <ArrowRight size={16} aria-hidden="true" />
         </span>
       </header>
@@ -81,7 +81,7 @@ export default function HomeSectionArticles() {
           <ArticleMeta article={featured} />
           <h3 className="line-clamp-2 text-xl font-semibold leading-snug transition-colors group-hover:text-primary">{featured.szTitle}</h3>
           <p className="line-clamp-2 text-neutral-500 text-sm">{featured.szDesc}</p>
-          <span aria-disabled="true" className="flex w-fit items-center gap-2 text-neutral-400">
+          <span className="flex w-fit items-center gap-2 text-neutral-500">
             Baca Selengkapnya <ArrowRight size={16} aria-hidden="true" />
           </span>
         </article>
