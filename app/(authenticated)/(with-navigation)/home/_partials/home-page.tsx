@@ -3,6 +3,7 @@ import HomeSectionActivities from "./home-section-activities";
 import HomeSectionMitosFakta from "./home-section-mitosfakta";
 import HomeBanner from "./home-banner";
 import HomeCTA from "./home-cta";
+import HomeSectionVideos from "./home-section-videos";
 
 export default function HomePage({
   controls,
@@ -36,6 +37,9 @@ export default function HomePage({
 
         {/* Mitos dan Fakta Section */}
         <HomeSectionMitosFakta />
+
+        {/* Home Video Section */}
+        <HomeSectionVideos />
 
         {/* Home Footer CTA Banner */}
         <HomeCTA />

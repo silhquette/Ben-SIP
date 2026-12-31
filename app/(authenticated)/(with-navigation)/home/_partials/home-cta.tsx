@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default function HomeCTA() {
   return (
-    <section aria-labelledby="home-cta-title" className="mx-auto w-full relative px-8 lg:px-0">
+    <section aria-labelledby="home-cta-title" className="mx-auto w-full relative mt-12 px-8 lg:px-0">
       <Image
         height={686}
         width={2049}
